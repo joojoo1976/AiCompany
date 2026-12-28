@@ -1,0 +1,53 @@
+﻿{
+    "count":  12,
+    "departments":  [
+                        {
+                            "id":  "AI-Operations",
+                            "name":  "AI-Operations"
+                        },
+                        {
+                            "id":  "Content-Editorial",
+                            "name":  "Content-Editorial"
+                        },
+                        {
+                            "id":  "Executive",
+                            "name":  "Executive"
+                        },
+                        {
+                            "id":  "Finance",
+                            "name":  "Finance"
+                        },
+                        {
+                            "id":  "Global-Partnerships",
+                            "name":  "Global-Partnerships"
+                        },
+                        {
+                            "id":  "Legal-Compliance",
+                            "name":  "Legal-Compliance"
+                        },
+                        {
+                            "id":  "Marketing",
+                            "name":  "Marketing"
+                        },
+                        {
+                            "id":  "People-Talent",
+                            "name":  "People-Talent"
+                        },
+                        {
+                            "id":  "Production",
+                            "name":  "Production"
+                        },
+                        {
+                            "id":  "Publishing",
+                            "name":  "Publishing"
+                        },
+                        {
+                            "id":  "Sales-Customer-Success",
+                            "name":  "Sales-Customer-Success"
+                        },
+                        {
+                            "id":  "Technology",
+                            "name":  "Technology"
+                        }
+                    ]
+}

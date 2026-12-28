@@ -1,0 +1,57 @@
+# SKILLS-AND-TOOLS-INVENTORY.csv
+# جرد المهارات والأدوات — المصدر: E:\MyCompany\AI-Company\subagents-mapping.md و README.md وملفات الموظفين (مقروءة فقط)
+# المجلد: E:\MyCompany\AI-Company\audit\
+# تصنيف المهارات: Available (متاحة في النظام) / Installed (مثبتة) / Loaded (محملة) / Executed (تم تنفيذها) / Verified (تم التحقق)
+
+skill_tool_name,function,department_needed,agents_that_can_use,is_loaded,is_executed,is_verified,required_permissions,needs_external_connection,duplicate_tools,missing_capabilities,evidence_path
+voltagent-meta:workflow-orchestrator,تنسيق المهام سير العمل والتوزيع,Executive,Office Manager, Task Dispatcher,Yes,No,E2,Read/Write/Edit/Glob/Grep,No,None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+voltagent-meta:agent-installer,تثبيت وتقييم الوكلاء الجدد,Executive,HR,Yes,No,E2,Read/Write/Edit/Glob/Grep,No,None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+ecc:tdd-guide,تطبيق منهجية TDD وتبسيط الكود,People/HR,Team Trainer,Yes,No,E2,Read/Write/Edit/Glob/Grep,No,None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+ecc:cost-report,تقارير التكلفة واستخدام API,Finance,Accountant,Yes,No,E2,Read/Glob/Grep,No,None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+ecc:ecc-tools-cost-audit,تدقيق تكلفة أدوات ECC,Finance,Accountant,Yes,No,E2,Read/Glob/Grep,No,None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+ecc:marketing-agent,وكيل تسويق وإعلانات,Marketing / Ad Agency,Marketing Media Buyer, Agency Creative Director, PR & Creator Relations Lead, Partnerships Coordinator,Yes,No,E2,Read/Write/Edit/Glob/Grep,No,None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+ecc:seo-specialist,تحسين محركات البحث,Marketing,Marketing Media Buyer,Yes,No,E2,Read/Write/Edit/Glob/Grep,No,None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+voltagent-core-dev:frontend-developer,تطوير واجهة المستخدم,Technology,Frontend Developer,Yes,No,E2,Read/Write/Edit/Glob/Grep,No,None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+voltagent-core-dev:backend-developer,تطوير الخوادم وAPI,Technology,Backend Developer,Yes,No,E2,Read/Write/Edit/Glob/Grep,No,None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+voltagent-core-dev:api-designer,تصميم واجهات API,Technology,Backend Developer,Yes,No,E2,Read/Write/Edit/Glob/Grep,No,None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+voltagent-core-dev:ui-designer,تصميم واجهة المستخدم,Ad Agency / Technology,Visual Motion Director, Agency Creative Director,Yes,No,E2,Read/Write/Edit/Glob/Grep,No,None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+voltagent-core-dev:webhook-engineer,إدارة webhooks والفوترة,Finance,Billing & Collections Specialist,Yes,No,E2,Read/Write/Edit/Glob/Grep,No,None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+voltagent-qa-sec:qa-expert,ضمان الجودة واختبارات,Echnology / Ad Agency,QA, Ad Ops & QA Specialist, CRO Experiment Scientist,Yes,No,E2,Read/Glob/Grep,No,None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+voltagent-qa-sec:security-auditor,تدقيق الأمان وحماية الأسرار,Technology,Security Officer,Yes,No,E2,Read/Glob/Grep,No,None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+voltagent-qa-sec:compliance-auditor,تدقيق الامتثال التنظيمي,Compliance,Compliance Policy Officer,Yes,No,E2,Read/Glob/Grep,No,None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+voltagent-qa-sec:ai-writing-auditor,تدقيق الكتابة العلمية والمحتوى AI,Science,Scientific Editor,Yes,No,E2,Read/Write/Edit/Glob/Grep,No,None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+voltagent-meta:performance-monitor,مراقبة الأداء والبنية التحتية,Operations,AI Ops Engineer,Yes,No,E2,Read/Write/Edit/Glob/Grep,No,None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+ecc:chief-of-staff,إدارة العمليات والتriage,Executive / Customer Success,Task Dispatcher, Chief of Staff,Yes,No,E2,Read/Write/Edit/Glob/Grep,No,None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+ecc:i18n-sync,التوطين والترجمة المتعددة اللغات,Publishing,Localization & ISBN Coordinator,Yes,No,E2,Read/Write/Edit/Glob/Grep,Yes (WebSearch/WebFetch),None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+ecc:customer-research,بحث العملاء والرؤى,Ad Agency,Consumer Insights Researcher,Yes,No,E2,Read/Glob/Grep,Yes (WebSearch/WebFetch),None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+ecc:market-research,بحث السوق,Ad Agency,Consumer Insights Researcher,Yes,No,E2,Read/Glob/Grep,Yes (WebSearch/WebFetch),None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+ecc:copywriting,كتابة نصوص استجابة مباشرة,Ad Agency,Direct Response Copywriter,Yes,No,E2,Read/Write/Edit/Glob/Grep,No,None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+ecc:motion-patterns,تصميم الرسوم المتحركة والمMotion,Ad Agency,Visual Motion Director,Yes,No,E2,Read/Write/Edit/Glob/Grep,No,None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+ecc:cro,تحسين معدل التحويل والتجارب,Ad Agency,CRO Experiment Scientist,Yes,No,E2,Read/Write/Edit/Glob/Grep,No,None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+ecc:e2e-runner,اختبارات E2E,VAd Agency / Technology,CRO Experiment Scientist, QA,Yes,No,E2,Read/Write/Edit/Glob/Grep,No,None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+ecc:public-relations,العلاقات العامة وإدارة المبدعين,Ad Agency,PR & Creator Relations Lead,Yes,No,E2,Read/Write/Edit/Glob/Grep,Yes (WebSearch/WebFetch),None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+ecc:security-reviewer,مراجعة الأمان,kCode / Ad Agency,Ad Ops & QA Specialist,Yes,No,E2,Read/Glob/Grep,No,None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+ecc:a11y-architect,سهولة الوصول (WCAG),Technology,Frontend Developer (fallback),Yes,No,E2,Read/Write/Edit/Glob/Grep,No,None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+ecc:code-simplifier,تبسيط الكود,People/HR,Team Trainer (fallback),Yes,No,E2,Read/Write/Edit/Glob/Grep,No,None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+ecc:opensource-sanitizer,تطهير مصادر مفتوحة,Security,Security Officer (fallback),Yes,No,E2,Read/Glob/Grep,No,None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+ecc:agent-evaluator,تقييم مخرجات الوكلاء,Executive,HR (fallback),Yes,No,E2,Read/Grep/Glob,No,None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+voltagent-meta:task-distributor,توزيع المهام بين الوكلاء,Executive,Office Manager (fallback),Yes,No,E2,Read/Write/Edit/Glob/Grep,No,None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+voltagent-multi-agent-coordinator,تنسيق الوكلاء المتعددين,Executive,Office Manager (fallback),Yes,No,E2,Read/Write/Edit/Glob/Grep,No,None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+voltagent-meta:knowledge-synthesizer,توليد المعرفة,People/HR,Team Trainer (fallback),Yes,No,E2,Read/Write/Edit/Glob/Grep,No,None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+voltagent-core-dev:design-bridge,جسر التصميم,Marketing,Marketing Media Buyer (fallback),Yes,No,E2,Read/Write/Edit/Glob/Grep,No,None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+ecc:database-reviewer,مراجعة قواعد البيانات,Technology,Backend Developer (fallback),Yes,No,E2,Read/Grep/Glob,No,None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+ecc:python-reviewer,مراجعة بايثون,Technology,Backend Developer (fallback),Yes,No,E2,Read/Grep/Glob,No,None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+ecc:typescript-reviewer,مراجعة تايبسكريبت,Technology,Backend Developer (fallback),Yes,No,E2,Read/Grep/Glob,No,None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+ecc:react-reviewer,مراجعة React,Technology,Frontend Developer (fallback),Yes,No,E2,Read/Grep/Glob,No,None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+ecc:silent-failure-hunter,الكشف عن الفخ silent failures,Technology,QA (fallback),Yes,No,E2,Read/Grep/Glob,No,None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+voltagent-qa-sec:test-automator,أتمتة الاختبارات,Technology,QA (fallback),Yes,No,E2,Read/Write/Edit/Glob/Grep,No,None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+voltagent-qa-sec:ad-security-reviewer,تدقيق أمان AD,Security,Security Officer (fallback),Yes,No,E2,Read/Write/Edit/Glob/Grep,No,None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+ecc:ad-security-reviewer,تدقيق أمان AD,Security,Security Officer (fallback),Yes,No,E2,Read/Write/Edit/Glob/Grep,No,None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+voltagent-meta:agent-organizer,تنظيم الوكلاء,Executive,HR (fallback),Yes,No,E2,Read/Write/Edit/Glob/Grep,No,None,None,E:\MyCompany\AI-Company\subagents-mapping.md
+
+ملاحظات:
+- جميع المهارات مصنفة كـ "Loaded" (محملة في النظام عبر subagents-mapping.md) ولكن لا توجد أدلة على أنها "Executed" (تم تنفيذها فعلياً) خارج TASK-001 التجريبي.
+- جميع المهارات في مستوى E2 (تم التحقق من التكوين والربط فقط).
+- المهارات التي تحتاج اتصال خارجي: ecc:i18n-sync, ecc:customer-research, ecc:market-research, ecc:public-relations (via WebSearch/WebFetch).
+- لا توجد أدوات مكررة ملحوظة في القائمة، لكن ecc:ad-security-reviewer و voltagent-qa-sec:ad-security-reviewer تبدو مكررة functionally.
+- لا توجد قدرات مطلوبة غير متاحة موثقة في ملفات المصدر.

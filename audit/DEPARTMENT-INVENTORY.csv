@@ -1,0 +1,23 @@
+# DEPARTMENT-INVENTORY.csv
+# جرد الإدارات وحالتها ومسؤولياتها — المصدر: E:\MyCompany\AI-Company\ (ملفات المصدر مقروءة فقط)
+# المجلد: E:\MyCompany\AI-Company\audit\
+
+department_id,department_name,manager,responsibilities,employees_count,agent_count,level_e0_e4,evidence_path,notes
+1,Executive & Strategic Governance,Office Manager,إدارة العمليات اليومية، التنسيق الإداري، حوكمة الشركة،rovska المالك،5,5,E2,E:\MyCompany\AI-Company\departments/Executive.md,تضم Office Manager, HR, Accountant, Team Trainer, Task Dispatcher
+2,Legal & Compliance,Compliance Policy Officer,الامتثال القانوني، مراجعة سياسات الخصوصية، GDPR/CCPA، أبوابة الامتثال،1,1,E2,E:\MyCompany\AI-Company\employees/Compliance-Policy-Officer/profile.md,حيدة موظف واحد فقط
+3,Finance, Accounting & Treasury,Accountant,التتبع المالي، مراجعة التكاليف، الميزانية، فواتير الاشتراكات،2,2,E2,E:\MyCompany\AI-Company\employees/Accountant/profile.md,تضم Accountant, Billing & Collections Specialist
+4,Content & Scientific Editorial,Scientific Editor,مراجعة المحتوى العلمي، التحقق من الدقة، إدارة ISBN، النشر،1,1,E2,E:\MyCompany\AI-Company\employees/Scientific-Editor/profile.md,حيدة موظف واحد فقط
+5,Publishing, Localization & IP,Localization & ISBN Coordinator,التوطين والترجمة، تسجيل ISBN، الفهرسة الدولية،1,1,E2,E:\MyCompany\AI-Company\employees/Localization-ISBN-Coordinator/profile.md,حيدة موظف واحد فقط
+6,Production & Distribution,(غير مخصص),(إنتاج وتوزيع المحتوى)،0,0,E1,(لا يوجد),لا توجد ملفات موظفين مخصصة لهذه الإدارة في E:\MyCompany\AI-Company\employees\ — GAP
+7,Technology, Data & Cybersecurity,Security Officer,تطوير الواجهة، تطوير الخوادم، ضمان الجودة، أمن السيبراني، مراجعة الوصول،4,4,E2,E:\MyCompany\AI-Company\departments/Technology.md,تضم Frontend Developer, Backend Developer, QA, Security Officer
+8,AI Operations & Automation,AI Ops Engineer,مراقبة أداء النموذج، البنية التحتية، التخزين المؤقت، صحة النظام،1,1,E2,E:\MyCompany\AI-Company\employees/AI-Ops-Engineer/profile.md,حيدة موظف واحد فقط
+9,Growth & Organic Marketing,Marketing Media Buyer,علم التسويق، الاقتصاد السلوكي، تحسين محركات البحث، النمو العضوي،1,1,E2,E:\MyCompany\AI-Company\departments/Marketing.md,حيدة موظف واحد فقط
+10,Sales & Customer Success,Customer Success Specialist,دعم العملاء، تقليل معدل المغادرة، رضا العملاء،1,1,E2,E:\MyCompany\AI-Company\employees/Customer-Success-Specialist/profile.md,حيدة موظف واحد فقط
+11,Global Partnerships,Partnerships Coordinator,الشراكات الدولية، العلاقات المؤسسية، التسويق بالعمولة،1,1,E2,E:\MyCompany\AI-Company\employees/Partnerships-Coordinator/profile.md,حيدة موظف واحد فقط
+12,People & Talent,Team Trainer,تطوير الكفاءات، التدريب، بناء المهارات، TDD،2,2,E2,E:\MyCompany\AI-Company\departments/Executive.md,تضم Team Trainer, HR (HR مدرج أيضًا في الإدارة التنفيذية)
+
+ملاحظات:
+- الإدارة رقم 6 (Production & Distribution) لا يوجد لها موظف مخصص — مستوى E1 (تم اكتشاف الإعداد فقط، لا وظائف فعلية).
+- جميع الإدارات الأخرى في مستوى E2 (تم التحقق من التكوين والربط عبر ملفات المصدر).
+- لا توجد إدارة في مستوى E3 أو E4 (لا يوجد اختبار وظيفي فعلي ولا سير عمل متكامل مقبول مخرجاته).
+- CSV هذا مبني على أدلة من ملفات المصدر فقط، لا افتراضات.

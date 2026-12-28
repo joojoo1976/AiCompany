@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "read": [
+      "E:/MyCompany/AI-Company/employees/*/profile.md",
+      "E:/MyCompany/AI-Company/audit/events.jsonl"
+    ],
+    "write": [
+      "E:/MyCompany/AI-Company/employees/task-dispatcher/outbox/*",
+      "E:/MyCompany/AI-Company/employees/task-dispatcher/memory/*"
+    ],
+    "execute": [],
+    "forbidden": [
+      "**/.env*",
+      "**/stripe_*",
+      "**/paymob_*",
+      "**/supabase_*",
+      "**/production_db_*"
+    ]
+  },
+  "read_only_default": true,
+  "governance": "voltagent-meta:workflow-orchestrator"
+}
