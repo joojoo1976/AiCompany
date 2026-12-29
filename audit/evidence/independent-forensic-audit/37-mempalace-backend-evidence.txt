@@ -1,0 +1,13 @@
+﻿timestamp=2026-12-29T14:08:13.3809585+02:00
+=== uv tool mempalace installed dist-info ===
+dist_info=mempalace-3.12.1.dist-info
+Name: mempalace
+Version: 3.12.1
+Requires-Python: >=3.10
+=== sqlite_exact references in installed mempalace package ===
+=== mempalace init help lines around backend ===
+usage: mempalace init [-h] [--palace PALACE] [--backend BACKEND] [--yes]
+  --backend BACKEND     Storage backend to persist for this palace (default:
+                        chroma)
+=== package.json in mempalace-mcp script ===
+

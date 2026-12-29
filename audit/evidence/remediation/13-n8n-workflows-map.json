@@ -1,0 +1,57 @@
+[
+  {
+    "id": "3B1uEa7qOxBiCzyb",
+    "name": "AI-Company | 01 Command Center Health Probe",
+    "active": false
+  },
+  {
+    "id": "5M2gQ9wkFncHPFye",
+    "name": "AI-Company | 02 Company Metrics Snapshot",
+    "active": false
+  },
+  {
+    "id": "Y61y7Jp6MFtXcXaS",
+    "name": "AI-Company | 03 Employee Registry Snapshot",
+    "active": false
+  },
+  {
+    "id": "ZykjUF5O4YMvh9lv",
+    "name": "AI-Company | 04 Department Registry Snapshot",
+    "active": false
+  },
+  {
+    "id": "SrCiNjEsFPzpRHen",
+    "name": "AI-Company | 05 Task Registry Snapshot",
+    "active": false
+  },
+  {
+    "id": "wBawiso5dzF9ALxO",
+    "name": "AI-Company | 06 Approval Queue Check",
+    "active": false
+  },
+  {
+    "id": "j2x5rUM1QUE8QvWR",
+    "name": "AI-Company | 07 Audit Chain Verify",
+    "active": false
+  },
+  {
+    "id": "F6guwBCliFOMPBCg",
+    "name": "AI-Company | 08 Dispatcher Status Check",
+    "active": false
+  },
+  {
+    "id": "wr4Kr5k0pqtNftxb",
+    "name": "AI-Company | 09 Knowledge Bank Query",
+    "active": false
+  },
+  {
+    "id": "XEg3x52o4cxAbjkb",
+    "name": "AI-Company | 10 Company Audit Feed",
+    "active": false
+  },
+  {
+    "id": "EVf2mVpAmDS7cEFL",
+    "name": "AI-Company | 11 Task Intake Draft",
+    "active": false
+  }
+]

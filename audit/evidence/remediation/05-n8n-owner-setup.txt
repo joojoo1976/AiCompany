@@ -1,0 +1,6 @@
+﻿timestamp=2026-12-29T15:06:34.1732081+02:00
+owner_setup_http=200
+owner_setup_response_keys=data
+owner_setup_user_id= email= role=
+mcp_settings_patch_error=The remote server returned an error: (401) Unauthorized. body={"status":"error","message":"Unauthorized"}
+mcp_api_key_get_error=The remote server returned an error: (401) Unauthorized. body={"status":"error","message":"Unauthorized"}

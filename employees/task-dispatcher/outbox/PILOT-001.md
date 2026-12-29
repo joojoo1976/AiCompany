@@ -1,13 +1,13 @@
 ---
 task_id: PILOT-001
 title: "Arabic Educational Content Pilot — Single-Flow Verification"
-status: APPROVED
+status: ASSIGNED
 priority: MEDIUM
 department: Executive
 assigned_to: Task Dispatcher
 created_by: CEO
 created_at: 2026-12-27T14:50:00Z
-updated_at: 2026-12-27T15:00:00Z
+updated_at: 2026-12-29T15:22:12.730Z
 requires_approval: true
 approval_type: Compliance Officer + Owner
 ---

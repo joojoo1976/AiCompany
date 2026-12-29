@@ -1,0 +1,1 @@
+﻿C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -Command "try { $OutputEncoding = [System.Text.UTF8Encoding]::new($false); [Console]::OutputEncoding = $OutputEncoding } catch {}; cd E:\MyCompany\AI-Company ; node node_modules\n8n\bin\n8n start --host 127.0.0.1 2>&1 | Select-Object -Last 15"

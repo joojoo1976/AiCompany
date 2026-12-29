@@ -1,0 +1,64 @@
+﻿timestamp=2026-12-29T15:27:35.7233059+02:00
+cmd=HF_HUB_OFFLINE=1 mempalace --palace "E:\MyCompany\AI-Company\integrations\ai-workforce\memory\palace" search "cobalt lighthouse protocol" --results 3
+
+============================================================
+  Results for: "cobalt lighthouse protocol"
+============================================================
+
+  [1] source / decisions
+      Source: decision-log.md
+      Match:  cosine_sim=0.735  bm25=4.11
+
+      # Company Decision Log
+      
+      | ID | Date | Decision | Owner | Status |
+      |---|---|---|---|---|
+      | D-001 | 2026-12-29 | Adopt local SQLite-exact MemPalace for durable memory | CEO | Approved |
+      | D-002 | 2026-12-29 | Keep Command Center and n8n bound to loopback only | Security Officer | Approved |
+      | D-003 | 2026-12-29 | Remediate Phase 5 metrics, Phase 6 hash chain, Phase 7 dispatcher | CEO | Approved |
+      | D-004 | 2026-12-31 | Pilot launch readiness review | Chief of Staff | Pending |
+      
+      Search anchor (English): cobalt lighthouse protocol.
+
+  --------------------------------------------------------
+  [2] source / decisions
+      Source: company-handbook-en.md
+      Match:  cosine_sim=0.576  bm25=0.0
+
+      # AI Company Operating Handbook (English)
+      
+      The company operates a local, zero-spend AI workforce coordinated by the AI Company Command Center.
+      The Command Center runs on 127.0.0.1:55005 and exposes tasks, employees, departments, approvals,
+      Knowledge Bank records, metrics, audit verification and dispatcher status.
+      The Task Dispatcher watches the inbox and moves validated new DRAFT tasks to ANALYZING.
+      The audit chain is a versioned SHA-256 hash chain anchored to an immutable legacy log.
+      n8n automation runs locally on 127.0.0.1:5678 and executes company workflows.
+      
+      ## Decision D-001: memory persistence
+      MemPalace stores durable company memory in a local SQLite-exact palace so that decisions survive
+      fresh sessions. All data stays local.
+
+  --------------------------------------------------------
+  [3] source / general
+      Source: company-handbook-ar.md
+      Match:  cosine_sim=0.55  bm25=0.0
+
+      # ╪»┘ä┘è┘ä ╪º┘ä╪┤╪▒┘â╪⌐ (Arabic)
+      
+      ╪¬╪╣┘à┘ä ╪º┘ä╪┤╪▒┘â╪⌐ ╪¿┘å╪╕╪º┘à ╪░┘â╪º╪í ╪º╪╡╪╖┘å╪º╪╣┘è ┘à╪¡┘ä┘è ┘ê┘à┘å╪«┘ü╪╢ ╪º┘ä╪¬┘â┘ä┘ü╪⌐╪î ┘ê╪¬╪»┘è╪▒┘ç ╪║╪▒┘ü╪⌐ ╪º┘ä┘é┘è╪º╪»╪⌐ ┘ü┘è ╪º┘ä╪╣┘å┘ê╪º┘å ╪º┘ä┘à╪¡┘ä┘è 127.0.0.1:55005.
+      ┘è╪¬┘ê┘ä┘ë ┘à┘ê╪▓╪╣ ╪º┘ä┘à┘ç╪º┘à ┘à╪▒╪º┘é╪¿╪⌐ ╪╡┘å╪»┘ê┘é ╪º┘ä┘ê╪º╪▒╪» ┘ê┘å┘é┘ä ╪º┘ä┘à┘ç╪º┘à ╪º┘ä╪¼╪»┘è╪»╪⌐ ┘à┘å ╪¡╪º┘ä╪⌐ ┘à╪│┘ê╪»╪⌐ ╪Ñ┘ä┘ë ╪¡╪º┘ä╪⌐ ╪¬╪¡┘ä┘è┘ä.
+      ┘è┘Å╪¡┘ü╪╕ ╪│╪¼┘ä ╪º┘ä╪¬╪»┘é┘è┘é ┘ü┘è ╪│┘ä╪│┘ä╪⌐ ╪¬╪¼╪▓╪ª╪⌐ ╪ó┘à┘å╪⌐ ╪¿╪«┘ê╪º╪▒╪▓┘à┘è╪⌐ SHA-256╪î ┘ê╪¬╪¿┘é┘ë ╪º┘ä┘å╪│╪«╪⌐ ╪º┘ä┘é╪»┘è┘à╪⌐ ┘à┘å ╪º┘ä╪│╪¼┘ä ╪»┘ê┘å ╪ú┘è ╪¬╪╣╪»┘è┘ä.
+      
+      ## ┘é╪▒╪º╪▒ ╪▒┘é┘à ┘í: ╪º┘ä╪░╪º┘â╪▒╪⌐ ╪º┘ä┘à╪ñ╪│╪│┘è╪⌐
+      ┘è╪«╪▓┘å ┘à┘è┘à ╪¿╪º┘ä╪º╪│ ╪º┘ä╪░╪º┘â╪▒╪⌐ ╪º┘ä┘à╪ñ╪│╪│┘è╪⌐ ╪º┘ä╪»╪º╪ª┘à╪⌐ ┘ü┘è ┘é╪º╪╣╪»╪⌐ ╪¿┘è╪º┘å╪º╪¬ ┘à╪¡┘ä┘è╪⌐ ┘à┘å ┘å┘ê╪╣ ╪│┘â┘ä┘è╪¬╪î ┘ä╪¬╪¿┘é┘ë ╪º┘ä┘é╪▒╪º╪▒╪º╪¬ ┘à╪¬╪º╪¡╪⌐ ┘ü┘è ╪º┘ä╪¼┘ä╪│╪º╪¬ ╪º┘ä╪¼╪»┘è╪»╪⌐.
+      ╪¼┘à┘è╪╣ ╪º┘ä╪¿┘è╪º┘å╪º╪¬ ╪¬╪¿┘é┘ë ┘à╪¡┘ä┘è╪⌐ ┘ê┘ä╪º ╪¬┘Å╪▒╪│┘ä ╪Ñ┘ä┘ë ╪«╪»┘à╪º╪¬ ╪«╪º╪▒╪¼┘è╪⌐.
+      
+      ## ╪º┘ä╪ú┘é╪│╪º┘à
+      ╪º┘ä╪Ñ╪»╪º╪▒╪⌐ ╪º┘ä╪¬┘å┘ü┘è╪░┘è╪⌐╪î ╪º┘ä╪¬┘é┘å┘è╪⌐╪î ╪º┘ä┘à╪º┘ä┘è╪⌐╪î ╪º┘ä╪┤╪ñ┘ê┘å ╪º┘ä┘é╪º┘å┘ê┘å┘è╪⌐ ┘ê╪º┘ä╪º┘à╪¬╪½╪º┘ä╪î ╪╣┘à┘ä┘è╪º╪¬ ╪º┘ä╪░┘â╪º╪í ╪º┘ä╪º╪╡╪╖┘å╪º╪╣┘è╪î
+      ╪º┘ä┘à╪¡╪¬┘ê┘ë ┘ê╪º┘ä╪¬╪¡╪▒┘è╪▒╪î ╪º┘ä╪┤╪▒╪º┘â╪º╪¬ ╪º┘ä╪╣╪º┘ä┘à┘è╪⌐╪î ╪º┘ä╪¬╪│┘ê┘è┘é╪î ╪º┘ä┘à┘ê╪º╪▒╪» ╪º┘ä╪¿╪┤╪▒┘è╪⌐╪î ╪º┘ä╪Ñ┘å╪¬╪º╪¼╪î ╪º┘ä┘å╪┤╪▒╪î ╪º┘ä┘à╪¿┘è╪╣╪º╪¬ ┘ê┘å╪¼╪º╪¡ ╪º┘ä╪╣┘à┘ä╪º╪í.
+
+  --------------------------------------------------------
+
+
+search_offline_exit=0
+

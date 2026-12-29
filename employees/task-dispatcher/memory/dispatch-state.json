@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "createdAt": "2026-12-29T13:14:31.316Z",
+  "updatedAt": "2026-12-29T19:05:19.450Z",
+  "initializedFromPreexistingInbox": true,
+  "legacySkippedCount": 5,
+  "records": {
+    "PILOT-001": {
+      "status": "legacy_skipped",
+      "taskId": "PILOT-001",
+      "fileName": "PILOT-001.md",
+      "fingerprint": "00103bd4a363b168a072ce17441055aa92d3ccca0bd72a0cca89bd9d0c1c56ca",
+      "reason": "pre-existing inbox file at dispatcher initialisation",
+      "firstSeenAt": "2026-12-29T13:14:31.316Z",
+      "updatedAt": "2026-12-29T13:14:31.316Z"
+    },
+    "TASK-1798280772582": {
+      "status": "legacy_skipped",
+      "taskId": "TASK-1798280772582",
+      "fileName": "TASK-1798280772582.md",
+      "fingerprint": "51e5c31fb6315536a969edad7012bb752bdf722a56058c0c85163d065ee57382",
+      "reason": "pre-existing inbox file at dispatcher initialisation",
+      "firstSeenAt": "2026-12-29T13:14:31.316Z",
+      "updatedAt": "2026-12-29T13:14:31.316Z"
+    },
+    "TASK-1798296660242": {
+      "status": "legacy_skipped",
+      "taskId": "TASK-1798296660242",
+      "fileName": "TASK-1798296660242.md",
+      "fingerprint": "eff3ebf02c46e2fc353f2a1e3334cbb90bd104c756b60df4fb09cd42fdbf1fca",
+      "reason": "pre-existing inbox file at dispatcher initialisation",
+      "firstSeenAt": "2026-12-29T13:14:31.316Z",
+      "updatedAt": "2026-12-29T13:14:31.316Z"
+    },
+    "TASK-1798297510302": {
+      "status": "legacy_skipped",
+      "taskId": "TASK-1798297510302",
+      "fileName": "TASK-1798297510302.md",
+      "fingerprint": "14de3ac6aed121a3be5a990577c7465094319df6f76ed19b8b1d0c8934ad6446",
+      "reason": "pre-existing inbox file at dispatcher initialisation",
+      "firstSeenAt": "2026-12-29T13:14:31.316Z",
+      "updatedAt": "2026-12-29T13:14:31.316Z"
+    },
+    "TASK-1798297947893": {
+      "status": "legacy_skipped",
+      "taskId": "TASK-1798297947893",
+      "fileName": "TASK-1798297947893.md",
+      "fingerprint": "edc68e3261f1b2836209c5f4d6c849a0e7a89706f3ada3876a40d2fb90cdac72",
+      "reason": "pre-existing inbox file at dispatcher initialisation",
+      "firstSeenAt": "2026-12-29T13:14:31.316Z",
+      "updatedAt": "2026-12-29T13:14:31.316Z"
+    },
+    "TASK-1798561056177": {
+      "status": "dispatched",
+      "taskId": "TASK-1798561056177",
+      "fileName": "TASK-1798561056177.md",
+      "fingerprint": "4019e2f7e3bfbdfee22103f9a3bce5d6fe35888af7269e29ddf3ef0635a7c1d4",
+      "department": "Technology",
+      "assignedTo": "Task Dispatcher",
+      "previousStatus": "DRAFT",
+      "newStatus": "ANALYZING",
+      "dispatcher": "Task Dispatcher",
+      "auditEventId": "evt_dispatch_cbb82494-e2b4-4a6f-b91c-cf8bf8e9785d",
+      "auditSeq": 4,
+      "auditHash": "b965ae1f43c11b189cc10f25a3a221b77077a4c354e90e07b9e95361dd0dd55e",
+      "firstSeenAt": "2026-12-29T16:17:36.495Z",
+      "updatedAt": "2026-12-29T16:17:36.495Z"
+    },
+    "TASK-1798567092211": {
+      "status": "skipped",
+      "taskId": "TASK-1798567092211",
+      "fileName": "TASK-1798567092211.md",
+      "fingerprint": "ca4d33ebbe680d20badb8a89bffc0b60232935fb8a98387b284541b53caac983",
+      "reason": "assigned_to_specific_employee",
+      "firstSeenAt": "2026-12-29T17:58:12.540Z",
+      "updatedAt": "2026-12-29T17:58:12.540Z",
+      "assignedTo": "Direct Response Copywriter"
+    },
+    "TASK-1798567179541": {
+      "status": "dispatched",
+      "taskId": "TASK-1798567179541",
+      "fileName": "TASK-1798567179541.md",
+      "fingerprint": "fbd7435e22dfa9a556a74a1a68fc4c32a412e3a13d38adde6aa695ffec2d261f",
+      "department": "Marketing",
+      "assignedTo": "Task Dispatcher",
+      "previousStatus": "DRAFT",
+      "newStatus": "ANALYZING",
+      "dispatcher": "Task Dispatcher",
+      "auditEventId": "evt_dispatch_cb13d7ae-51af-4e08-a7b7-569f121048bc",
+      "auditSeq": 7,
+      "auditHash": "a58f93a1ed43ae44efbbbd59594b34616b7a5250a4efeeab419536e22bc90294",
+      "firstSeenAt": "2026-12-29T17:59:39.862Z",
+      "updatedAt": "2026-12-29T17:59:39.862Z"
+    },
+    "TASK-1798571118925": {
+      "status": "skipped",
+      "taskId": "TASK-1798571118925",
+      "fileName": "TASK-1798571118925.md",
+      "fingerprint": "969e97585febd9d68fff6d4e90f5ff88ad8a3853afd0867ac2d73bd0fb128115",
+      "reason": "assigned_to_specific_employee",
+      "firstSeenAt": "2026-12-29T19:05:19.450Z",
+      "updatedAt": "2026-12-29T19:05:19.450Z",
+      "assignedTo": "Marketing Media Buyer"
+    }
+  }
+}

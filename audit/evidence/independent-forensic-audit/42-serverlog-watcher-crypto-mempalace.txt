@@ -1,0 +1,27 @@
+﻿timestamp=2026-12-29T14:12:48.1861016+02:00
+=== server.log ===
+AI Company Command Center running at http://localhost:55005/
+Root: E:\MyCompany\AI-Company
+Inbox: E:\MyCompany\AI-Company\employees\task-dispatcher\inbox
+Outbox: E:\MyCompany\AI-Company\employees\task-dispatcher\outbox
+(node:176) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+E:\MyCompany\AI-Company\tools\server.js:222
+  if (taskMatch && req.method === 'GET') {
+  ^
+
+ReferenceError: taskMatch is not defined
+    at handleApi (E:\MyCompany\AI-Company\tools\server.js:222:3)
+    at Server.<anonymous> (E:\MyCompany\AI-Company\tools\server.js:314:9)
+    at Server.emit (node:events:514:20)
+    at parserOnIncoming (node:internal/http/server:1459:12)
+    at HTTPParser.parserOnHeadersComplete (node:internal/http/common:125:17)
+
+Node.js v26.15.1
+
+=== watcher latest events ===
+=== security policy files ===
+=== source crypto/hash/verifier search ===
+=== external verification of mempalace status exit codes ===
+mempalace --version exit=0
+mempalace status exit=0

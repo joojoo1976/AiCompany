@@ -1,0 +1,15 @@
+﻿command=python audit_dup_check.py (read-only)
+exit=0
+timestamp=2026-12-29T14:30:18.323038+02:00
+file_bytes= 24523
+sha256= f83421b7e8de53c69ea0356affa37e4c17f12c0182379b9eafe996fdc9574aaf
+raw_lines= 66 valid= 64 invalid= 2
+invalid_lines= [(3, 'JSONDecodeError', 'Invalid \\escape: line 1 column 117 (char 116)'), (4, 'JSONDecodeError', 'Invalid \\escape: line 1 column 117 (char 116)')]
+empty_or_missing_ids= 0
+duplicate_ids= [('evt_1798385705693', 2), ('evt_1798385705694', 3), ('evt_1798397631578', 2), ('evt_1798398381569', 2), ('evt_1798398458596', 2), ('evt_1798467891890', 2)]
+exact_duplicate_event_json= 0
+duplicate_event_type_resource_details_groups= [(['task_auto_routed', 'inbox/PILOT-001.md', '{"department": "Executive", "task_id": "PILOT-001", "title": "Arabic Educational Content Pilot \\u2014 Single-Flow Verification"}'], 9), (['task_auto_routed', 'inbox/TASK-1798280772582.md', '{"department": "Executive", "task_id": "TASK-1798280772582", "title": "Test <script>alert(1)</script>"}'], 9), (['task_auto_routed', 'inbox/TASK-1798296660242.md', '{"department": "Executive", "task_id": "TASK-1798296660242", "title": "Guard Test"}'], 9), (['task_auto_routed', 'inbox/TASK-1798297510302.md', '{"department": "Technology", "task_id": "TASK-1798297510302", "title": "Workflow Test Task"}'], 9), (['task_auto_routed', 'inbox/TASK-1798297947893.md', '{"department": "Technology", "task_id": "TASK-1798297947893", "title": "Workflow Engine Test"}'], 9)]
+sorted_timestamps_nondecreasing= True
+first_valid= {'id': 'evt_001', 'timestamp': '2026-12-24T23:36:00Z', 'event_type': 'background_skill_install', 'resource': 'affaan-m/ecc@dashboard-builder'}
+last_valid= {'id': 'evt_1798543781290', 'timestamp': '2026-12-29T11:29:41.290Z', 'event_type': 'task_auto_routed', 'resource': 'inbox/TASK-1798297947893.md'}
+top_level_keys_seen= ['actor', 'details', 'event_type', 'id', 'owner_review_status', 'removal_instructions', 'resource', 'security_review', 'timestamp']

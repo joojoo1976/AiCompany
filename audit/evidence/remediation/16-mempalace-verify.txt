@@ -1,0 +1,324 @@
+﻿timestamp=2026-12-29T15:23:42.2922038+02:00
+--- config ---
+{
+  "entity_languages": [
+    "en",
+    "ar"
+  ],
+  "embedding_model": "embeddinggemma",
+  "backend": "sqlite_exact",
+  "palace_path": "E:\\MyCompany\\AI-Company\\integrations\\ai-workforce\\memory\\palace"
+}
+--- status ---
+
+=======================================================
+  MemPalace Status -- 5 drawers
+  Device:  cpu
+=======================================================
+
+  WING: source
+    ROOM: decisions                3 drawers
+    ROOM: general                  2 drawers
+
+=======================================================
+
+
+status_exit=0
+--- search en: cobalt lighthouse protocol ---
+mempalace.exe : Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable 
+higher rate limits and faster downloads.
+At line:1 char:412
++ ... --"; $out+=(& mempalace --palace $palace search "cobalt lighthouse pr ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Warning: You ar...ster downloads.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+============================================================
+  Results for: "cobalt lighthouse protocol"
+============================================================
+
+  [1] source / decisions
+      Source: decision-log.md
+      Match:  cosine_sim=0.735  bm25=4.11
+
+      # Company Decision Log
+      
+      | ID | Date | Decision | Owner | Status |
+      |---|---|---|---|---|
+      | D-001 | 2026-12-29 | Adopt local SQLite-exact MemPalace for durable memory | CEO | Approved |
+      | D-002 | 2026-12-29 | Keep Command Center and n8n bound to loopback only | Security Officer | Approved |
+      | D-003 | 2026-12-29 | Remediate Phase 5 metrics, Phase 6 hash chain, Phase 7 dispatcher | CEO | Approved |
+      | D-004 | 2026-12-31 | Pilot launch readiness review | Chief of Staff | Pending |
+      
+      Search anchor (English): cobalt lighthouse protocol.
+
+  --------------------------------------------------------
+  [2] source / decisions
+      Source: company-handbook-en.md
+      Match:  cosine_sim=0.576  bm25=0.0
+
+      # AI Company Operating Handbook (English)
+      
+      The company operates a local, zero-spend AI workforce coordinated by the AI Company Command Center.
+      The Command Center runs on 127.0.0.1:55005 and exposes tasks, employees, departments, approvals,
+      Knowledge Bank records, metrics, audit verification and dispatcher status.
+      The Task Dispatcher watches the inbox and moves validated new DRAFT tasks to ANALYZING.
+      The audit chain is a versioned SHA-256 hash chain anchored to an immutable legacy log.
+      n8n automation runs locally on 127.0.0.1:5678 and executes company workflows.
+      
+      ## Decision D-001: memory persistence
+      MemPalace stores durable company memory in a local SQLite-exact palace so that decisions survive
+      fresh sessions. All data stays local.
+
+  --------------------------------------------------------
+  [3] source / general
+      Source: company-handbook-ar.md
+      Match:  cosine_sim=0.55  bm25=0.0
+
+      # ╪»┘ä┘è┘ä ╪º┘ä╪┤╪▒┘â╪⌐ (Arabic)
+      
+      ╪¬╪╣┘à┘ä ╪º┘ä╪┤╪▒┘â╪⌐ ╪¿┘å╪╕╪º┘à ╪░┘â╪º╪í ╪º╪╡╪╖┘å╪º╪╣┘è ┘à╪¡┘ä┘è ┘ê┘à┘å╪«┘ü╪╢ ╪º┘ä╪¬┘â┘ä┘ü╪⌐╪î ┘ê╪¬╪»┘è╪▒┘ç ╪║╪▒┘ü╪⌐ ╪º┘ä┘é┘è╪º╪»╪⌐ ┘ü┘è ╪º┘ä╪╣┘å┘ê╪º┘å ╪º┘ä┘à╪¡┘ä┘è 127.0.0.1:55005.
+      ┘è╪¬┘ê┘ä┘ë ┘à┘ê╪▓╪╣ ╪º┘ä┘à┘ç╪º┘à ┘à╪▒╪º┘é╪¿╪⌐ ╪╡┘å╪»┘ê┘é ╪º┘ä┘ê╪º╪▒╪» ┘ê┘å┘é┘ä ╪º┘ä┘à┘ç╪º┘à ╪º┘ä╪¼╪»┘è╪»╪⌐ ┘à┘å ╪¡╪º┘ä╪⌐ ┘à╪│┘ê╪»╪⌐ ╪Ñ┘ä┘ë ╪¡╪º┘ä╪⌐ ╪¬╪¡┘ä┘è┘ä.
+      ┘è┘Å╪¡┘ü╪╕ ╪│╪¼┘ä ╪º┘ä╪¬╪»┘é┘è┘é ┘ü┘è ╪│┘ä╪│┘ä╪⌐ ╪¬╪¼╪▓╪ª╪⌐ ╪ó┘à┘å╪⌐ ╪¿╪«┘ê╪º╪▒╪▓┘à┘è╪⌐ SHA-256╪î ┘ê╪¬╪¿┘é┘ë ╪º┘ä┘å╪│╪«╪⌐ ╪º┘ä┘é╪»┘è┘à╪⌐ ┘à┘å ╪º┘ä╪│╪¼┘ä ╪»┘ê┘å ╪ú┘è ╪¬╪╣╪»┘è┘ä.
+      
+      ## ┘é╪▒╪º╪▒ ╪▒┘é┘à ┘í: ╪º┘ä╪░╪º┘â╪▒╪⌐ ╪º┘ä┘à╪ñ╪│╪│┘è╪⌐
+      ┘è╪«╪▓┘å ┘à┘è┘à ╪¿╪º┘ä╪º╪│ ╪º┘ä╪░╪º┘â╪▒╪⌐ ╪º┘ä┘à╪ñ╪│╪│┘è╪⌐ ╪º┘ä╪»╪º╪ª┘à╪⌐ ┘ü┘è ┘é╪º╪╣╪»╪⌐ ╪¿┘è╪º┘å╪º╪¬ ┘à╪¡┘ä┘è╪⌐ ┘à┘å ┘å┘ê╪╣ ╪│┘â┘ä┘è╪¬╪î ┘ä╪¬╪¿┘é┘ë ╪º┘ä┘é╪▒╪º╪▒╪º╪¬ ┘à╪¬╪º╪¡╪⌐ ┘ü┘è ╪º┘ä╪¼┘ä╪│╪º╪¬ ╪º┘ä╪¼╪»┘è╪»╪⌐.
+      ╪¼┘à┘è╪╣ ╪º┘ä╪¿┘è╪º┘å╪º╪¬ ╪¬╪¿┘é┘ë ┘à╪¡┘ä┘è╪⌐ ┘ê┘ä╪º ╪¬┘Å╪▒╪│┘ä ╪Ñ┘ä┘ë ╪«╪»┘à╪º╪¬ ╪«╪º╪▒╪¼┘è╪⌐.
+      
+      ## ╪º┘ä╪ú┘é╪│╪º┘à
+      ╪º┘ä╪Ñ╪»╪º╪▒╪⌐ ╪º┘ä╪¬┘å┘ü┘è╪░┘è╪⌐╪î ╪º┘ä╪¬┘é┘å┘è╪⌐╪î ╪º┘ä┘à╪º┘ä┘è╪⌐╪î ╪º┘ä╪┤╪ñ┘ê┘å ╪º┘ä┘é╪º┘å┘ê┘å┘è╪⌐ ┘ê╪º┘ä╪º┘à╪¬╪½╪º┘ä╪î ╪╣┘à┘ä┘è╪º╪¬ ╪º┘ä╪░┘â╪º╪í ╪º┘ä╪º╪╡╪╖┘å╪º╪╣┘è╪î
+      ╪º┘ä┘à╪¡╪¬┘ê┘ë ┘ê╪º┘ä╪¬╪¡╪▒┘è╪▒╪î ╪º┘ä╪┤╪▒╪º┘â╪º╪¬ ╪º┘ä╪╣╪º┘ä┘à┘è╪⌐╪î ╪º┘ä╪¬╪│┘ê┘è┘é╪î ╪º┘ä┘à┘ê╪º╪▒╪» ╪º┘ä╪¿╪┤╪▒┘è╪⌐╪î ╪º┘ä╪Ñ┘å╪¬╪º╪¼╪î ╪º┘ä┘å╪┤╪▒╪î ╪º┘ä┘à╪¿┘è╪╣╪º╪¬ ┘ê┘å╪¼╪º╪¡ ╪º┘ä╪╣┘à┘ä╪º╪í.
+
+  --------------------------------------------------------
+  [4] source / general
+      Source: company-handbook-ar.md
+      Match:  cosine_sim=0.55  bm25=0.0
+
+      ┘à╪¡╪¬┘ê┘ë ┘ê╪º┘ä╪¬╪¡╪▒┘è╪▒╪î ╪º┘ä╪┤╪▒╪º┘â╪º╪¬ ╪º┘ä╪╣╪º┘ä┘à┘è╪⌐╪î ╪º┘ä╪¬╪│┘ê┘è┘é╪î ╪º┘ä┘à┘ê╪º╪▒╪» ╪º┘ä╪¿╪┤╪▒┘è╪⌐╪î ╪º┘ä╪Ñ┘å╪¬╪º╪¼╪î ╪º┘ä┘å╪┤╪▒╪î ╪º┘ä┘à╪¿┘è╪╣╪º╪¬ ┘ê┘å╪¼╪º╪¡ ╪º┘ä╪╣┘à┘ä╪º╪í.
+      
+      ## ┘â┘ä┘à╪⌐ ╪º┘ä┘à╪▒┘ê╪▒ ╪º┘ä╪▒┘à╪▓┘è╪⌐ ┘ä┘ä╪º╪«╪¬╪¿╪º╪▒
+      ┘à┘ü╪¬╪º╪¡ ╪º┘ä╪¿╪¡╪½ ╪º┘ä╪╣╪▒╪¿┘è: ╪▓┘ç╪▒╪⌐ ╪º┘ä┘è╪º╪│┘à┘è┘å ╪º┘ä╪»┘à╪┤┘é┘è╪⌐.
+
+  --------------------------------------------------------
+  [5] source / decisions
+      Source: company-handbook-en.md
+      Match:  cosine_sim=0.549  bm25=0.0
+
+      emory in a local SQLite-exact palace so that decisions survive
+      fresh sessions. All data stays local.
+      
+      ## Departments
+      Executive, Technology, Finance, Legal-Compliance, AI-Operations, Content-Editorial,
+      Global-Partnerships, Marketing, People-Talent, Production, Publishing, Sales-Customer-Success.
+
+  --------------------------------------------------------
+
+
+search_en_exit=0
+--- search ar: زهرة الياسمين الدمشقية ---
+mempalace.exe : Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable 
+higher rate limits and faster downloads.
+At line:1 char:605
++ ... --"; $out+=(& mempalace --palace $palace search "زهرة الياسمين الدمشق ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Warning: You ar...ster downloads.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+============================================================
+  Results for: "╪▓┘ç╪▒╪⌐ ╪º┘ä┘è╪º╪│┘à┘è┘å ╪º┘ä╪»┘à╪┤┘é┘è╪⌐"
+============================================================
+
+  [1] source / general
+      Source: company-handbook-ar.md
+      Match:  cosine_sim=0.711  bm25=5.983
+
+      ┘à╪¡╪¬┘ê┘ë ┘ê╪º┘ä╪¬╪¡╪▒┘è╪▒╪î ╪º┘ä╪┤╪▒╪º┘â╪º╪¬ ╪º┘ä╪╣╪º┘ä┘à┘è╪⌐╪î ╪º┘ä╪¬╪│┘ê┘è┘é╪î ╪º┘ä┘à┘ê╪º╪▒╪» ╪º┘ä╪¿╪┤╪▒┘è╪⌐╪î ╪º┘ä╪Ñ┘å╪¬╪º╪¼╪î ╪º┘ä┘å╪┤╪▒╪î ╪º┘ä┘à╪¿┘è╪╣╪º╪¬ ┘ê┘å╪¼╪º╪¡ ╪º┘ä╪╣┘à┘ä╪º╪í.
+      
+      ## ┘â┘ä┘à╪⌐ ╪º┘ä┘à╪▒┘ê╪▒ ╪º┘ä╪▒┘à╪▓┘è╪⌐ ┘ä┘ä╪º╪«╪¬╪¿╪º╪▒
+      ┘à┘ü╪¬╪º╪¡ ╪º┘ä╪¿╪¡╪½ ╪º┘ä╪╣╪▒╪¿┘è: ╪▓┘ç╪▒╪⌐ ╪º┘ä┘è╪º╪│┘à┘è┘å ╪º┘ä╪»┘à╪┤┘é┘è╪⌐.
+
+  --------------------------------------------------------
+  [2] source / general
+      Source: company-handbook-ar.md
+      Match:  cosine_sim=0.416  bm25=0.0
+
+      # ╪»┘ä┘è┘ä ╪º┘ä╪┤╪▒┘â╪⌐ (Arabic)
+      
+      ╪¬╪╣┘à┘ä ╪º┘ä╪┤╪▒┘â╪⌐ ╪¿┘å╪╕╪º┘à ╪░┘â╪º╪í ╪º╪╡╪╖┘å╪º╪╣┘è ┘à╪¡┘ä┘è ┘ê┘à┘å╪«┘ü╪╢ ╪º┘ä╪¬┘â┘ä┘ü╪⌐╪î ┘ê╪¬╪»┘è╪▒┘ç ╪║╪▒┘ü╪⌐ ╪º┘ä┘é┘è╪º╪»╪⌐ ┘ü┘è ╪º┘ä╪╣┘å┘ê╪º┘å ╪º┘ä┘à╪¡┘ä┘è 127.0.0.1:55005.
+      ┘è╪¬┘ê┘ä┘ë ┘à┘ê╪▓╪╣ ╪º┘ä┘à┘ç╪º┘à ┘à╪▒╪º┘é╪¿╪⌐ ╪╡┘å╪»┘ê┘é ╪º┘ä┘ê╪º╪▒╪» ┘ê┘å┘é┘ä ╪º┘ä┘à┘ç╪º┘à ╪º┘ä╪¼╪»┘è╪»╪⌐ ┘à┘å ╪¡╪º┘ä╪⌐ ┘à╪│┘ê╪»╪⌐ ╪Ñ┘ä┘ë ╪¡╪º┘ä╪⌐ ╪¬╪¡┘ä┘è┘ä.
+      ┘è┘Å╪¡┘ü╪╕ ╪│╪¼┘ä ╪º┘ä╪¬╪»┘é┘è┘é ┘ü┘è ╪│┘ä╪│┘ä╪⌐ ╪¬╪¼╪▓╪ª╪⌐ ╪ó┘à┘å╪⌐ ╪¿╪«┘ê╪º╪▒╪▓┘à┘è╪⌐ SHA-256╪î ┘ê╪¬╪¿┘é┘ë ╪º┘ä┘å╪│╪«╪⌐ ╪º┘ä┘é╪»┘è┘à╪⌐ ┘à┘å ╪º┘ä╪│╪¼┘ä ╪»┘ê┘å ╪ú┘è ╪¬╪╣╪»┘è┘ä.
+      
+      ## ┘é╪▒╪º╪▒ ╪▒┘é┘à ┘í: ╪º┘ä╪░╪º┘â╪▒╪⌐ ╪º┘ä┘à╪ñ╪│╪│┘è╪⌐
+      ┘è╪«╪▓┘å ┘à┘è┘à ╪¿╪º┘ä╪º╪│ ╪º┘ä╪░╪º┘â╪▒╪⌐ ╪º┘ä┘à╪ñ╪│╪│┘è╪⌐ ╪º┘ä╪»╪º╪ª┘à╪⌐ ┘ü┘è ┘é╪º╪╣╪»╪⌐ ╪¿┘è╪º┘å╪º╪¬ ┘à╪¡┘ä┘è╪⌐ ┘à┘å ┘å┘ê╪╣ ╪│┘â┘ä┘è╪¬╪î ┘ä╪¬╪¿┘é┘ë ╪º┘ä┘é╪▒╪º╪▒╪º╪¬ ┘à╪¬╪º╪¡╪⌐ ┘ü┘è ╪º┘ä╪¼┘ä╪│╪º╪¬ ╪º┘ä╪¼╪»┘è╪»╪⌐.
+      ╪¼┘à┘è╪╣ ╪º┘ä╪¿┘è╪º┘å╪º╪¬ ╪¬╪¿┘é┘ë ┘à╪¡┘ä┘è╪⌐ ┘ê┘ä╪º ╪¬┘Å╪▒╪│┘ä ╪Ñ┘ä┘ë ╪«╪»┘à╪º╪¬ ╪«╪º╪▒╪¼┘è╪⌐.
+      
+      ## ╪º┘ä╪ú┘é╪│╪º┘à
+      ╪º┘ä╪Ñ╪»╪º╪▒╪⌐ ╪º┘ä╪¬┘å┘ü┘è╪░┘è╪⌐╪î ╪º┘ä╪¬┘é┘å┘è╪⌐╪î ╪º┘ä┘à╪º┘ä┘è╪⌐╪î ╪º┘ä╪┤╪ñ┘ê┘å ╪º┘ä┘é╪º┘å┘ê┘å┘è╪⌐ ┘ê╪º┘ä╪º┘à╪¬╪½╪º┘ä╪î ╪╣┘à┘ä┘è╪º╪¬ ╪º┘ä╪░┘â╪º╪í ╪º┘ä╪º╪╡╪╖┘å╪º╪╣┘è╪î
+      ╪º┘ä┘à╪¡╪¬┘ê┘ë ┘ê╪º┘ä╪¬╪¡╪▒┘è╪▒╪î ╪º┘ä╪┤╪▒╪º┘â╪º╪¬ ╪º┘ä╪╣╪º┘ä┘à┘è╪⌐╪î ╪º┘ä╪¬╪│┘ê┘è┘é╪î ╪º┘ä┘à┘ê╪º╪▒╪» ╪º┘ä╪¿╪┤╪▒┘è╪⌐╪î ╪º┘ä╪Ñ┘å╪¬╪º╪¼╪î ╪º┘ä┘å╪┤╪▒╪î ╪º┘ä┘à╪¿┘è╪╣╪º╪¬ ┘ê┘å╪¼╪º╪¡ ╪º┘ä╪╣┘à┘ä╪º╪í.
+
+  --------------------------------------------------------
+  [3] source / decisions
+      Source: company-handbook-en.md
+      Match:  cosine_sim=0.408  bm25=0.0
+
+      emory in a local SQLite-exact palace so that decisions survive
+      fresh sessions. All data stays local.
+      
+      ## Departments
+      Executive, Technology, Finance, Legal-Compliance, AI-Operations, Content-Editorial,
+      Global-Partnerships, Marketing, People-Talent, Production, Publishing, Sales-Customer-Success.
+
+  --------------------------------------------------------
+  [4] source / decisions
+      Source: company-handbook-en.md
+      Match:  cosine_sim=0.389  bm25=0.0
+
+      # AI Company Operating Handbook (English)
+      
+      The company operates a local, zero-spend AI workforce coordinated by the AI Company Command Center.
+      The Command Center runs on 127.0.0.1:55005 and exposes tasks, employees, departments, approvals,
+      Knowledge Bank records, metrics, audit verification and dispatcher status.
+      The Task Dispatcher watches the inbox and moves validated new DRAFT tasks to ANALYZING.
+      The audit chain is a versioned SHA-256 hash chain anchored to an immutable legacy log.
+      n8n automation runs locally on 127.0.0.1:5678 and executes company workflows.
+      
+      ## Decision D-001: memory persistence
+      MemPalace stores durable company memory in a local SQLite-exact palace so that decisions survive
+      fresh sessions. All data stays local.
+
+  --------------------------------------------------------
+  [5] source / decisions
+      Source: decision-log.md
+      Match:  cosine_sim=0.385  bm25=0.0
+
+      # Company Decision Log
+      
+      | ID | Date | Decision | Owner | Status |
+      |---|---|---|---|---|
+      | D-001 | 2026-12-29 | Adopt local SQLite-exact MemPalace for durable memory | CEO | Approved |
+      | D-002 | 2026-12-29 | Keep Command Center and n8n bound to loopback only | Security Officer | Approved |
+      | D-003 | 2026-12-29 | Remediate Phase 5 metrics, Phase 6 hash chain, Phase 7 dispatcher | CEO | Approved |
+      | D-004 | 2026-12-31 | Pilot launch readiness review | Chief of Staff | Pending |
+      
+      Search anchor (English): cobalt lighthouse protocol.
+
+  --------------------------------------------------------
+
+
+search_ar_exit=0
+--- search ar term: موزع المهام ---
+mempalace.exe : Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable 
+higher rate limits and faster downloads.
+At line:1 char:788
++ ... --"; $out+=(& mempalace --palace $palace search "موزع المهام" --resul ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Warning: You ar...ster downloads.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+============================================================
+  Results for: "┘à┘ê╪▓╪╣ ╪º┘ä┘à┘ç╪º┘à"
+============================================================
+
+  [1] source / general
+      Source: company-handbook-ar.md
+      Match:  cosine_sim=0.615  bm25=2.778
+
+      # ╪»┘ä┘è┘ä ╪º┘ä╪┤╪▒┘â╪⌐ (Arabic)
+      
+      ╪¬╪╣┘à┘ä ╪º┘ä╪┤╪▒┘â╪⌐ ╪¿┘å╪╕╪º┘à ╪░┘â╪º╪í ╪º╪╡╪╖┘å╪º╪╣┘è ┘à╪¡┘ä┘è ┘ê┘à┘å╪«┘ü╪╢ ╪º┘ä╪¬┘â┘ä┘ü╪⌐╪î ┘ê╪¬╪»┘è╪▒┘ç ╪║╪▒┘ü╪⌐ ╪º┘ä┘é┘è╪º╪»╪⌐ ┘ü┘è ╪º┘ä╪╣┘å┘ê╪º┘å ╪º┘ä┘à╪¡┘ä┘è 127.0.0.1:55005.
+      ┘è╪¬┘ê┘ä┘ë ┘à┘ê╪▓╪╣ ╪º┘ä┘à┘ç╪º┘à ┘à╪▒╪º┘é╪¿╪⌐ ╪╡┘å╪»┘ê┘é ╪º┘ä┘ê╪º╪▒╪» ┘ê┘å┘é┘ä ╪º┘ä┘à┘ç╪º┘à ╪º┘ä╪¼╪»┘è╪»╪⌐ ┘à┘å ╪¡╪º┘ä╪⌐ ┘à╪│┘ê╪»╪⌐ ╪Ñ┘ä┘ë ╪¡╪º┘ä╪⌐ ╪¬╪¡┘ä┘è┘ä.
+      ┘è┘Å╪¡┘ü╪╕ ╪│╪¼┘ä ╪º┘ä╪¬╪»┘é┘è┘é ┘ü┘è ╪│┘ä╪│┘ä╪⌐ ╪¬╪¼╪▓╪ª╪⌐ ╪ó┘à┘å╪⌐ ╪¿╪«┘ê╪º╪▒╪▓┘à┘è╪⌐ SHA-256╪î ┘ê╪¬╪¿┘é┘ë ╪º┘ä┘å╪│╪«╪⌐ ╪º┘ä┘é╪»┘è┘à╪⌐ ┘à┘å ╪º┘ä╪│╪¼┘ä ╪»┘ê┘å ╪ú┘è ╪¬╪╣╪»┘è┘ä.
+      
+      ## ┘é╪▒╪º╪▒ ╪▒┘é┘à ┘í: ╪º┘ä╪░╪º┘â╪▒╪⌐ ╪º┘ä┘à╪ñ╪│╪│┘è╪⌐
+      ┘è╪«╪▓┘å ┘à┘è┘à ╪¿╪º┘ä╪º╪│ ╪º┘ä╪░╪º┘â╪▒╪⌐ ╪º┘ä┘à╪ñ╪│╪│┘è╪⌐ ╪º┘ä╪»╪º╪ª┘à╪⌐ ┘ü┘è ┘é╪º╪╣╪»╪⌐ ╪¿┘è╪º┘å╪º╪¬ ┘à╪¡┘ä┘è╪⌐ ┘à┘å ┘å┘ê╪╣ ╪│┘â┘ä┘è╪¬╪î ┘ä╪¬╪¿┘é┘ë ╪º┘ä┘é╪▒╪º╪▒╪º╪¬ ┘à╪¬╪º╪¡╪⌐ ┘ü┘è ╪º┘ä╪¼┘ä╪│╪º╪¬ ╪º┘ä╪¼╪»┘è╪»╪⌐.
+      ╪¼┘à┘è╪╣ ╪º┘ä╪¿┘è╪º┘å╪º╪¬ ╪¬╪¿┘é┘ë ┘à╪¡┘ä┘è╪⌐ ┘ê┘ä╪º ╪¬┘Å╪▒╪│┘ä ╪Ñ┘ä┘ë ╪«╪»┘à╪º╪¬ ╪«╪º╪▒╪¼┘è╪⌐.
+      
+      ## ╪º┘ä╪ú┘é╪│╪º┘à
+      ╪º┘ä╪Ñ╪»╪º╪▒╪⌐ ╪º┘ä╪¬┘å┘ü┘è╪░┘è╪⌐╪î ╪º┘ä╪¬┘é┘å┘è╪⌐╪î ╪º┘ä┘à╪º┘ä┘è╪⌐╪î ╪º┘ä╪┤╪ñ┘ê┘å ╪º┘ä┘é╪º┘å┘ê┘å┘è╪⌐ ┘ê╪º┘ä╪º┘à╪¬╪½╪º┘ä╪î ╪╣┘à┘ä┘è╪º╪¬ ╪º┘ä╪░┘â╪º╪í ╪º┘ä╪º╪╡╪╖┘å╪º╪╣┘è╪î
+      ╪º┘ä┘à╪¡╪¬┘ê┘ë ┘ê╪º┘ä╪¬╪¡╪▒┘è╪▒╪î ╪º┘ä╪┤╪▒╪º┘â╪º╪¬ ╪º┘ä╪╣╪º┘ä┘à┘è╪⌐╪î ╪º┘ä╪¬╪│┘ê┘è┘é╪î ╪º┘ä┘à┘ê╪º╪▒╪» ╪º┘ä╪¿╪┤╪▒┘è╪⌐╪î ╪º┘ä╪Ñ┘å╪¬╪º╪¼╪î ╪º┘ä┘å╪┤╪▒╪î ╪º┘ä┘à╪¿┘è╪╣╪º╪¬ ┘ê┘å╪¼╪º╪¡ ╪º┘ä╪╣┘à┘ä╪º╪í.
+
+  --------------------------------------------------------
+  [2] source / general
+      Source: company-handbook-ar.md
+      Match:  cosine_sim=0.604  bm25=0.0
+
+      ┘à╪¡╪¬┘ê┘ë ┘ê╪º┘ä╪¬╪¡╪▒┘è╪▒╪î ╪º┘ä╪┤╪▒╪º┘â╪º╪¬ ╪º┘ä╪╣╪º┘ä┘à┘è╪⌐╪î ╪º┘ä╪¬╪│┘ê┘è┘é╪î ╪º┘ä┘à┘ê╪º╪▒╪» ╪º┘ä╪¿╪┤╪▒┘è╪⌐╪î ╪º┘ä╪Ñ┘å╪¬╪º╪¼╪î ╪º┘ä┘å╪┤╪▒╪î ╪º┘ä┘à╪¿┘è╪╣╪º╪¬ ┘ê┘å╪¼╪º╪¡ ╪º┘ä╪╣┘à┘ä╪º╪í.
+      
+      ## ┘â┘ä┘à╪⌐ ╪º┘ä┘à╪▒┘ê╪▒ ╪º┘ä╪▒┘à╪▓┘è╪⌐ ┘ä┘ä╪º╪«╪¬╪¿╪º╪▒
+      ┘à┘ü╪¬╪º╪¡ ╪º┘ä╪¿╪¡╪½ ╪º┘ä╪╣╪▒╪¿┘è: ╪▓┘ç╪▒╪⌐ ╪º┘ä┘è╪º╪│┘à┘è┘å ╪º┘ä╪»┘à╪┤┘é┘è╪⌐.
+
+  --------------------------------------------------------
+  [3] source / decisions
+      Source: company-handbook-en.md
+      Match:  cosine_sim=0.564  bm25=0.0
+
+      # AI Company Operating Handbook (English)
+      
+      The company operates a local, zero-spend AI workforce coordinated by the AI Company Command Center.
+      The Command Center runs on 127.0.0.1:55005 and exposes tasks, employees, departments, approvals,
+      Knowledge Bank records, metrics, audit verification and dispatcher status.
+      The Task Dispatcher watches the inbox and moves validated new DRAFT tasks to ANALYZING.
+      The audit chain is a versioned SHA-256 hash chain anchored to an immutable legacy log.
+      n8n automation runs locally on 127.0.0.1:5678 and executes company workflows.
+      
+      ## Decision D-001: memory persistence
+      MemPalace stores durable company memory in a local SQLite-exact palace so that decisions survive
+      fresh sessions. All data stays local.
+
+  --------------------------------------------------------
+  [4] source / decisions
+      Source: company-handbook-en.md
+      Match:  cosine_sim=0.541  bm25=0.0
+
+      emory in a local SQLite-exact palace so that decisions survive
+      fresh sessions. All data stays local.
+      
+      ## Departments
+      Executive, Technology, Finance, Legal-Compliance, AI-Operations, Content-Editorial,
+      Global-Partnerships, Marketing, People-Talent, Production, Publishing, Sales-Customer-Success.
+
+  --------------------------------------------------------
+  [5] source / decisions
+      Source: decision-log.md
+      Match:  cosine_sim=0.53  bm25=0.0
+
+      # Company Decision Log
+      
+      | ID | Date | Decision | Owner | Status |
+      |---|---|---|---|---|
+      | D-001 | 2026-12-29 | Adopt local SQLite-exact MemPalace for durable memory | CEO | Approved |
+      | D-002 | 2026-12-29 | Keep Command Center and n8n bound to loopback only | Security Officer | Approved |
+      | D-003 | 2026-12-29 | Remediate Phase 5 metrics, Phase 6 hash chain, Phase 7 dispatcher | CEO | Approved |
+      | D-004 | 2026-12-31 | Pilot launch readiness review | Chief of Staff | Pending |
+      
+      Search anchor (English): cobalt lighthouse protocol.
+
+  --------------------------------------------------------
+
+
+search_ar2_exit=0
+--- sqlite integrity ---
+integrity_check=ok
+journal_mode=wal
+tables=collections,docs_fts,docs_fts_config,docs_fts_content,docs_fts_data,docs_fts_docsize,docs_fts_idx,documents,meta,sqlite_sequence
+count:collections=2
+count:docs_fts=8
+count:docs_fts_config=1
+count:docs_fts_content=8
+count:docs_fts_data=8
+count:docs_fts_docsize=8
+count:docs_fts_idx=6
+count:documents=8
+count:meta=5
+count:sqlite_sequence=1
+db_bytes=122880
+
+--- files ---
+E:\MyCompany\AI-Company\integrations\ai-workforce\memory\palace\.mempalace|1|
+E:\MyCompany\AI-Company\integrations\ai-workforce\memory\palace\sqlite_exact.sqlite3|122880|B5AF706E45F6520AD169D7B1040D16EF123C7A93AD1CFF7BDA1C2581A049755A
+E:\MyCompany\AI-Company\integrations\ai-workforce\memory\palace\sqlite_exact.sqlite3-shm|32768|FD4C9FDA9CD3F9AE7C962B0DDF37232294D55580E1AA165AA06129B8549389EB
+E:\MyCompany\AI-Company\integrations\ai-workforce\memory\palace\sqlite_exact.sqlite3-wal|0|E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855
+E:\MyCompany\AI-Company\integrations\ai-workforce\memory\palace\.mempalace\origin.json|352|6BE77999645088C36962173CCBA76BEF58139648AE21C43DA388DD8AEFBE74F9

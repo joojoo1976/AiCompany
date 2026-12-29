@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "algorithm": "sha256",
+  "canonicalization": "recursive-key-sort-json",
+  "chainFile": "events.chain.jsonl",
+  "headFile": "events.chain.head.json",
+  "createdAt": "2026-12-29T13:14:31.253Z",
+  "legacy": {
+    "file": "events.jsonl",
+    "exists": true,
+    "bytes": 24523,
+    "lines": 66,
+    "sha256": "f83421b7e8de53c69ea0356affa37e4c17f12c0182379b9eafe996fdc9574aaf",
+    "note": "Legacy log preserved byte-for-byte and excluded from the new chain."
+  },
+  "genesis": {
+    "seq": 1,
+    "eventId": "chain_genesis_f83421b7e8de53c6",
+    "timestamp": "2026-12-29T13:14:31.253Z",
+    "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "hash": "3cff45b1cc07b4fce28353467aa3b656c09a24e9ce31c4bbf94834063313a5ab"
+  }
+}

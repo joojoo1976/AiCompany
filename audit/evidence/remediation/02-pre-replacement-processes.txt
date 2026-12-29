@@ -1,0 +1,60 @@
+﻿timestamp=2026-12-29T15:04:35.9407789+02:00
+--- old process snapshot before replacement ---
+
+
+ProcessId       : 217508
+ParentProcessId : 4544
+Name            : Antigravity.exe
+CreationDate    : 2026-12-29 1:28:30 PM
+CommandLine     : "C:\Users\foryo\AppData\Local\Programs\Antigravity\Antigravity.exe" 
+
+ProcessId       : 1266972
+ParentProcessId : 217508
+Name            : language_server.exe
+CreationDate    : 2026-12-29 1:28:31 PM
+CommandLine     : C:\Users\foryo\AppData\Local\Programs\Antigravity\resources\bin\language_server.exe --standalone 
+                  --override_ide_name antigravity --subclient_type hub --override_ide_version 2.43.1 
+                  --override_user_agent_name antigravity --https_server_port 0 --http_server_port 0 --app_data_dir 
+                  antigravity --api_server_url https://generativelanguage.googleapis.com --cloud_code_endpoint 
+                  https://daily-cloudcode-pa.googleapis.com --enable_sidecars --host_bridge_url=http://127.0.0.1:54556 
+                  --read_host_bridge_token_from_stdin
+
+ProcessId       : 221256
+ParentProcessId : 1266972
+Name            : powershell.exe
+CreationDate    : 2026-12-29 1:29:39 PM
+CommandLine     : C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -Command "try { $OutputEncoding = 
+                  [System.Text.UTF8Encoding]::new($false); [Console]::OutputEncoding = $OutputEncoding } catch {}; cd 
+                  E:\MyCompany\AI-Company ; $env:N8N_HOST=\"0.0.0.0\" ; $env:N8N_PORT=\"5678\" ; node tools/server.js"
+
+ProcessId       : 206964
+ParentProcessId : 221256
+Name            : node.exe
+CreationDate    : 2026-12-29 1:29:41 PM
+CommandLine     : "C:\Program Files\nodejs\node.exe" tools/server.js
+
+ProcessId       : 36984
+ParentProcessId : 1266972
+Name            : powershell.exe
+CreationDate    : 2026-12-29 1:36:56 PM
+CommandLine     : C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -Command "try { $OutputEncoding = 
+                  [System.Text.UTF8Encoding]::new($false); [Console]::OutputEncoding = $OutputEncoding } catch {}; cd 
+                  E:\MyCompany\AI-Company ; node node_modules\n8n\bin\n8n start --host 127.0.0.1 2>&1 | Select-Object 
+                  -Last 15"
+
+ProcessId       : 243548
+ParentProcessId : 36984
+Name            : node.exe
+CreationDate    : 2026-12-29 1:36:57 PM
+CommandLine     : "C:\Program Files\nodejs\node.exe" node_modules\n8n\bin\n8n start --host 127.0.0.1
+
+ProcessId       : 33340
+ParentProcessId : 243548
+Name            : node.exe
+CreationDate    : 2026-12-29 1:37:15 PM
+CommandLine     : node --disallow-code-generation-from-strings --disable-proto=delete --no-experimental-webstorage 
+                  E:\MyCompany\AI-Company\node_modules\@n8n\task-runner\dist\start.js
+
+
+
+

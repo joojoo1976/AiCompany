@@ -1,0 +1,26 @@
+﻿timestamp=2026-12-29T14:20:25.8121234+02:00
+=== mempalace command paths ===
+=== mempalace version exit ===
+output=MemPalace 3.12.1 exit=0
+=== uv tool list ===
+mempalace v3.12.1
+- mempalace
+- mempalace-light-mcp
+- mempalace-mcp
+=== uv tool dir=C:\Users\foryo\AppData\Roaming\uv\tools\mempalace ===
+dir backends exists=True
+dir palace exists=True
+dir mcp_server exists=True
+sqlite_exact.py exists=True
+sqlite_exact.py lines=2270
+=== dist-info metadata ===
+dist_info=mempalace-3.12.1.dist-info
+=== Python version ===
+output=Python 3.15.3 exit=0
+timestamp=2026-12-29T14:20:34.4423050+02:00
+python=C:\Users\foryo\AppData\Roaming\uv\tools\mempalace\Scripts\python.exe
+exit=0
+python 3.13.18
+sqlite3 3.53.1
+numpy 2.6.0
+mempalace_module C:\Users\foryo\AppData\Roaming\uv\tools\mempalace\Lib\site-packages\mempalace\__init__.py

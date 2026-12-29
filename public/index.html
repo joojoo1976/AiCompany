@@ -370,16 +370,7 @@
 
     <!-- APPROVALS TAB -->
     <div id="tab-approvals" class="tab-content" hidden>
-      <div id="approval-list">
-        <div class="task-card pending" id="task-1">
-          <div><div style="font-weight: 700;" id="task1-title">Install `google-workspace-ops`</div><div class="task-desc" id="task1-desc">Requested by HR • Tooling. Security: PASSED.</div></div>
-          <button class="btn-approve" onclick="resolveTask(1)" id="task1-btn">Approve</button>
-        </div>
-        <div class="task-card pending" id="task-2">
-          <div><div style="font-weight: 700;" id="task2-title">Campaign Brief: Harm Reduction 101</div><div class="task-desc" id="task2-desc">Requested by Agency • Marketing Science. Compliance: PENDING.</div></div>
-          <button class="btn-approve" onclick="resolveTask(2)" id="task2-btn">Approve</button>
-        </div>
-      </div>
+      <div id="approval-list"></div>
     </div>
 
     <!-- KNOWLEDGE BANK TAB -->
@@ -681,15 +672,38 @@
       });
     }
 
-    function openProfile(name) {
+    async function openProfile(name) {
       const emp = employees.find(e => e.name === name);
       const isAr = currentLang === 'ar';
       const t = i18n[currentLang];
       const content = document.getElementById('drawer-content');
-      const kpis = isAr ? emp.kpisAr : emp.kpis;
-      content.innerHTML = `<h2>${isAr ? emp.nameAr : emp.name}</h2><p>${isAr ? emp.deptAr : emp.dept} • ${emp.level}</p><hr><h3 style="font-size:12px;color:var(--fg-dim);">${t.drawerSubagent}</h3><code>${emp.subagent}</code><h3 style="margin-top:20px;font-size:12px;color:var(--fg-dim);">${t.drawerKpis}</h3><ul>${kpis.map(k => `<li>• ${k}</li>`).join('')}</ul><h3 style="margin-top:20px;font-size:12px;color:var(--fg-dim);">${t.drawerPhase}</h3><span>${emp.phase}</span>`;
+      const kpis = isAr ? (emp.kpisAr || []) : (emp.kpis || []);
+
+      let tasksHtml = '<p style="font-size:12px;color:var(--fg-dim);">Loading tasks...</p>';
+      content.innerHTML = `<h2>${isAr ? emp.nameAr : emp.name}</h2><p>${isAr ? emp.deptAr : emp.dept} • ${emp.level}</p><hr><h3 style="font-size:12px;color:var(--fg-dim);">${t.drawerSubagent}</h3><code>${emp.subagent}</code><h3 style="margin-top:20px;font-size:12px;color:var(--fg-dim);">${t.drawerKpis}</h3><ul>${kpis.map(k => `<li>• ${k}</li>`).join('')}</ul><h3 style="margin-top:20px;font-size:12px;color:var(--fg-dim);">${t.drawerPhase}</h3><span>${emp.phase}</span><h3 style="margin-top:20px;font-size:12px;color:var(--fg-dim);">Assigned Tasks</h3><div id="drawer-tasks">${tasksHtml}</div>`;
+
       document.getElementById('drawer-overlay').style.display = 'flex';
       setTimeout(() => document.getElementById('drawer').classList.add('open'), 10);
+
+      // Fetch and filter tasks for this employee
+      try {
+        const r = await fetch('/api/tasks');
+        const data = await r.json();
+        const empTasks = (data.tasks || []).filter(task => task.assigned_to === name);
+        const taskList = document.getElementById('drawer-tasks');
+        if (empTasks.length === 0) {
+          taskList.innerHTML = '<p style="font-size:12px;color:var(--fg-dim);">No active tasks assigned.</p>';
+        } else {
+          taskList.innerHTML = empTasks.map(task => `
+            <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px;margin-bottom:8px;font-size:12px;">
+              <div style="font-weight:700;">${esc(task.title)}</div>
+              <div style="color:var(--fg-muted);font-size:10px;margin-top:2px;">${esc(task.task_id)} • ${esc(task.status)}</div>
+            </div>
+          `).join('');
+        }
+      } catch(e) {
+        document.getElementById('drawer-tasks').innerHTML = '<p style="color:var(--danger);font-size:12px;">Error loading tasks.</p>';
+      }
     }
 
     function closeDrawer() {
@@ -699,18 +713,58 @@
 
 async function loadStats() {
       try {
-        const [eRes, dRes, aRes] = await Promise.all([
+        const [eRes, dRes, aRes, mRes] = await Promise.all([
           fetch('/api/employees'),
           fetch('/api/departments'),
-          fetch('/api/approvals')
+          fetch('/api/approvals'),
+          fetch('/api/metrics/summary')
         ]);
-        const [eData, dData, aData] = await Promise.all([eRes.json(), dRes.json(), aRes.json()]);
+        const [eData, dData, aData, mData] = await Promise.all([eRes.json(), dRes.json(), aRes.json(), mRes.json()]);
         document.getElementById('stat-emp-count').textContent = eData.count || 0;
         document.getElementById('stat-dept-count').textContent = dData.count || 0;
         document.getElementById('stat-appr-count').textContent = aData.count || 0;
         const health = (eData.count > 0 && dData.count > 0) ? 'Optimal' : 'Degraded';
         document.getElementById('stat-health').textContent = health;
         document.getElementById('stat-health').style.color = health === 'Optimal' ? 'var(--accent)' : 'var(--warning)';
+
+        // Render Company Intelligence card if container exists, or append to Knowledge/Dashboard
+        let intelContainer = document.getElementById('company-intelligence-metrics');
+        if (!intelContainer && document.getElementById('tab-knowledge')) {
+          const knowledgeTab = document.getElementById('tab-knowledge');
+          const div = document.createElement('div');
+          div.id = 'company-intelligence-metrics';
+          div.className = 'framework-card';
+          div.innerHTML = `
+            <h3 style="color:var(--accent);margin-bottom:12px;">📊 Company Intelligence & Metrics</h3>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;font-size:13px;">
+              <div style="background:var(--bg-surface);padding:12px;border-radius:8px;border:1px solid var(--border);">
+                <div style="color:var(--fg-muted);font-size:11px;">Total Tasks Created</div>
+                <div style="font-size:20px;font-weight:800;color:var(--fg);">${mData.total_tasks_created || 0}</div>
+              </div>
+              <div style="background:var(--bg-surface);padding:12px;border-radius:8px;border:1px solid var(--border);">
+                <div style="color:var(--fg-muted);font-size:11px;">Completed Tasks</div>
+                <div style="font-size:20px;font-weight:800;color:var(--accent);">${mData.total_completed || 0}</div>
+              </div>
+              <div style="background:var(--bg-surface);padding:12px;border-radius:8px;border:1px solid var(--border);">
+                <div style="color:var(--fg-muted);font-size:11px;">Vetoes / Rejections</div>
+                <div style="font-size:20px;font-weight:800;color:var(--danger);">${mData.total_vetoes || 0}</div>
+              </div>
+              <div style="background:var(--bg-surface);padding:12px;border-radius:8px;border:1px solid var(--border);">
+                <div style="color:var(--fg-muted);font-size:11px;">Audit Events Logged</div>
+                <div style="font-size:20px;font-weight:800;color:var(--info);">${mData.audit_events_count || 0}</div>
+              </div>
+            </div>
+            <h4 style="margin-top:16px;margin-bottom:8px;font-size:13px;color:var(--fg);">Department Workload Distribution</h4>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              ${Object.entries(mData.department_workload || {}).map(([dept, count]) => `
+                <div style="background:var(--bg-surface);padding:6px 12px;border-radius:6px;border:1px solid var(--border);font-size:12px;">
+                  <b>${esc(dept)}:</b> ${count} task(s)
+                </div>
+              `).join('') || '<span style="font-size:12px;color:var(--fg-dim);">No tasks recorded yet.</span>'}
+            </div>
+          `;
+          knowledgeTab.prepend(div);
+        }
       } catch(e) {
         document.getElementById('stat-health').textContent = 'Unknown';
         document.getElementById('stat-health').style.color = 'var(--fg-dim)';
@@ -724,6 +778,7 @@ async function loadStats() {
       event.target.classList.add('active');
       if (tabId === 'tasks') { populateAssignees(); loadTasks(); }
       if (tabId === 'knowledge') { loadKnowledge(); }
+      if (tabId === 'approvals') { loadApprovals(); }
     }
 
     async function populateAssignees() {
@@ -845,10 +900,54 @@ async function loadStats() {
       }
     }
 
-    function resolveTask(id) {
-      document.getElementById('task-' + id).style.opacity = '0.4';
-      const el = document.getElementById('stat-appr-count');
-      if (el) el.innerText = Math.max(0, parseInt(el.innerText) - 1);
+    async function loadApprovals() {
+      const container = document.getElementById('approval-list');
+      container.innerHTML = '<div style="color:var(--fg-muted);font-size:12px;">Loading approvals...</div>';
+      try {
+        const r = await fetch('/api/approvals');
+        const data = await r.json();
+        if (!data.approvals || data.approvals.length === 0) {
+          container.innerHTML = '<div style="color:var(--fg-muted);font-size:12px;">No pending approvals.</div>';
+          return;
+        }
+        container.innerHTML = data.approvals.map(t => `
+          <div class="task-card pending" id="approval-${esc(t.task_id)}">
+            <div style="flex: 1;">
+              <div style="font-weight: 700;">${esc(t.title)}</div>
+              <div class="task-desc">
+                ${esc(t.task_id)} • Dept: ${esc(t.department)} • Priority: ${esc(t.priority)}<br>
+                Type: ${esc(t.approval_type)}
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn-approve" onclick="submitApproval('${esc(t.task_id)}','APPROVED')">Approve</button>
+              <button class="btn-reject" onclick="submitApproval('${esc(t.task_id)}','VETOED')">Reject</button>
+              <button class="btn-icon" style="background:var(--bg-card);" onclick="submitApproval('${esc(t.task_id)}','REVISE')">Revise</button>
+            </div>
+          </div>
+        `).join('');
+      } catch(e) {
+        container.innerHTML = '<div style="color:var(--danger);font-size:12px;">Error: ' + e.message + '</div>';
+      }
+    }
+
+    async function submitApproval(id, decision) {
+      try {
+        const r = await fetch('/api/approvals/' + encodeURIComponent(id), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ decision })
+        });
+        const data = await r.json();
+        if (r.ok) {
+          loadApprovals();
+          loadStats();
+        } else {
+          alert('Error: ' + (data.error || r.status));
+        }
+      } catch(e) {
+        alert('Network error: ' + e.message);
+      }
     }
 
     function toggleTheme() {

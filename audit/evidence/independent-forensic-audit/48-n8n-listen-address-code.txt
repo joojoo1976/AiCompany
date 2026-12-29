@@ -1,0 +1,14 @@
+﻿timestamp=2026-12-29T14:22:22.4443147+02:00
+=== @n8n/config GlobalConfig listen_address decorator ===
+ 269:     __metadata("design:type", Number)
+ 270: ], GlobalConfig.prototype, "port", void 0);
+ 271: __decorate([
+ 272:     (0, decorators_1.Env)('N8N_LISTEN_ADDRESS'),
+ 273:     __metadata("design:type", String)
+ 274: ], GlobalConfig.prototype, "listen_address", void 0);
+=== n8n abstract-server.js listener code ===
+ 167: const { port, listen_address: address } = di_1.Container.get(config_1.GlobalConfig);
+ 186: await new Promise((resolve) => this.server.listen(port, address, () => resolve()));
+=== n8n server startup wiring check (listen_address) ===
+line 167: const { port, listen_address: address } = di_1.Container.get(config_1.GlobalConfig);
+line 176: this.logger.error(`n8n's address '${address}' is not available. Please run n8n with a different address, provide correct address in the environment variables N8N_LISTEN_ADDRESS and/or N8N_WORKER_SERVER_ADDRESS.`);

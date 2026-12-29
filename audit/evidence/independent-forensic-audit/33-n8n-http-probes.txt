@@ -1,0 +1,15 @@
+﻿timestamp=2026-12-29T14:04:41.9052935+02:00
+GET /healthz => 200|application/json; charset=utf-8|15 | body={"status":"ok"}
+GET / => 200|text/html; charset=utf-8|2734 | body=<!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8" /> <meta http-equiv="X-UA-Compatible" content="IE=edge" /> <meta name="viewport" content
+GET /rest/settings => 200|application/json; charset=utf-8|963 | body={"data":{"settingsMode":"public","defaultLocale":"en","userManagement":{"authenticationMethod":"email","showSetupOnFirstLoad":true,"smtpSetup":false,"
+GET /rest/workflows => 401|application/json; charset=utf-8|43 | body={"status":"error","message":"Unauthorized"}
+GET /rest/credentials => 401|application/json; charset=utf-8|43 | body={"status":"error","message":"Unauthorized"}
+GET /rest/executions => 401|application/json; charset=utf-8|43 | body={"status":"error","message":"Unauthorized"}
+GET /rest/owner/setup => 404|text/html; charset=utf-8|155 | body=<!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <title>Error</title> </head> <body> <pre>Cannot GET /rest/owner/setup</pre> </body> </h
+POST /mcp => 404|text/html; charset=utf-8|143 | body=<!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <title>Error</title> </head> <body> <pre>Cannot POST /mcp</pre> </body> </html> 
+GET /mcp => 200|text/html; charset=utf-8|2734 | body=<!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8" /> <meta http-equiv="X-UA-Compatible" content="IE=edge" /> <meta name="viewport" content
+GET /mcp-server/sse => 200|text/html; charset=utf-8|2734 | body=<!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8" /> <meta http-equiv="X-UA-Compatible" content="IE=edge" /> <meta name="viewport" content
+GET /mcp-server/message => 200|text/html; charset=utf-8|2734 | body=<!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8" /> <meta http-equiv="X-UA-Compatible" content="IE=edge" /> <meta name="viewport" content
+POST /mcp-server/http => 404|application/json; charset=utf-8|36 | body={"message":"MCP access is disabled"}
+GET /rest/mcp/settings => 404|text/html; charset=utf-8|156 | body=<!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <title>Error</title> </head> <body> <pre>Cannot GET /rest/mcp/settings</pre> </body> </
+GET /rest/mcp/servers => 404|text/html; charset=utf-8|155 | body=<!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <title>Error</title> </head> <body> <pre>Cannot GET /rest/mcp/servers</pre> </body> </h

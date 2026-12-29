@@ -1,0 +1,779 @@
+﻿timestamp=2026-12-29T15:32:31.2345714+02:00
+openclaw_version=OpenClaw 2026.12.23 (f21b3e0)
+### openclaw --help (full)
+
+OpenClaw 2026.12.23 (f21b3e0) ΓÇö All your chats, one OpenClaw.
+
+Usage: openclaw [options] [command]
+
+Options:
+  --container <name>   Run the CLI inside a running Podman/Docker container
+                       named <name> (default: env OPENCLAW_CONTAINER)
+  --dev                Dev profile: isolate state under ~/.openclaw-dev, default
+                       gateway port 19001, and shift derived ports
+                       (browser/canvas)
+  -h, --help           Display help for command
+  --log-level <level>  Global log level override for file + console
+                       (silent|fatal|error|warn|info|debug|trace)
+  --no-color           Disable ANSI colors
+  --profile <name>     Use a named profile (isolates
+                       OPENCLAW_STATE_DIR/OPENCLAW_CONFIG_PATH under
+                       ~/.openclaw-<name>)
+  -V, --version        output the version number
+
+Commands:
+  Hint: commands suffixed with * have subcommands. Run <command> --help for details.
+  acp *                Run an ACP bridge backed by the Gateway
+  agent *              Run an agent turn via the Gateway (use --local for
+                       embedded)
+  agents *             Manage isolated agents (workspaces + auth + routing)
+  approvals *          Manage approval policy and pending requests
+  attach               Attach Claude Code to a gateway session with scoped MCP
+                       tools
+  audit                Inspect activity records and exact-run identity context
+  automations *        Manage automations (alias for cron)
+  backup *             Create, verify, and restore backup archives and SQLite
+                       snapshots
+  browser *            Manage OpenClaw's dedicated browser (Chrome/Chromium)
+  capability *         Run provider capability commands (fallback alias: infer)
+  channels *           Manage connected chat channels and accounts
+  chat                 Open a local terminal UI (alias for tui --local)
+  clawbot *            Legacy clawbot command aliases
+  completion           Generate shell completion script
+  config *             Non-interactive config helpers
+                       (get/set/patch/unset/file/schema/validate). Run without
+                       subcommand for guided setup.
+  configure            Interactive configuration for credentials, channels,
+                       gateway, and agent defaults
+  connect              Connect this machine to an OpenClaw Gateway as a node
+  cron *               Manage automations (via Gateway)
+  daemon *             Manage the Gateway service (launchd/systemd/schtasks)
+  dashboard            Open the Control UI for the local Gateway
+  database *           Inspect database compatibility, manage ownership, and
+                       port database stores
+  devices *            Device pairing and auth tokens (for mobile app setup
+                       codes, use `openclaw qr` instead)
+  directory *          Lookup contact and group IDs (self, peers, groups) for
+                       supported chat channels
+  dns *                DNS helpers for wide-area discovery (Tailscale + CoreDNS)
+  docs                 Search the live OpenClaw docs
+  doctor               Health checks + quick fixes for the gateway and channels
+  exec-approvals *     Manage exec approvals (alias for approvals)
+  exec-policy *        Show or synchronize requested exec policy with host
+                       approvals
+  file-transfer *      Review file-transfer standing approvals
+  gateway *            Run, inspect, and query the WebSocket Gateway
+  health               Fetch health from the running gateway
+  help                 Display help for command
+  hooks *              Manage internal agent hooks
+  id *                 OpenClaw ID remote access of this machine's Gateway
+  infer *              Run provider-backed inference commands through a stable
+                       CLI surface
+  logs                 Tail gateway file logs via RPC
+  mcp *                Manage OpenClaw mcp.servers config and channel bridge
+  memory *             Search, inspect, and reindex memory files
+  message *            Send, read, and manage messages and channel actions
+  migrate *            Import state from another agent system
+  models *             Model discovery, scanning, and configuration
+  node *               Run and manage the headless node host service
+  nodes *              Manage gateway-owned nodes (pairing, status, invoke, and
+                       media)
+  onboard *            Guided setup for auth, models, Gateway, workspace,
+                       channels, and skills
+  pair                 Approve a browser showing a pairing code
+  pairing *            Secure DM pairing (approve inbound requests)
+  plugins *            Manage OpenClaw plugins and extensions
+  promos *             Discover and claim promotional model offers from ClawHub
+  proxy *              Run the OpenClaw debug proxy and inspect captured traffic
+  qr                   Generate a mobile pairing QR code and setup code
+  reset                Reset local config/state (keeps the CLI installed)
+  resume               Resume a recent Gateway session in the TUI
+  sandbox *            Manage sandbox containers (Docker-based agent isolation)
+  secrets *            Secrets runtime controls
+  security *           Audit local config and state for common security
+                       foot-guns
+  sessions *           List stored conversation sessions
+  setup                Chat with OpenClaw; onboard when setup is incomplete
+  skills *             List and inspect available skills
+  status               Show channel health and recent session recipients
+  storage *            List, initialize, and test configured storage locations
+  system *             System tools (events, heartbeat, presence)
+  telemetry *          Inspect and manage anonymous usage telemetry
+  templates *          Author and add OpenClaw Templates
+  terminal             Open a local terminal UI (alias for tui --local)
+  tools *              Inspect and manage learned tool usage
+  transcripts *        Inspect stored transcripts
+  triage               Collect sanitized diagnostics and open a local coding
+                       agent for repair
+  tui                  Open a terminal UI connected to the Gateway
+  uninstall            Uninstall the gateway service + local data
+  update *             Update OpenClaw and inspect update channel status
+  users *              Manage durable user profiles and email aliases
+  webhooks *           Webhook helpers and integrations
+  worker               Run the restricted cloud worker runtime
+  worktrees *          Create, inspect, restore, and clean up managed worktrees
+
+Examples:
+  openclaw onboard
+    Run guided setup for a local Gateway, workspace, auth, and channels.
+  openclaw setup --baseline
+    Create the baseline config, workspace, and session folders.
+  openclaw configure
+    Change models, Gateway, channels, plugins, skills, and health checks.
+  openclaw status
+    Check Gateway, channel, model, and recent-session status.
+  openclaw doctor --fix
+    Repair common config, service, plugin, and channel problems.
+  openclaw channels add
+    Add or update a chat channel account with guided prompts.
+  openclaw channels status
+    See connected messaging accounts and login state.
+  openclaw --dev gateway
+    Run a dev Gateway (isolated state/config) on ws://127.0.0.1:19001.
+  openclaw gateway run --force
+    Start the Gateway and replace anything bound to its port.
+  openclaw models status
+    Show model/provider auth health before running agents.
+  openclaw plugins list
+    Inspect enabled, disabled, and installed plugins.
+  openclaw agent --to +15555550123 --message "Run summary" --deliver
+    Run one agent turn through the Gateway and optionally deliver the reply.
+  openclaw message send --channel telegram --target @mychat --message "Hi"
+    Send via your Telegram bot.
+
+Docs: https://docs.openclaw.ai/cli
+Support: https://community.openclaw.ai/
+
+
+### openclaw channels --help
+
+OpenClaw 2026.12.23 (f21b3e0) ΓÇö All your chats, one OpenClaw.
+
+Usage: openclaw channels [options] [command]
+
+Manage connected chat channels and accounts
+
+Options:
+  --agent <id>  Agent owner for channel commands that require workspace context
+  -h, --help    Display help for command
+
+Commands:
+  add           Add or update a channel account
+  capabilities  Show provider capabilities (intents/scopes + supported features)
+  dead-letters  Inspect and resubmit failed inbound channel events
+  list          List chat channels (configured by default; pass --all for
+                installable catalog)
+  login         Link a channel account (if supported)
+  logout        Log out of a channel session (if supported)
+  logs          Show recent channel logs from the gateway log file
+  remove        Disable or delete a channel account
+  resolve       Resolve channel/user names to IDs
+  status        Show channel status (use openclaw status --deep for a full
+                connection check)
+
+Examples:
+  openclaw channels list
+    List configured channels.
+  openclaw channels list --all
+    Show configured, bundled, and installable channels.
+  openclaw channels add
+    Open guided channel setup.
+  openclaw channels status --probe
+    Check channel status and connectivity.
+  openclaw channels add --channel telegram --token <token>
+    Add or update a channel account non-interactively.
+  openclaw channels login --channel whatsapp
+    Link a WhatsApp Web account.
+
+Docs: https://docs.openclaw.ai/cli/channels
+
+
+exit=0
+
+### openclaw gateway --help
+
+OpenClaw 2026.12.23 (f21b3e0) ΓÇö All your chats, one OpenClaw.
+
+Usage: openclaw gateway [options] [command]
+
+Run, inspect, and query the WebSocket Gateway
+
+Options:
+  --allow-unconfigured      Allow gateway start without enforcing
+                            gateway.mode=local in config (does not repair
+                            config) (default: false)
+  --ambient-channels        Allow the gateway to auto-configure channels from
+                            ambient environment variables (default: false)
+  --auth <mode>             Gateway auth mode
+                            ("none"|"token"|"password"|"trusted-proxy")
+  --bind <mode>             Bind mode
+                            ("loopback"|"lan"|"tailnet"|"auto"|"custom").
+                            Defaults to config gateway.bind (or loopback).
+  --claude-cli-logs         Deprecated alias for --cli-backend-logs (default:
+                            false)
+  --cli-backend-logs        Only show CLI backend logs in the console (includes
+                            stdout/stderr) (default: false)
+  --compact                 Alias for "--ws-log compact" (default: false)
+  --dev                     Create a dev config + workspace if missing (no
+                            BOOTSTRAP.md) (default: false)
+  --dev-ambient-channels    Deprecated alias for --ambient-channels (default:
+                            false)
+  --force                   Kill any existing listener on the target port before
+                            starting (default: false)
+  -h, --help                Display help for command
+  --password <password>     Password for auth mode=password
+  --password-file <path>    Read gateway password from file
+  --port <port>             Port for the gateway WebSocket
+  --raw-stream              Log raw model stream events to jsonl (default:
+                            false)
+  --raw-stream-path <path>  Raw stream jsonl path
+  --reset                   Reset dev config + credentials + sessions +
+                            workspace (requires --dev) (default: false)
+  --tailscale <mode>        Tailscale exposure mode ("off"|"serve"|"funnel")
+  --token <token>           Shared token required in connect.params.auth.token
+                            (default: OPENCLAW_GATEWAY_TOKEN env if set)
+  --verbose                 Verbose logging to stdout/stderr (default: false)
+  --ws-log <style>          WebSocket log style ("auto"|"full"|"compact")
+                            (default: "auto")
+
+Commands:
+  auth-token                Reveal the configured shared Gateway token
+  call                      Call a Gateway method
+  diagnostics               Export local support diagnostics
+  discover                  Discover gateways via Bonjour (local + wide-area if
+                            configured)
+  health                    Fetch Gateway health
+  install                   Install and start the Gateway service
+                            (launchd/systemd/schtasks)
+  probe                     Show gateway reachability, auth capability, and
+                            read-check summary (local + remote)
+  restart                   Restart the Gateway service
+                            (launchd/systemd/schtasks)
+  resume                    Release a cooperative Gateway suspension
+  run                       Run the WebSocket Gateway (foreground)
+  stability                 Fetch payload-free Gateway stability diagnostics
+  start                     Start the Gateway service (launchd/systemd/schtasks)
+  status                    Show gateway service status + check
+                            connectivity/capability
+  stop                      Stop the Gateway service (launchd/systemd/schtasks)
+  suspend                   Prepare the Gateway for cooperative host suspension
+  uninstall                 Uninstall the Gateway service
+                            (launchd/systemd/schtasks)
+  usage-cost                Fetch usage cost summary from session logs
+
+Examples:
+  openclaw gateway run
+    Run the gateway in the foreground.
+  openclaw gateway status
+    Show service status plus connectivity/capability.
+  openclaw gateway auth-token --show
+    Reveal the shared token interactively.
+  openclaw gateway discover
+    Find local and wide-area gateway beacons.
+  openclaw gateway stability
+    Show recent stability diagnostics.
+  openclaw gateway call health
+    Call a gateway RPC method directly.
+
+Docs: https://docs.openclaw.ai/cli/gateway
+
+
+exit=0
+
+### openclaw config --help
+
+OpenClaw 2026.12.23 (f21b3e0) ΓÇö All your chats, one OpenClaw.
+
+Usage: openclaw config [options] [command]
+
+Non-interactive config helpers (get/set/patch/unset/file/schema/validate). Run
+without subcommand for guided setup.
+
+Options:
+  -h, --help           Display help for command
+  --section <section>  Configuration sections for guided setup (repeatable). Use
+                       with no subcommand. (default: [])
+
+Commands:
+  file                 Print the active config file path
+  get                  Get a config value by dot path
+  patch                Patch config from a JSON5 object in one validated write.
+                       Objects merge recursively, arrays/scalars replace, and
+                       null deletes a path.
+                       Examples:
+                       openclaw config patch --file ./openclaw.patch.json5
+                       --dry-run
+                       openclaw config patch --stdin
+  schema               Print the JSON schema for openclaw.json
+  set                  Set config values by path (value mode, ref/provider
+                       builder mode, or batch JSON mode).
+                       Examples:
+                       openclaw config set gateway.port 19001 --strict-json
+                       openclaw config set channels.discord.token --ref-provider
+                       default --ref-source env --ref-id DISCORD_BOT_TOKEN
+                       openclaw config set secrets.providers.vault
+                       --provider-source file --provider-path
+                       /etc/openclaw/secrets.json --provider-mode json
+                       openclaw config set --batch-file ./config-set.batch.json
+                       --dry-run
+  unset                Remove a config value by dot path
+  validate             Validate the current config against the schema without
+                       starting the gateway
+
+Docs: https://docs.openclaw.ai/cli/config
+
+
+exit=0
+
+### openclaw plugins list
+Plugins (49/80 enabled)
+Trust is provenance, not a code-safety guarantee.
+Source roots:
+  stock: C:\Users\foryo\AppData\Roaming\npm\node_modules\openclaw\dist\extensions
+
++-----------------------+-------------------+----------+----------+--------------------------+------------+------------+
+| Name                  | ID                | Format   | Status   | Source                   | Version    | Trust      |
++-----------------------+-------------------+----------+----------+--------------------------+------------+------------+
+| A2A                   | a2a               | openclaw | disabled | stock:a2a/index.js       | 2026.12.23 | bundled    |
+|                       |                   |          |          | A2A v1.0 Agent-to-Agent  |            |            |
+|                       |                   |          |          | protocol channel plugin. |            |            |
+| Active Memory         | active-memory     | openclaw | disabled | stock:active-memory/     |            | bundled    |
+|                       |                   |          |          | index.js                 |            |            |
+|                       |                   |          |          | Runs bounded pre-reply   |            |            |
+|                       |                   |          |          | memory retrieval and     |            |            |
+|                       |                   |          |          | implements per-agent     |            |            |
+|                       |                   |          |          | Remember across          |            |            |
+|                       |                   |          |          | conversations for        |            |            |
+|                       |                   |          |          | eligible private         |            |            |
+|                       |                   |          |          | conversations.           |            |            |
+| @openclaw/admin-http- | admin-http-rpc    | openclaw | disabled | stock:admin-http-rpc/    | 2026.12.23 | bundled    |
+| rpc                   |                   |          |          | index.js                 |            |            |
+|                       |                   |          |          | OpenClaw admin HTTP RPC  |            |            |
+|                       |                   |          |          | endpoint                 |            |            |
+| Advisor               | advisor           | openclaw | disabled | stock:advisor/index.js   | 2026.12.23 | bundled    |
+|                       |                   |          |          | Reviews ongoing agent    |            |            |
+|                       |                   |          |          | work on the session's    |            |            |
+|                       |                   |          |          | own model and offers     |            |            |
+|                       |                   |          |          | one short correction.    |            |            |
+| Agent Guidance        | agent-guidance    | openclaw | disabled | stock:agent-guidance/    | 2026.12.23 | bundled    |
+|                       |                   |          |          | index.js                 |            |            |
+|                       |                   |          |          | Shares instruction       |            |            |
+|                       |                   |          |          | files across selected    |            |            |
+|                       |                   |          |          | agents without editing   |            |            |
+|                       |                   |          |          | their workspace files.   |            |            |
+| OpenAI Agents API     | agentsapi         | openclaw | disabled | stock:agentsapi/index.js | 2026.12.23 | bundled    |
+|                       |                   |          |          | OpenAI Agents API        |            |            |
+|                       |                   |          |          | harness with hosted or   |            |            |
+|                       |                   |          |          | self-hosted sessions.    |            |            |
+| @openclaw/alibaba-    | alibaba           | openclaw | enabled  | stock:alibaba/index.js   | 2026.12.23 | bundled    |
+| provider              |                   |          |          | OpenClaw Alibaba Model   |            |            |
+|                       |                   |          |          | Studio video provider    |            |            |
+|                       |                   |          |          | plugin                   |            |            |
+| Anthropic             | anthropic         | openclaw | enabled  | stock:anthropic/index.js | 2026.12.23 | bundled    |
+|                       |                   |          |          | Anthropic models,        |            |            |
+|                       |                   |          |          | Claude CLI, and native   |            |            |
+|                       |                   |          |          | Claude session catalog.  |            |            |
+| Apple Foundation      | apple-fm          | openclaw | disabled | stock:apple-fm/index.js  | 2026.12.23 | bundled    |
+| Models                |                   |          |          | On-device Apple          |            |            |
+|                       |                   |          |          | Intelligence inference   |            |            |
+|                       |                   |          |          | for lightweight setup    |            |            |
+|                       |                   |          |          | and short tasks.         |            |            |
+| Auto Review           | autoreview        | openclaw | disabled | stock:autoreview/index.  | 2026.12.23 | bundled    |
+|                       |                   |          |          | js                       |            |            |
+|                       |                   |          |          | Review changes in the    |            |            |
+|                       |                   |          |          | current sandbox with     |            |            |
+|                       |                   |          |          | the installed Auto       |            |            |
+|                       |                   |          |          | Review helper.           |            |            |
+| Azure Speech          | azure-speech      | openclaw | enabled  | stock:azure-speech/      | 2026.12.23 | bundled    |
+|                       |                   |          |          | index.js                 |            |            |
+|                       |                   |          |          | Azure AI Speech text-to- |            |            |
+|                       |                   |          |          | speech (MP3, native Ogg/ |            |            |
+|                       |                   |          |          | Opus voice notes, PCM    |            |            |
+|                       |                   |          |          | telephony).              |            |            |
+| @openclaw/beam        | beam              | openclaw | disabled | stock:beam/index.js      | 2026.12.23 | bundled    |
+|                       |                   |          |          | Receive coding-session   |            |            |
+|                       |                   |          |          | snapshots for viewing    |            |            |
+|                       |                   |          |          | and Team handoff         |            |            |
+| @openclaw/bifrost-    | bifrost           | openclaw | enabled  | stock:bifrost/index.js   | 2026.12.23 | bundled    |
+| provider              |                   |          |          | OpenClaw Bifrost         |            |            |
+|                       |                   |          |          | provider plugin          |            |            |
+| Bonjour Gateway       | bonjour           | openclaw | disabled | stock:bonjour/index.js   | 2026.12.23 | bundled    |
+| Discovery             |                   |          |          | Advertise the local      |            |            |
+|                       |                   |          |          | OpenClaw gateway over    |            |            |
+|                       |                   |          |          | Bonjour/mDNS.            |            |            |
+| @openclaw/browser-    | browser           | openclaw | enabled  | stock:browser/index.js   | 2026.12.23 | bundled    |
+| plugin                |                   |          |          | OpenClaw browser tool    |            |            |
+|                       |                   |          |          | plugin                   |            |            |
+| Canvas                | canvas            | openclaw | enabled  | stock:canvas/index.js    | 2026.12.23 | bundled    |
+|                       |                   |          |          | Presents hosted widget   |            |            |
+|                       |                   |          |          | documents on paired      |            |            |
+|                       |                   |          |          | macOS panels.            |            |            |
+| @openclaw/clawrouter  | clawrouter        | openclaw | enabled  | stock:clawrouter/index.  | 2026.12.23 | bundled    |
+|                       |                   |          |          | js                       |            |            |
+|                       |                   |          |          | OpenClaw ClawRouter      |            |            |
+|                       |                   |          |          | plugin                   |            |            |
+| Cloudflare            | cloudflare        | openclaw | disabled | stock:cloudflare/index.  | 2026.12.23 | bundled    |
+|                       |                   |          |          | js                       |            |            |
+|                       |                   |          |          | Cloudflare R2 storage    |            |            |
+|                       |                   |          |          | for named OpenClaw       |            |            |
+|                       |                   |          |          | storage locations.       |            |            |
+| QuickJS Code Mode     | code-mode-quickjs | openclaw | disabled | stock:code-mode-quickjs/ | 2026.12.23 | bundled    |
+|                       |                   |          |          | index.js                 |            |            |
+|                       |                   |          |          | Hardened JavaScript      |            |            |
+|                       |                   |          |          | execution for Code Mode  |            |            |
+|                       |                   |          |          | using QuickJS in         |            |            |
+|                       |                   |          |          | WebAssembly.             |            |            |
+| @openclaw/copilot-    | copilot-proxy     | openclaw | enabled  | stock:copilot-proxy/     | 2026.12.23 | bundled    |
+| proxy                 |                   |          |          | index.js                 |            |            |
+|                       |                   |          |          | OpenClaw Copilot Proxy   |            |            |
+|                       |                   |          |          | provider plugin          |            |            |
+| Crabbox Worker        | crabbox           | openclaw | disabled | stock:crabbox/index.js   | 2026.12.23 | bundled    |
+| Provider              |                   |          |          | Cloud worker provider    |            |            |
+|                       |                   |          |          | and lease-backed         |            |            |
+|                       |                   |          |          | sandbox backend for the  |            |            |
+|                       |                   |          |          | Crabbox CLI.             |            |            |
+| CUA Computer          | cua-computer      | openclaw | enabled  | stock:cua-computer/      | 2026.12.23 | bundled    |
+|                       |                   |          |          | index.js                 |            |            |
+|                       |                   |          |          | Experimental CUA Driver  |            |            |
+|                       |                   |          |          | computer control for     |            |            |
+|                       |                   |          |          | macOS, Windows, and      |            |            |
+|                       |                   |          |          | Linux node hosts.        |            |            |
+| Deep Research         | deep-research     | openclaw | enabled  | stock:deep-research/     | 2026.12.23 | bundled    |
+|                       |                   |          |          | index.js                 |            |            |
+|                       |                   |          |          | Bounded research with    |            |            |
+|                       |                   |          |          | source-backed findings   |            |            |
+|                       |                   |          |          | and explicit gaps.       |            |            |
+| @openclaw/deepgram-   | deepgram          | openclaw | enabled  | stock:deepgram/index.js  | 2026.12.23 | bundled    |
+| provider              |                   |          |          | Deepgram audio           |            |            |
+|                       |                   |          |          | transcription with Nova  |            |            |
+|                       |                   |          |          | and Flux models, plus    |            |            |
+|                       |                   |          |          | realtime speech          |            |            |
+|                       |                   |          |          | recognition.             |            |            |
+| Device Pairing        | device-pair       | openclaw | enabled  | stock:device-pair/index. |            | bundled    |
+|                       |                   |          |          | js                       |            |            |
+|                       |                   |          |          | Generate setup codes     |            |            |
+|                       |                   |          |          | and approve device       |            |            |
+|                       |                   |          |          | pairing requests.        |            |            |
+| Document Extraction   | document-extract  | openclaw | enabled  | stock:document-extract/  | 2026.12.23 | bundled    |
+|                       |                   |          |          | index.js                 |            |            |
+|                       |                   |          |          | Extract text and         |            |            |
+|                       |                   |          |          | fallback page images     |            |            |
+|                       |                   |          |          | from local document      |            |            |
+|                       |                   |          |          | attachments.             |            |            |
+| @openclaw/elevenlabs- | elevenlabs        | openclaw | enabled  | stock:elevenlabs/index.  | 2026.12.23 | bundled    |
+| speech                |                   |          |          | js                       |            |            |
+|                       |                   |          |          | OpenClaw ElevenLabs      |            |            |
+|                       |                   |          |          | speech plugin            |            |            |
+| @openclaw/fal-        | fal               | openclaw | enabled  | stock:fal/index.js       | 2026.12.23 | bundled    |
+| provider              |                   |          |          | OpenClaw fal provider    |            |            |
+|                       |                   |          |          | plugin                   |            |            |
+| File Transfer         | file-transfer     | openclaw | enabled  | stock:file-transfer/     | 2026.12.23 | bundled    |
+|                       |                   |          |          | index.js                 |            |            |
+|                       |                   |          |          | Fetch, list, and write   |            |            |
+|                       |                   |          |          | files on paired nodes    |            |            |
+|                       |                   |          |          | via dedicated node       |            |            |
+|                       |                   |          |          | commands. Bypasses bash  |            |            |
+|                       |                   |          |          | stdout truncation by     |            |            |
+|                       |                   |          |          | using base64 over node.  |            |            |
+|                       |                   |          |          | invoke for binaries up   |            |            |
+|                       |                   |          |          | to 16 MB.                |            |            |
+| Geolocation           | geolocation       | openclaw | enabled  | stock:geolocation/index. | 2026.12.23 | bundled    |
+|                       |                   |          |          | js                       |            |            |
+|                       |                   |          |          | Resolves client IP       |            |            |
+|                       |                   |          |          | addresses to a coarse    |            |            |
+|                       |                   |          |          | city using a locally     |            |            |
+|                       |                   |          |          | cached IP-geolocation    |            |            |
+|                       |                   |          |          | database.                |            |            |
+| GitHub                | github            | openclaw | enabled  | stock:github/index.js    | 2026.12.23 | bundled    |
+|                       |                   |          |          | Public GitHub link       |            |            |
+|                       |                   |          |          | previews and document    |            |            |
+|                       |                   |          |          | reader.                  |            |            |
+| @openclaw/github-     | github-copilot    | openclaw | enabled  | stock:github-copilot/    | 2026.12.23 | bundled    |
+| copilot-provider      |                   |          |          | index.js                 |            |            |
+|                       |                   |          |          | OpenClaw GitHub Copilot  |            |            |
+|                       |                   |          |          | provider plugin          |            |            |
+| @openclaw/google-     | google            | openclaw | enabled  | stock:google/index.js    | 2026.12.23 | bundled    |
+| plugin                |                   |          |          | OpenClaw Google plugin   |            |            |
+| Hugging Face          | huggingface       | openclaw | enabled  | stock:huggingface/index. | 2026.12.23 | bundled    |
+|                       |                   |          |          | js                       |            |            |
+|                       |                   |          |          | Inference Providers and  |            |            |
+|                       |                   |          |          | optional Hub tools for   |            |            |
+|                       |                   |          |          | models, datasets,        |            |            |
+|                       |                   |          |          | Spaces, and papers.      |            |            |
+| IMAP email trigger    | imap              | openclaw | disabled | stock:imap/index.js      | 2026.12.23 | bundled    |
+|                       |                   |          |          | Watch IMAP mailboxes     |            |            |
+|                       |                   |          |          | and dispatch             |            |            |
+|                       |                   |          |          | authenticated incoming   |            |            |
+|                       |                   |          |          | email to isolated agent  |            |            |
+|                       |                   |          |          | sessions.                |            |            |
+| @openclaw/kie-        | kie               | openclaw | enabled  | stock:kie/index.js       | 2026.12.23 | bundled    |
+| provider              |                   |          |          | OpenClaw Kie AI video    |            |            |
+|                       |                   |          |          | provider plugin          |            |            |
+| Knowledge             | knowledge         | openclaw | disabled | stock:knowledge/index.js | 2026.12.23 | bundled    |
+|                       |                   |          |          | Evidence-backed          |            |            |
+|                       |                   |          |          | knowledge, inspectable   |            |            |
+|                       |                   |          |          | in OpenClaw.             |            |            |
+| Linux Node            | linux-node        | openclaw | enabled  | stock:linux-node/index.  | 2026.12.23 | bundled    |
+|                       |                   |          |          | js                       |            |            |
+|                       |                   |          |          | Desktop notifications,   |            |            |
+|                       |                   |          |          | camera capture, and      |            |            |
+|                       |                   |          |          | location for Linux node  |            |            |
+|                       |                   |          |          | hosts.                   |            |            |
+| @openclaw/litellm-    | litellm           | openclaw | enabled  | stock:litellm/index.js   | 2026.12.23 | bundled    |
+| provider              |                   |          |          | OpenClaw LiteLLM         |            |            |
+|                       |                   |          |          | provider plugin          |            |            |
+| llama.cpp Provider    | llama-cpp         | openclaw | enabled  | stock:llama-cpp/index.js | 2026.12.23 | bundled    |
+|                       |                   |          |          | Managed and external     |            |            |
+|                       |                   |          |          | llama.cpp servers for    |            |            |
+|                       |                   |          |          | GGUF chat, embeddings    |            |            |
+|                       |                   |          |          | and local images.        |            |            |
+| LLM Task              | llm-task          | openclaw | disabled | stock:llm-task/index.js  | 2026.12.23 | bundled    |
+|                       |                   |          |          | Generic JSON-only LLM    |            |            |
+|                       |                   |          |          | tool for structured      |            |            |
+|                       |                   |          |          | tasks callable from      |            |            |
+|                       |                   |          |          | workflows.               |            |            |
+| @openclaw/llmman-     | llmman            | openclaw | enabled  | stock:llmman/index.js    | 2026.12.23 | bundled    |
+| provider              |                   |          |          | OpenClaw llmman          |            |            |
+|                       |                   |          |          | provider plugin          |            |            |
+| @openclaw/lmstudio-   | lmstudio          | openclaw | enabled  | stock:lmstudio/index.js  | 2026.12.23 | bundled    |
+| provider              |                   |          |          | OpenClaw LM Studio       |            |            |
+|                       |                   |          |          | provider plugin          |            |            |
+| Logbook               | logbook           | openclaw | disabled | stock:logbook/index.js   | 2026.12.23 | bundled    |
+|                       |                   |          |          | Automatic work journal:  |            |            |
+|                       |                   |          |          | captures periodic        |            |            |
+|                       |                   |          |          | screen snapshots from a  |            |            |
+|                       |                   |          |          | paired node and turns    |            |            |
+|                       |                   |          |          | them into a reviewable   |            |            |
+|                       |                   |          |          | timeline of your day.    |            |            |
+| MCP Events            | mcp-events        | openclaw | disabled | stock:mcp-events/index.  | 2026.12.23 | bundled    |
+|                       |                   |          |          | js                       |            |            |
+|                       |                   |          |          | Subscribe to events      |            |            |
+|                       |                   |          |          | from configured MCP      |            |            |
+|                       |                   |          |          | accounts and trigger     |            |            |
+|                       |                   |          |          | authored automations.    |            |            |
+| MCP Relay             | mcp-relay         | openclaw | disabled | stock:mcp-relay/index.js | 2026.12.23 | bundled    |
+|                       |                   |          |          | Connect remote MCP       |            |            |
+|                       |                   |          |          | clients to your          |            |            |
+|                       |                   |          |          | OpenClaw Gateway         |            |            |
+| OpenClaw Memory       | memory-core       | openclaw | enabled  | stock:memory-core/index. | 2026.12.23 | bundled    |
+|                       |                   |          |          | js                       |            |            |
+|                       |                   |          |          | OpenClaw core memory     |            |            |
+|                       |                   |          |          | search plugin            |            |            |
+| Memory Wiki           | memory-wiki       | openclaw | disabled | stock:memory-wiki/index. | 2026.12.23 | bundled    |
+|                       |                   |          |          | js                       |            |            |
+|                       |                   |          |          | Persistent wiki          |            |            |
+|                       |                   |          |          | compiler and Obsidian-   |            |            |
+|                       |                   |          |          | friendly knowledge       |            |            |
+|                       |                   |          |          | vault for OpenClaw.      |            |            |
+| @openclaw/microsoft-  | microsoft         | openclaw | enabled  | stock:microsoft/index.js | 2026.12.23 | bundled    |
+| speech                |                   |          |          | OpenClaw Microsoft       |            |            |
+|                       |                   |          |          | speech plugin            |            |            |
+| @openclaw/microsoft-  | microsoft-foundry | openclaw | enabled  | stock:microsoft-foundry/ | 2026.12.23 | bundled    |
+| foundry               |                   |          |          | index.js                 |            |            |
+|                       |                   |          |          | OpenClaw Microsoft       |            |            |
+|                       |                   |          |          | Foundry provider plugin  |            |            |
+| Claude Migration      | migrate-claude    | openclaw | disabled | stock:migrate-claude/    | 2026.12.23 | bundled    |
+|                       |                   |          |          | index.js                 |            |            |
+|                       |                   |          |          | Imports Claude Code and  |            |            |
+|                       |                   |          |          | Claude Desktop           |            |            |
+|                       |                   |          |          | instructions, MCP        |            |            |
+|                       |                   |          |          | servers, skills, and     |            |            |
+|                       |                   |          |          | safe configuration into  |            |            |
+|                       |                   |          |          | OpenClaw.                |            |            |
+| Hermes Migration      | migrate-hermes    | openclaw | disabled | stock:migrate-hermes/    | 2026.12.23 | bundled    |
+|                       |                   |          |          | index.js                 |            |            |
+|                       |                   |          |          | Imports Hermes           |            |            |
+|                       |                   |          |          | configuration,           |            |            |
+|                       |                   |          |          | memories, skills, and    |            |            |
+|                       |                   |          |          | supported credentials    |            |            |
+|                       |                   |          |          | into OpenClaw.           |            |            |
+| @openclaw/minimax-    | minimax           | openclaw | enabled  | stock:minimax/index.js   | 2026.12.23 | bundled    |
+| provider              |                   |          |          | OpenClaw MiniMax         |            |            |
+|                       |                   |          |          | provider and OAuth       |            |            |
+|                       |                   |          |          | plugin                   |            |            |
+| @openclaw/nvidia-     | nvidia            | openclaw | enabled  | stock:nvidia/index.js    | 2026.12.23 | bundled    |
+| provider              |                   |          |          | OpenClaw NVIDIA          |            |            |
+|                       |                   |          |          | provider plugin          |            |            |
+| OC Path               | oc-path           | openclaw | disabled | stock:oc-path/index.js   | 2026.12.23 | bundled    |
+|                       |                   |          |          | Adds the openclaw path   |            |            |
+|                       |                   |          |          | CLI for oc:// workspace  |            |            |
+|                       |                   |          |          | file addressing.         |            |            |
+| @openclaw/ollama-     | ollama            | openclaw | enabled  | stock:ollama/index.js    | 2026.12.23 | bundled    |
+| provider              |                   |          |          | OpenClaw Ollama          |            |            |
+|                       |                   |          |          | provider plugin          |            |            |
+| @openclaw/omlx-       | omlx              | openclaw | enabled  | stock:omlx/index.js      | 2026.12.23 | bundled    |
+| provider              |                   |          |          | OpenClaw oMLX provider   |            |            |
+|                       |                   |          |          | plugin                   |            |            |
+| 1Password             | onepassword       | openclaw | disabled | stock:onepassword/index. | 2026.12.23 | bundled    |
+|                       |                   |          |          | js                       |            |            |
+|                       |                   |          |          | 1Password SecretRef      |            |            |
+|                       |                   |          |          | resolver and curated     |            |            |
+|                       |                   |          |          | agent broker with        |            |            |
+|                       |                   |          |          | approval policy and      |            |            |
+|                       |                   |          |          | SQLite audit history.    |            |            |
+| @openclaw/openai-     | openai            | openclaw | enabled  | stock:openai/index.js    | 2026.12.23 | bundled    |
+| provider              |                   |          |          | OpenClaw OpenAI          |            |            |
+|                       |                   |          |          | provider plugins         |            |            |
+| @openclaw/opencode-   | opencode-go       | openclaw | enabled  | stock:opencode-go/index. | 2026.12.23 | bundled    |
+| go-provider           |                   |          |          | js                       |            |            |
+|                       |                   |          |          | OpenClaw OpenCode Go     |            |            |
+|                       |                   |          |          | provider plugin          |            |            |
+| @openclaw/openrouter- | openrouter        | openclaw | enabled  | stock:openrouter/index.  | 2026.12.23 | bundled    |
+| provider              |                   |          |          | js                       |            |            |
+|                       |                   |          |          | OpenClaw OpenRouter      |            |            |
+|                       |                   |          |          | provider plugin          |            |            |
+| Policy                | policy            | openclaw | disabled | stock:policy/index.js    | 2026.12.23 | bundled    |
+|                       |                   |          |          | Adds policy-backed       |            |            |
+|                       |                   |          |          | doctor checks for        |            |            |
+|                       |                   |          |          | workspace conformance.   |            |            |
+| Reef                  | reef              | openclaw | disabled | stock:reef/index.js      | 2026.12.23 | bundled    |
+|                       |                   |          |          | Guarded end-to-end       |            |            |
+|                       |                   |          |          | encrypted claw channel   |            |            |
+| @openclaw/requesty-   | requesty          | openclaw | enabled  | stock:requesty/index.js  | 2026.12.23 | bundled    |
+| provider              |                   |          |          | OpenClaw Requesty        |            |            |
+|                       |                   |          |          | provider plugin.         |            |            |
+| Rerank                | rerank            | openclaw | enabled  | stock:rerank/index.js    | 2026.12.23 | bundled    |
+|                       |                   |          |          | Use any /rerank          |            |            |
+|                       |                   |          |          | endpoint as a Decision   |            |            |
+|                       |                   |          |          | model.                   |            |            |
+| @openclaw/runway-     | runway            | openclaw | enabled  | stock:runway/index.js    | 2026.12.23 | bundled    |
+| provider              |                   |          |          | OpenClaw Runway video    |            |            |
+|                       |                   |          |          | provider plugin          |            |            |
+| @openclaw/senseaudio- | senseaudio        | openclaw | enabled  | stock:senseaudio/index.  | 2026.12.23 | bundled    |
+| provider              |                   |          |          | js                       |            |            |
+|                       |                   |          |          | OpenClaw SenseAudio      |            |            |
+|                       |                   |          |          | media-understanding      |            |            |
+|                       |                   |          |          | provider                 |            |            |
+| @openclaw/session-    | session-share     | openclaw | disabled | stock:session-share/     | 2026.12.23 | bundled    |
+| share                 |                   |          |          | index.js                 |            |            |
+|                       |                   |          |          | Read-only OpenClaw       |            |            |
+|                       |                   |          |          | sessions on paired       |            |            |
+|                       |                   |          |          | gateways                 |            |            |
+| @openclaw/sglang-     | sglang            | openclaw | enabled  | stock:sglang/index.js    | 2026.12.23 | bundled    |
+| provider              |                   |          |          | OpenClaw SGLang          |            |            |
+|                       |                   |          |          | provider plugin          |            |            |
+| Skill Workshop        | skill-workshop    | openclaw | enabled  | stock:skill-workshop/    | 2026.12.23 | bundled    |
+|                       |                   |          |          | index.js                 |            |            |
+|                       |                   |          |          | Learned skills each      |            |            |
+|                       |                   |          |          | agent saves from its     |            |            |
+|                       |                   |          |          | own work.                |            |            |
+| Talk Voice            | talk-voice        | openclaw | enabled  | stock:talk-voice/index.  |            | bundled    |
+|                       |                   |          |          | js                       |            |            |
+|                       |                   |          |          | Manage Talk voice        |            |            |
+|                       |                   |          |          | selection (list/set).    |            |            |
+| Telegram              | telegram          | openclaw | disabled | stock:telegram/index.js  | 2026.12.23 | bundled    |
+|                       |                   |          |          | OpenClaw Telegram        |            |            |
+|                       |                   |          |          | channel plugin.          |            |            |
+| @openclaw/together-   | together          | openclaw | enabled  | stock:together/index.js  | 2026.12.23 | bundled    |
+| provider              |                   |          |          | OpenClaw Together        |            |            |
+|                       |                   |          |          | provider plugin          |            |            |
+| @openclaw/tts-local-  | tts-local-cli     | openclaw | enabled  | stock:tts-local-cli/     | 2026.12.23 | bundled    |
+| cli                   |                   |          |          | index.js                 |            |            |
+|                       |                   |          |          | OpenClaw local CLI TTS   |            |            |
+|                       |                   |          |          | plugin                   |            |            |
+| Vault                 | vault             | openclaw | disabled | stock:vault/index.js     | 2026.12.23 | bundled    |
+|                       |                   |          |          | HashiCorp Vault          |            |            |
+|                       |                   |          |          | SecretRef provider       |            |            |
+|                       |                   |          |          | integration.             |            |            |
+| @openclaw/vllm-       | vllm              | openclaw | enabled  | stock:vllm/index.js      | 2026.12.23 | bundled    |
+| provider              |                   |          |          | OpenClaw vLLM provider   |            |            |
+|                       |                   |          |          | plugin                   |            |            |
+| Web Readability       | web-readability   | openclaw | enabled  | stock:web-readability/   | 2026.12.23 | bundled    |
+| Extraction            |                   |          |          | index.js                 |            |            |
+|                       |                   |          |          | Extract readable         |            |            |
+|                       |                   |          |          | article content from     |            |            |
+|                       |                   |          |          | local HTML web fetch     |            |            |
+|                       |                   |          |          | responses.               |            |            |
+| Workboard             | workboard         | openclaw | disabled | stock:workboard/index.js | 2026.12.23 | bundled    |
+|                       |                   |          |          | Dashboard workboard for  |            |            |
+|                       |                   |          |          | agent-owned issues and   |            |            |
+|                       |                   |          |          | sessions.                |            |            |
+| X (Twitter)           | x                 | openclaw | disabled | stock:x/index.js         | 2026.12.23 | bundled    |
+|                       |                   |          |          | Allowlisted X mentions   |            |            |
+|                       |                   |          |          | and public replies       |            |            |
+| xAI (Grok)            | xai               | openclaw | enabled  | stock:xai/index.js       | 2026.12.23 | bundled    |
+|                       |                   |          |          | xAI provider for Grok    |            |            |
+|                       |                   |          |          | models, Grok web and X   |            |            |
+|                       |                   |          |          | search, code execution,  |            |            |
+|                       |                   |          |          | speech, and media        |            |            |
+|                       |                   |          |          | generation.              |            |            |
++-----------------------+-------------------+----------+----------+--------------------------+------------+------------+
+
+exit=0
+
+### openclaw doctor --help
+
+OpenClaw 2026.12.23 (f21b3e0) ΓÇö All your chats, one OpenClaw.
+
+Usage: openclaw doctor [options]
+
+Health checks + quick fixes for the gateway and channels
+
+Options:
+  --all                          With --lint: run all registered checks,
+                                 including opt-in checks (default: false)
+  --allow-exec                   Allow doctor to execute exec SecretRefs while
+                                 verifying configured secrets (default: false)
+  --client-credentials [source]  Prepare local client credentials and runtime
+                                 intent (requires --repair --non-interactive)
+                                 (default: false)
+  --deep                         Scan system services for extra gateway installs
+                                 (default: false)
+  --fix                          Apply recommended repairs (alias for --repair)
+                                 (default: false)
+  --force                        Allow aggressive repair choices (with --fix,
+                                 preserves service definitions) (default: false)
+  --full-integrity-check         Run full database integrity checks during
+                                 migrations (default: false)
+  --generate-gateway-token       Generate and configure a gateway token
+                                 (default: false)
+  --github-issue                 With --session-sqlite recover: prepare and
+                                 optionally create an openclaw/openclaw issue
+                                 (default: false)
+  -h, --help                     Display help for command
+  --json                         Emit JSON; bare --json runs advisory read-only
+                                 health checks (default: false)
+  --lint                         Run read-only health checks and report findings
+                                 (default: false)
+  --no-workspace-suggestions     Disable workspace memory system suggestions
+  --non-interactive              Run without prompts (safe migrations only)
+                                 (default: false)
+  --only <id>                    With --lint: run only the specified check id
+                                 (repeatable) (default: [])
+  --post-upgrade                 Emit plugin-compat findings only
+                                 (machine-readable with --json) (default: false)
+  --repair                       Apply recommended repairs (default: false)
+  --replace-model <json>         With --fix: explicitly replace model refs using
+                                 {from,to,accessProgram} (repeatable) (default:
+                                 [])
+  --session-sqlite <mode>        Run session SQLite migration mode
+                                 (dry-run|import|validate|inspect|compact|restore|recover)
+  --session-sqlite-agent <id>    With --session-sqlite: inspect one agent
+  --session-sqlite-all-agents    With --session-sqlite: inspect configured and
+                                 discovered agent stores (default: false)
+  --session-sqlite-store <path>  With --session-sqlite: inspect one session
+                                 store
+  --severity-min <level>         With --lint: drop findings below this severity
+                                 (info|warning|error)
+  --skip <id>                    With --lint: skip a specific check id
+                                 (repeatable) (default: [])
+  --state-sqlite <mode>          Run shared state SQLite maintenance mode
+                                 (compact)
+  --yes                          Accept defaults without prompting (default:
+                                 false)
+
+Docs: https://docs.openclaw.ai/cli/doctor
+
+
+exit=0
+
+### openclaw channels list
+Chat channels:
+- no configured chat channels (run `openclaw channels list --all` to see installable channels)
+
+Model provider usage moved out of `channels list` ΓÇö see `openclaw status` or `openclaw models list`.
+Docs: https://docs.openclaw.ai/gateway/configuration
+
+exit=0
+
+

@@ -1,0 +1,57 @@
+{
+  "timestamp": "2026-12-29T13:55:28.666Z",
+  "base": "http://127.0.0.1:55005",
+  "checks": {
+    "desktop": {
+      "mode2d": false,
+      "webglReady": null,
+      "webglAvailable": null,
+      "dir": "ltr",
+      "lang": "en",
+      "cardCount": 12,
+      "deptItems": 12,
+      "kpiValues": [
+        [
+          "employees",
+          "31"
+        ],
+        [
+          "departments",
+          "12"
+        ],
+        [
+          "created",
+          "7"
+        ],
+        [
+          "completed",
+          "2"
+        ],
+        [
+          "vetoes",
+          "0"
+        ],
+        [
+          "audit",
+          "65"
+        ]
+      ],
+      "health": null,
+      "employeesCount": null,
+      "departments": null,
+      "selectedDept": null,
+      "chips": 3
+    },
+    "desktop_http_200": true,
+    "live_kpis": true,
+    "threejs_ready": false,
+    "status_chips_ok": false,
+    "department_list_count": true,
+    "canvas_size": true,
+    "canvas_nonzero": true
+  },
+  "screenshots": [
+    "E:\\MyCompany\\AI-Company\\audit\\evidence\\remediation\\company-office\\desktop-en-3d.png"
+  ],
+  "errors": {}
+}

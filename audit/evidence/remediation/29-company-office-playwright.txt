@@ -1,0 +1,15 @@
+desktop_http=200 kpis={"employees":"31","departments":"12","created":"7","completed":"2","vetoes":"0","audit":"65"}
+desktop_state={"mode2d":false,"webglReady":null,"webglAvailable":null,"dir":"ltr","lang":"en","cardCount":12,"deptItems":12,"kpiValues":[["employees","31"],["departments","12"],["created","7"],["completed","2"],["vetoes","0"],["audit","65"]],"health":null,"employeesCount":null,"departments":null,"selectedDept":null,"chips":3}
+check.desktop_http_200=PASS (http=200)
+check.live_kpis=PASS ({"employees":"31","departments":"12","created":"7","completed":"2","vetoes":"0","audit":"65"})
+check.threejs_ready=FAIL (webglReady=null mode2d=false)
+check.status_chips_ok=FAIL (null)
+check.department_list_count=PASS (deptItems=12)
+check.canvas_size=PASS (canvas matches viewport)
+check.canvas_nonzero=PASS (canvas=1440x900)
+screenshot=E:\MyCompany\AI-Company\audit\evidence\remediation\company-office\desktop-en-3d.png
+fatal_error=page.evaluate: ReferenceError: state is not defined
+    at eval (eval at evaluate (:377:30), <anonymous>:2:19)
+    at UtilityScript.evaluate (<anonymous>:379:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:47)
+    at E:\MyCompany\AI-Company\scripts\test-company-office.mjs:110:35

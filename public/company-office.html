@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Live 3D company office for the AI Company Command Center: departments, employees, tasks, audit chain, and dispatcher status from live APIs, with English/Arabic support and a 2D fallback.">
+  <title>Company Office · AI Command Center</title>
+  <link rel="stylesheet" href="/company-office.css">
+</head>
+<body>
+  <canvas id="three-canvas" aria-label="3D company office" tabindex="-1"></canvas>
+
+  <div class="hud">
+    <header class="topbar glass">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#5eead4" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.5 21 7.4v9.2L12 21.5 3 16.6V7.4L12 2.5Z"/>
+            <path d="M12 8.2 16.4 10.6v4.8L12 17.8l-4.4-2.4v-4.8L12 8.2Z"/>
+            <circle cx="12" cy="13" r="1.4" fill="#fbbf24" stroke="none"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong data-i18n="brand">AI Company</strong>
+          <span data-i18n="brand.sub">Command Center · Live Office</span>
+        </div>
+      </div>
+
+      <div class="status-row" aria-live="polite">
+        <span id="chip-health" class="status-chip"><span class="dot"></span><span data-i18n="status.connecting">Connecting…</span></span>
+        <span id="chip-chain" class="status-chip"><span class="dot"></span><span>Audit chain</span></span>
+        <span id="chip-dispatcher" class="status-chip"><span class="dot"></span><span>Dispatcher</span></span>
+        <span id="sync-pill" class="sync-pill" data-i18n="status.syncing">Syncing…</span>
+      </div>
+
+      <div class="actions">
+        <button id="lang-btn" class="btn lang-btn" type="button" title="Switch language" aria-label="Switch language">العربية</button>
+        <button id="view-btn" class="btn" type="button" title="Toggle 2D map" aria-label="Toggle 2D map">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 7.5v9L12 21l9-4.5v-9L12 3Z"/><path d="M3 7.5l9 4.5 9-4.5M12 12v9"/></svg>
+          <span id="view-btn-label">2D map</span>
+        </button>
+        <button id="refresh-btn" class="btn icon-only" type="button" title="Refresh live data" aria-label="Refresh live data">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4v7h-7"/></svg>
+        </button>
+        <a class="btn" href="/" title="Open Command Center dashboard" data-i18n-title="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-9.5Z"/></svg>
+          <span data-i18n="dashboard">Dashboard</span>
+        </a>
+      </div>
+    </header>
+
+    <section class="kpi-strip" aria-label="Live company metrics">
+      <div class="kpi">
+        <div class="kpi-label" data-i18n="kpi.employees">Employees</div>
+        <div class="kpi-value" data-kpi="employees">—</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label" data-i18n="kpi.departments">Departments</div>
+        <div class="kpi-value" data-kpi="departments">—</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label" data-i18n="kpi.created">Tasks created</div>
+        <div class="kpi-value" data-kpi="created">—</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label" data-i18n="kpi.completed">Completed</div>
+        <div class="kpi-value" data-kpi="completed">—</div>
+      </div>
+      <div class="kpi veto">
+        <div class="kpi-label" data-i18n="kpi.vetoes">Vetoes</div>
+        <div class="kpi-value" data-kpi="vetoes">—</div>
+      </div>
+      <div class="kpi audit">
+        <div class="kpi-label" data-i18n="kpi.audit">Audit events</div>
+        <div class="kpi-value" data-kpi="audit">—</div>
+      </div>
+    </section>
+  </div>
+
+  <aside id="side-panel" class="side-panel glass" aria-label="Company floor">
+    <div class="panel-head">
+      <div>
+        <h2 data-i18n="panel.title">Company floor</h2>
+        <p data-i18n="panel.subtitle">Live departments & teams</p>
+      </div>
+      <div class="panel-head-actions">
+        <button id="overview-btn" class="btn" type="button" title="Reset view" data-i18n-title="panel.overview" aria-label="Full floor">
+          <span data-i18n="panel.overview">Full floor</span>
+        </button>
+        <button id="panel-toggle" class="panel-toggle" type="button" aria-expanded="true" aria-label="Collapse panel" title="Collapse panel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="panel-body" id="panel-body">
+      <div class="section-title"><span data-i18n="panel.departments">Departments</span><span class="hint" id="dept-count-hint"></span></div>
+      <div id="dept-list" class="dept-list"></div>
+      <div id="selected-box" class="selected-box"></div>
+      <div class="section-title"><span data-i18n="panel.tasks">Live task statuses</span><span class="hint" id="tasks-count-hint"></span></div>
+      <div id="tasks-list" class="tasks-list"></div>
+      <p class="mapping-note" data-i18n="panel.mappingNote">Floor layout groups the 12 official departments; profile label aliases are mapped for display.</p>
+    </div>
+  </aside>
+
+  <section id="fallback2d" aria-label="2D company office map">
+    <div class="f2d-inner">
+      <div class="f2d-head">
+        <div>
+          <h2 data-i18n="map.title">Company Office · 2D Map</h2>
+          <p data-i18n="map.sub">Live departments, people and task load</p>
+        </div>
+        <span id="fallback-reason" class="fallback-note" hidden></span>
+      </div>
+      <div id="f2d-command" class="f2d-command"></div>
+      <div id="f2d-grid" class="f2d-grid"></div>
+    </div>
+  </section>
+
+  <div id="scene-hint" class="scene-hint" data-i18n="hint.3d">Drag to orbit · Scroll to zoom · Click a department or desk</div>
+  <div id="tooltip" hidden><strong></strong><span></span></div>
+
+  <div id="loading" role="status" aria-live="polite">
+    <div class="loader-card">
+      <div class="spinner" aria-hidden="true"></div>
+      <strong data-i18n="loading.title">Loading live office data…</strong>
+      <span data-i18n="loading.sub">Connecting to Command Center APIs</span>
+    </div>
+  </div>
+
+  <noscript>
+    <div style="position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:#050a13;color:#f1f7ff;padding:24px;text-align:center;">
+      JavaScript is required to display the live Company Office. Use the <a href="/" style="color:#5eead4">dashboard</a> instead.
+    </div>
+  </noscript>
+
+  <script type="module" src="/company-office.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+﻿=== git status --short ===
+ M audit/MEMORY.md
+ M audit/events.jsonl
+ M public/index.html
+?? .agents/
+?? .claude/
+?? audit/FINAL-COMPANY-OPERATIONAL-ACCEPTANCE-REPORT.md
+?? audit/FINAL-RECOVERY-REPORT.md
+?? audit/evidence/
+?? integrations/
+?? package-lock.json
+?? package.json
+?? scratch/
+?? skills-lock.json
+?? tools/sellbird/
+=== git stash list ===
+=== git reflog ===
+c871865 HEAD@{2026-12-28 10:43:49 +0200}: commit (initial): chore: initial commit for AI-Company workspace
+=== commit count ===
+1
+=== API employee names ===
+Accountant | name=Accountant | dept=Finance | role=Cost & Financial Tracking | level=L5
+ad-agency\ad-ops-qa-specialist | name=Ad Ops & QA Specialist | dept=Ad Agency | role=Pre-Flight & Policy QA | level=L4
+ad-agency\agency-creative-director | name=Agency Creative Director | dept=Ad Agency | role=Brand & Positioning Architect | level=L2
+ad-agency\consumer-insights-researcher | name=Consumer Insights Researcher | dept=Ad Agency | role=Audience & Psychographics Scientist | level=L5
+ad-agency\cro-experiment-scientist | name=CRO Experiment Scientist | dept=Ad Agency | role=Landing & Funnel Scientist | level=L5
+ad-agency\direct-response-copywriter | name=Direct Response Copywriter | dept=Ad Agency | role=Evidence-Led Copywriter | level=L4
+ad-agency\performance-strategist | name=Performance Strategist | dept=Ad Agency | role=Channel & Media-Mix Scientist | level=L5
+ad-agency\pr-creator-relations-lead | name=PR & Creator Relations Lead | dept=Ad Agency | role=Earned Media & Creator Vetting | level=L4
+ad-agency\visual-motion-director | name=Visual Motion Director | dept=Ad Agency | role=Creative Production Lead | level=L5
+AI-Ops-Engineer | name=AI Ops Engineer | dept=Operations | role=Infrastructure & Model Performance | level=L5
+Billing-Collections-Specialist | name=Billing & Collections Specialist | dept=Finance | role=Revenue & Payment Operations | level=L4
+CEO | name=CEO (Chief Executive Officer) | dept=Executive | role=Strategic Leadership & Final Decision Authority | level=L1
+Chief-of-Staff | name=Chief of Staff | dept=Executive | role=Executive Operations & Triage Lead | level=L1
+Compliance-Policy-Officer | name=Compliance Policy Officer | dept=Compliance | role=Regulatory & Legal Safety | level=L5
+COO | name=COO (Chief Operating Officer) | dept=Executive | role=Operational Oversight & Cross-Department Coordination | level=L2
+Customer-Success-Specialist | name=Customer Success Specialist | dept=Customer Success | role=Support & Retention | level=L3
+Data-Analytics-Engineer | name=Facts: Data & Analytics Engineer role profile, supersedes ad-hoc KPI tracking | dept= | role= | level=
+Developer\Backend | name=Backend Developer | dept=Technology | role=API & Server-Side Logic | level=L4
+Developer\Frontend | name=Frontend Developer | dept=Technology | role=UI & Client-Side Engineering | level=L3
+DevOps-Release-Engineer | name=Facts: DevOps & Release Engineer role profile, supersedes ad-hoc release tasks | dept= | role= | level=
+HR | name=HR (Human Resources) | dept=Executive | role=Talent Acquisition & Training | level=L4
+Localization-ISBN-Coordinator | name=Localization & ISBN Coordinator | dept=Publishing | role=Internationalization & Cataloging | level=L4
+marketing-media-buyer | name=Marketing Media Buyer | dept=Marketing | role=Marketing Science & Media Lead | level=L5
+Office-Manager | name=Office Manager | dept=Executive | role=Executive Operations & Coordination | level=L5
+Partnerships-Coordinator | name=Partnerships Coordinator | dept=Partnerships | role=B2B & Affiliate Relations | level=L4
+Production-Distribution-Specialist | name=Production & Distribution Specialist | dept=Production | role=Supply Chain & Asset Delivery | level=L4
+QA | name=QA (Quality Assurance) | dept=Technology | role=Testing & Quality Gates | level=L3
+Scientific-Editor | name=Scientific Editor | dept=Science | role=Content Quality & ISBN Coordination | level=L5
+Security-Officer | name=Security Officer | dept=Technology | role=Access Review & Shielding | level=L6
+task-dispatcher | name=Task Dispatcher (Ù…Ø¯ÙŠØ± ØªÙˆØ²ÙŠØ¹ Ø§Ù„Ù…Ù‡Ø§Ù…) | dept=Executive | role=Intelligent Intake, Triage & Routing Lead | level=L2
+Team-Trainer | name=Team Trainer | dept=People/HR | role=Capability & Skill Growth | level=L3

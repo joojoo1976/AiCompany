@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "detected_at": "2026-12-29T13:23:23.440687+00:00",
+  "result": {
+    "likely_ai_dialogue": false,
+    "confidence": 0.9,
+    "primary_platform": null,
+    "user_name": null,
+    "agent_persona_names": [],
+    "evidence": [
+      "no unambiguous AI signal across 2280 chars of text — pure narrative"
+    ]
+  }
+}

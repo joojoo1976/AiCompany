@@ -1,0 +1,1 @@
+﻿C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -Command "try { $OutputEncoding = [System.Text.UTF8Encoding]::new($false); [Console]::OutputEncoding = $OutputEncoding } catch {}; cd E:\MyCompany\AI-Company ; $env:N8N_HOST=\"0.0.0.0\" ; $env:N8N_PORT=\"5678\" ; node tools/server.js"

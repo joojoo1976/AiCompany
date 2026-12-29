@@ -1,0 +1,24 @@
+﻿timestamp=2026-12-29T15:05:43.8145208+02:00
+--- ancestry for 740564 ---
+  pid=740564 ppid=739688 name=node.exe created=12/29/2026 15:05:07 cmd="C:\Program Files\nodejs\node.exe" tools\server.js 
+  739688 NOT_FOUND
+--- ancestry for 730724 ---
+  pid=730724 ppid=740340 name=node.exe created=12/29/2026 15:05:07 cmd="C:\Program Files\nodejs\node.exe" node_modules\n8n\bin\n8n start 
+  740340 NOT_FOUND
+--- ancestry for 739004 ---
+  pid=739004 ppid=730724 name=node.exe created=12/29/2026 15:05:29 cmd=node --disallow-code-generation-from-strings --disable-proto=delete --no-experimental-webstorage E:\MyCompany\AI-Company\node_modules\@n8n\task-runner\dist\start.js
+  pid=730724 ppid=740340 name=node.exe created=12/29/2026 15:05:07 cmd="C:\Program Files\nodejs\node.exe" node_modules\n8n\bin\n8n start 
+  740340 NOT_FOUND
+--- ancestry for 740340 ---
+  740340 NOT_FOUND
+--- ancestry for 739688 ---
+  739688 NOT_FOUND
+--- listeners 55005/5678/5679 ---
+local=127.0.0.1:55005 pid=740564
+local=127.0.0.1:5679 pid=730724
+local=127.0.0.1:5678 pid=730724
+--- firewall disable attempt ---
+firewall_change=FAILED error=Access is denied. 
+--- firewall Node rules after ---
+rule=TCP Query User{65B29249-9F45-434C-862A-640C0699A849}C:\program files\nodejs\node.exe enabled=True dir=Inbound action=Allow profile=Public
+rule=UDP Query User{234EB04B-FF71-4EEA-8841-A78F3B930D20}C:\program files\nodejs\node.exe enabled=True dir=Inbound action=Allow profile=Public

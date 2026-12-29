@@ -1,0 +1,24 @@
+﻿timestamp=2026-12-29T15:42:01.0879459+02:00
+--- claude mcp get n8n-local (secret redacted) ---
+n8n-local:
+  Scope: Local config (private to you in this project)
+  Status: ΓêÜ Connected
+  Type: http
+  URL: http://127.0.0.1:5678/mcp-server/http
+  Headers:
+    Authorization: [REDACTED]
+    Accept: application/json, text/event-stream
+
+To remove this server, run: claude mcp remove n8n-local -s local
+
+
+get_exit=0
+--- claude mcp list ---
+Checking MCP server healthΓÇª
+
+plugin:ecc:chrome-devtools: npx -y chrome-devtools-mcp@1.15.0 - - Not checked (folder not trusted; run `claude` here)
+MCP_DOCKER: docker mcp gateway run - - Not checked (folder not trusted; run `claude` here)
+artemis: C:\Users\foryo\artemis\.venv\Scripts\python.exe -m mcp_server - - Not checked (folder not trusted; run `claude` here)
+n8n-local: http://127.0.0.1:5678/mcp-server/http (HTTP) - ΓêÜ Connected
+
+

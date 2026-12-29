@@ -1,0 +1,117 @@
+﻿timestamp=2026-12-29T14:08:13.4215019+02:00
+=== integration actual commands ===
+--- agent-reach --help ---
+agent-reach ΓÇö internet access for AI agents (all output is JSON)
+
+For agents:
+  agent-reach channels [channel...]       list channels, actions, params (or just the named ones)
+  agent-reach <channel> <action> [args]   e.g. agent-reach bilibili search python
+  agent-reach read <url>                  read a link with the matching channel
+  Search/read try declared public web routes first; --backend selects a site tool
+  --backend public-web                  public access only; no browser fallback
+
+For the user:
+  agent-reach setup [--text]              install defaults and skill; --text displays the capability tables
+  agent-reach add <channel>               install channel dependencies and prepare its browser
+exit=-1
+--- agent-reach channels ---
+{"schema_version": 1, "ok": true, "commands": {"read": "agent-reach read <url>  (picks the channel from the URL)", "action": "agent-reach <channel> <action> [args] [--timeout SECONDS]"}, "channels": [{"name": "github", "description": "GitHub Σ╗ôσ║ôσÆîΣ╗úτáü", "level": "default", "login": null, "actions": [{"name": "search", "help": "Search repositories", "usage": "agent-reach github search <query> [--limit LIMIT]", "params": [{"name": "query", "help": "what to search for", "required": true, "type": "str", "default": null}, {"name": "limit", "help": "max results", "required": false, "type": "int", "default": 5}], "backends": ["gh", "github-api"], "public_web": []}, {"name": "read", "help": "Read a repository (with README) or an issue / PR (with comments)", "usage": "agent-reach github read <target>", "params": [{"name": "target", "help": "owner/repo, or a repo / issue / PR link", "required": true, "type": "str", "default": null}], "backends": ["gh", "github-api"], "public_web": []}]}, {"name": "twitter", "description": "Twitter/X µÄ¿µûç", "level": "experimental", "login": {"via": "browser", "logged_in": null, "command": "agent-reach login twitter"}, "actions": [{"name": "search", "help": "Search tweets", "usage": "agent-reach twitter search <query> [--limit LIMIT]", "params": [{"name": "query", "help": "what to search for", "required": true, "type": "str", "default": null}, {"name": "limit", "help": "max results", "required": false, "type": "int", "default": 5}], "backends": ["opencli"], "public_web": ["x.com/", "twitter.com/"]}, {"name": "profile", "help": "A user's profile", "usage": "agent-reach twitter profile <username>", "params": [{"name": "username", "help": "handle without @", "required": true, "type": "str", "default": null}], "backends": ["opencli"], "public_web": []}, {"name": "tweets", "help": "A user's recent tweets", "usage": "agent-reach twitter tweets <username> [--limit LIMIT]", "params": [{"name": "username", "help": "handle without @", "required": true, "type": "str", "default": null}, {"name": "limit", "help": "max tweets", "required": false, "type": "int", "default": 5}], "backends": ["opencli"], "public_web": []}, {"name": "thread", "help": "A tweet with its replies", "usage": "agent-reach twitter thread <target>", "params": [{"name": "target", "help": "tweet id or link", "required": true, "type": "str", "default": null}], "backends": ["opencli"], "public_web": []}]}, {"name": "youtube", "description": "YouTube ΦºåΘóæσÆîσ¡ùσ╣ò", "level": "default", "login": null, "actions": [{"name": "read", "help": "Video title, channel, date and description", "usage": "agent-reach youtube read <target>", "params": [{"name": "target", "help": "video link or id", "required": true, "type": "str", "default": null}], "backends": ["yt-dlp"], "public_web": []}, {"name": "search", "help": "Search videos", "usage": "agent-reach youtube search <query> [--limit LIMIT]", "params": [{"name": "query", "help": "what to search for", "required": true, "type": "str", "default": null}, {"name": "limit", "help": "max results", "required": false, "type": "int", "default": 5}], "backends": ["yt-dlp"], "public_web": []}, {"name": "subtitle", "help": "Full subtitle text of a video (manual or auto captions)", "usage": "agent-reach youtube subtitle <target> [--lang LANG]", "params": [{"name": "target", "help": "video link or id", "required": true, "type": "str", "default": null}, {"name": "lang", "help": "preferred languages, comma separated; by default falls back to the spoken language", "required": false, "type": "str", "default": "zh-Hans,zh,en,en-orig"}], "backends": ["yt-dlp"], "public_web": []}, {"name": "transcribe", "help": "Speech-to-text of a video's audio (uses Groq/OpenAI Whisper quota)", "usage": "agent-reach youtube transcribe <target>", "params": [{"name": "target", "help": "video link or id", "required": true, "type": "str", "default": null}], "backends": ["whisper"], "public_web": []}]}, {"name": "reddit", "description": "Reddit σ╕ûσ¡ÉσÆîΦ»äΦ«║", "level": "optional", "login": {"via": "browser", "logged_in": null, "command": "agent-reach login reddit"}, "actions": [{"name": "search", "help": "Search public posts first; --backend opencli uses site search", "usage": "agent-reach reddit search <query> [--limit LIMIT]", "params": [{"name": "query", "help": "what to search for", "required": true, "type": "str", "default": null}, {"name": "limit", "help": "max results", "required": false, "type": "int", "default": 5}], "backends": ["opencli"], "public_web": ["reddit.com/r/"]}, {"name": "read", "help": "Read public page text first; --backend opencli requests the post and top comments", "usage": "agent-reach reddit read <target>", "params": [{"name": "target", "help": "post link or id", "required": true, "type": "str", "default": null}], "backends": ["opencli"], "public_web": ["reddit.com/r/", "redd.it/"]}, {"name": "subreddit", "help": "Latest posts in a subreddit", "usage": "agent-reach reddit subreddit <name> [--limit LIMIT]", "params": [{"name": "name", "help": "subreddit name without r/, e.g. python", "required": true, "type": "str", "default": null}, {"name": "limit", "help": "max posts", "required": false, "type": "int", "default": 5}], "backends": ["opencli"], "public_web": []}]}, {"name": "facebook", "description": "Facebook σ╕ûσ¡ÉπÇüΣ╕╗Θí╡σÆîτ╛ñτ╗ä", "level": "experimental", "login": {"via": "browser", "logged_in": null, "command": "agent-reach login facebook"}, "actions": [{"name": "search", "help": "Search Facebook", "usage": "agent-reach facebook search <query> [--limit LIMIT]", "params": [{"name": "query", "help": "what to search for", "required": true, "type": "str", "default": null}, {"name": "limit", "help": "max results", "required": false, "type": "int", "default": 5}], "backends": ["opencli"], "public_web": ["facebook.com/"]}, {"name": "profile", "help": "A user's or page's profile", "usage": "agent-reach facebook profile <username>", "params": [{"name": "username", "help": "username or page name", "required": true, "type": "str", "default": null}], "backends": ["opencli"], "public_web": []}]}, {"name": "instagram", "description": "Instagram τö¿µê╖πÇüΣ╕╗Θí╡σÆîµîçσ«Üτö¿µê╖σ╕ûσ¡É", "level": "experimental", "login": {"via": "browser", "logged_in": null, "command": "agent-reach login instagram"}, "actions": [{"name": "search", "help": "Search users (not posts)", "usage": "agent-reach instagram search <query> [--limit LIMIT]", "params": [{"name": "query", "help": "what to search for", "required": true, "type": "str", "default": null}, {"name": "limit", "help": "max results", "required": false, "type": "int", "default": 5}], "backends": ["opencli"], "public_web": []}, {"name": "profile", "help": "A user's profile", "usage": "agent-reach instagram profile <username>", "params": [{"name": "username", "help": "Instagram username", "required": true, "type": "str", "default": null}], "backends": ["opencli"], "public_web": []}, {"name": "posts", "help": "A user's recent posts", "usage": "agent-reach instagram posts <username> [--limit LIMIT]", "params": [{"name": "username", "help": "Instagram username", "required": true, "type": "str", "default": null}, {"name": "limit", "help": "max posts", "required": false, "type": "int", "default": 6}], "backends": ["opencli"], "public_web": []}]}, {"name": "bilibili", "description": "Bτ½ÖΦºåΘóæπÇüσ¡ùσ╣òσÆîµÉ£τ┤ó", "level": "default", "login": {"via": "session", "logged_in": false, "command": "agent-reach login bilibili"}, "actions": [{"name": "search", "help": "Search videos", "usage": "agent-reach bilibili search <query> [--limit LIMIT]", "params": [{"name": "query", "help": "what to search for", "required": true, "type": "str", "default": null}, {"name": "limit", "help": "max results", "required": false, "type": "int", "default": 5}], "backends": ["bili-cli"], "public_web": []}, {"name": "read", "help": "Video title, uploader, description and stats", "usage": "agent-reach bilibili read <target>", "params": [{"name": "target", "help": "BV id or video link", "required": true, "type": "str", "default": null}], "backends": ["bili-cli", "bilibili-api"], "public_web": []}, {"name": "hot", "help": "Trending videos", "usage": "agent-reach bilibili hot [--limit LIMIT]", "params": [{"name": "limit", "help": "max items", "required": false, "type": "int", "default": 10}], "backends": ["bili-cli", "bilibili-api"], "public_web": []}, {"name": "subtitle", "help": "Subtitle text of the first video part, when available (may need a Bilibili login)", "usage": "agent-reach bilibili subtitle <target>", "params": [{"name": "target", "help": "BV id or video link", "required": true, "type": "str", "default": null}], "backends": ["bili-cli"], "public_web": []}]}, {"name": "xiaohongshu", "description": "σ░Åτ║óΣ╣ªτ¼öΦ«░", "level": "optional", "login": {"via": "browser", "logged_in": null, "command": "agent-reach login xiaohongshu"}, "actions": [{"name": "search", "help": "Search notes", "usage": "agent-reach xiaohongshu search <query> [--limit LIMIT]", "params": [{"name": "query", "help": "what to search for", "required": true, "type": "str", "default": null}, {"name": "limit", "help": "max results", "required": false, "type": "int", "default": 5}], "backends": ["opencli"], "public_web": ["xiaohongshu.com/explore/", "xiaohongshu.com/search_result/", "xhslink.com/"]}, {"name": "read", "help": "Read a note (full link including xsec_token, as returned by search)", "usage": "agent-reach xiaohongshu read <target>", "params": [{"name": "target", "help": "full note link with xsec_token", "required": true, "type": "str", "default": null}], "backends": ["opencli"], "public_web": ["xiaohongshu.com/explore/", "xiaohongshu.com/search_result/", "xhslink.com/"]}, {"name": "comments", "help": "Read loaded comments and replies from a note; not an exhaustive export", "usage": "agent-reach xiaohongshu comments <target> [--limit LIMIT]", "params": [{"name": "target", "help": "full note link with xsec_token", "required": true, "type": "str", "default": null}, {"name": "limit", "help": "max top-level comments (1..50); loaded replies are included", "required": false, "type": "int", "default": 20}], "backends": ["opencli"], "public_web": []}]}, {"name": "linkedin", "description": "LinkedIn ΦüîΣ╜ìµÉ£τ┤óΣ╕ÄΦ»ªµâà", "level": "optional", "login": {"via": "browser", "logged_in": null, "command": "agent-reach login linkedin"}, "actions": [{"name": "jobs", "help": "Search LinkedIn jobs", "usage": "agent-reach linkedin jobs <query> [--location LOCATION] [--limit LIMIT]", "params": [{"name": "query", "help": "job keywords", "required": true, "type": "str", "default": null}, {"name": "location", "help": "city or country", "required": false, "type": "str", "default": null}, {"name": "limit", "help": "max results", "required": false, "type": "int", "default": 5}], "backends": ["opencli"], "public_web": ["linkedin.com/jobs/view/"]}, {"name": "read", "help": "Read a LinkedIn job description", "usage": "agent-reach linkedin read <target>", "params": [{"name": "target", "help": "full job URL", "required": true, "type": "str", "default": null}], "backends": ["opencli"], "public_web": ["linkedin.com/jobs/view/"]}]}, {"name": "boss", "description": "Bossτ¢┤Φüÿ ΦüîΣ╜ìµÉ£τ┤óΣ╕Ä JD", "level": "optional", "login": {"via": "browser", "logged_in": null, "command": "agent-reach login boss"}, "actions": [{"name": "search", "help": "Search jobs using a configured browser session", "usage": "agent-reach boss search <query> [--city CITY] [--limit LIMIT]", "params": [{"name": "query", "help": "job keywords", "required": true, "type": "str", "default": null}, {"name": "city", "help": "city, e.g. µ╖▒σ£│", "required": false, "type": "str", "default": null}, {"name": "limit", "help": "max results", "required": false, "type": "int", "default": 10}], "backends": ["opencli", "boss-agent-cli"], "public_web": ["zhipin.com/job_detail/"]}, {"name": "read", "help": "Read a direct BOSS job URL", "usage": "agent-reach boss read <target>", "params": [{"name": "target", "help": "full job URL", "required": true, "type": "str", "default": null}], "backends": ["boss-agent-cli", "opencli"], "public_web": ["zhipin.com/job_detail/"]}]}, {"name": "v2ex", "description": "V2EX Φèéτé╣πÇüΣ╕╗ΘóÿΣ╕Äσ¢₧σñì", "level": "default", "login": null, "actions": [{"name": "hot", "help": "Today's hot topics", "usage": "agent-reach v2ex hot [--limit LIMIT]", "params": [{"name": "limit", "help": "max items", "required": false, "type": "int", "default": 10}], "backends": ["v2ex-api"], "public_web": []}, {"name": "node", "help": "Latest topics in a node", "usage": "agent-reach v2ex node <node_name> [--limit LIMIT]", "params": [{"name": "node_name", "help": "node name, e.g. python, programmer, jobs", "required": true, "type": "str", "default": null}, {"name": "limit", "help": "max items", "required": false, "type": "int", "default": 10}], "backends": ["v2ex-api"], "public_web": []}, {"name": "read", "help": "Read a topic and its replies", "usage": "agent-reach v2ex read <target>", "params": [{"name": "target", "help": "topic link or id", "required": true, "type": "str", "default": null}], "backends": ["v2ex-api"], "public_web": []}, {"name": "user", "help": "A member's profile", "usage": "agent-reach v2ex user <username>", "params": [{"name": "username", "help": "V2EX username", "required": true, "type": "str", "default": null}], "backends": ["v2ex-api"], "public_web": []}]}, {"name": "xueqiu", "description": "Θ¢¬τÉâΦéíτÑ¿ΦíîµâàΣ╕Äτñ╛σî║σè¿µÇü", "level": "optional", "login": {"via": "browser", "logged_in": null, "command": "agent-reach login xueqiu"}, "actions": [{"name": "quote", "help": "Real-time stock quote (A-share, HK, US)", "usage": "agent-reach xueqiu quote <symbol>", "params": [{"name": "symbol", "help": "e.g. SH600519, 600519, 00700, AAPL", "required": true, "type": "str", "default": null}], "backends": ["tencent", "xueqiu-api"], "public_web": []}, {"name": "search", "help": "Find stocks by name or code", "usage": "agent-reach xueqiu search <query> [--limit LIMIT]", "params": [{"name": "query", "help": "name or code, e.g. ΦîàσÅ░", "required": true, "type": "str", "default": null}, {"name": "limit", "help": "max results", "required": false, "type": "int", "default": 5}], "backends": ["tencent", "xueqiu-api"], "public_web": []}, {"name": "hot_posts", "help": "Trending Xueqiu community posts (needs a browser session)", "usage": "agent-reach xueqiu hot_posts [--limit LIMIT]", "params": [{"name": "limit", "help": "max items", "required": false, "type": "int", "default": 10}], "backends": ["xueqiu-api"], "public_web": []}, {"name": "hot_stocks", "help": "Most-watched stocks on Xueqiu (needs a browser session)", "usage": "agent-reach xueqiu hot_stocks [--limit LIMIT]", "params": [{"name": "limit", "help": "max items", "required": false, "type": "int", "default": 10}], "backends": ["xueqiu-api"], "public_web": []}]}, {"name": "xiaoyuzhou", "description": "σ░Åσ«çσ«ÖµÆ¡σ«óΦ╜¼µûçσ¡ù", "level": "optional", "login": null, "actions": [{"name": "transcribe", "help": "Full transcript of a podcast episode (uses Groq Whisper quota)", "usage": "agent-reach xiaoyuzhou transcribe <target>", "params": [{"name": "target", "help": "episode link", "required": true, "type": "str", "default": null}], "backends": ["groq-whisper"], "public_web": []}]}, {"name": "web", "description": "τ╜æΘí╡µÉ£τ┤óΣ╕ÄΘÿàΦ»╗∩╝êAgent Φç¬σ╕ªσ╖Ñσà╖Σ╕ìσÅ»τö¿µù╢τÜäΣ┐¥σ║ò∩╝ë", "level": "default", "login": null, "actions": [{"name": "search", "help": "Search the web (Exa semantic search)", "usage": "agent-reach web search <query> [--limit LIMIT]", "params": [{"name": "query", "help": "what to search for", "required": true, "type": "str", "default": null}, {"name": "limit", "help": "max results", "required": false, "type": "int", "default": 5}], "backends": ["exa"], "public_web": []}, {"name": "read", "help": "Read a web page as clean text", "usage": "agent-reach web read <target>", "params": [{"name": "target", "help": "page URL", "required": true, "type": "str", "default": null}], "backends": ["jina", "exa"], "public_web": []}]}]}
+exit=0
+--- uipro --version ---
+2.15.0
+exit=0
+--- impeccable --version ---
+'impeccable' is not recognized as an internal or external command,
+operable program or batch file.
+exit=1
+--- openclaw --version ---
+'openclaw' is not recognized as an internal or external command,
+operable program or batch file.
+exit=1
+=== skills-lock.json ===
+{
+  "skills": {
+    "content-strategy": {
+      "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
+      "computedHash": "36d68269151f5cf18c122516124e9427a1034132a2eb4ba977cb96a6c5ab927c",
+      "skillPath": "skills/content-strategy/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "copywriting": {
+      "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
+      "computedHash": "2446a866518cae9503a96bb691c7233521bb99d0fc54b33a18d8bd8c4555609b",
+      "skillPath": "skills/copywriting/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "cro": {
+      "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
+      "computedHash": "1a0bee77286904e873563a1e2a15a2a98a4f7a73c317aa2dae779bbe257fbe86",
+      "skillPath": "skills/cro/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
+
+=== impeccable version files ===
+SKILL.md frontmatter:
+---
+name: impeccable
+description: "Use to design, redesign, critique, audit, polish or animate a frontend: websites, landing pages, dashboards, app UI, components, native iOS/Android screens, or a design system (DESIGN.md)."
+version: 4.13.21
+user-invocable: true
+argument-hint: "[shape Â· audit|critique Â· animate|bolder|colorize|delight|layout|overdrive|quieter|typeset Â· adapt|clarify|distill Â· harden|onboard|optimize|polish Â· init|document|extract|live|generate] [target]"
+license: Apache 2.0
+---
+
+This skill gives you the tools and permission to make design that earns the name out-of-distribution craft. Work as an award-winning design director would: production-grade code, a clear POV, a deep grasp of what the client and its users need, and exceptional craft.
+
+Core principles:
+scripts/VERSION:
+0.1.56
+
+=== agent-reach installation report ===
+æ™šä¸Šå¥½ï¼Œæƒ³æœç‚¹ä»€ä¹ˆï¼Ÿ
+
+**Agent Reach 1.6.3 å®‰è£…è¿˜å·®ä¸€æ­¥ã€‚** é»˜è®¤åŠŸèƒ½ï¼š4/5 é¡¹å‡†å¤‡æˆåŠŸã€‚
+
+âœ… ä¸ç”¨ç™»å½•ï¼›âŒ ç™»å½•åŽå†è¯•ï¼›ðŸ”‘ éœ€ Keyï¼›â€” ä¸ç”¨é¢å¤–ç™»å½•ã€‚
+
+| å¹³å° | ä¸ç™»å½•å¯ä»¥æŸ¥ä»€ä¹ˆ | éœ€è¦ç™»å½•åŽå†è¯• |
+|---|---|---|
+| GitHub | âœ… æ‰¾é¡¹ç›®ã€è¯»æ–‡æ¡£ã€çœ‹è®¨è®ºã€çœ‹è¯„è®º | â€” |
+| YouTube | âœ… æ‰¾è§†é¢‘ã€è¯»ç®€ä»‹ã€è¯»å­—å¹• | â€” |
+| Bç«™ï¼ˆå®‰è£…å¤±è´¥ï¼šTIMEOUTï¼‰ | âœ… æ‰¾è§†é¢‘ã€è¯»ç®€ä»‹ | âŒ è¯»å­—å¹• |
+| V2EX | âœ… è¯»å¸–å­ã€çœ‹å›žå¤ | â€” |
+| ç½‘é¡µ | âœ… æœèµ„æ–™ã€è¯»ç½‘é¡µ | â€” |
+| X / Twitter | âœ… æœæ‘˜è¦ã€è¯•è¯»åŽŸæ–‡ | âŒ æœæŽ¨æ–‡ã€çœ‹åŠ¨æ€ã€çœ‹å›žå¤ |
+| Reddit | âœ… æœå¸–å­ã€è¯»æ­£æ–‡ã€çœ‹è¯„è®º | â€” |
+| Facebook | âœ… æœæ‘˜è¦ | âŒ ç«™å†…æœã€çœ‹ä¸»é¡µ |
+| Instagram | âœ… æœç®€ä»‹ | âŒ æ‰¾ç”¨æˆ·ã€çœ‹ä¸»é¡µã€çœ‹å¸–å­ |
+| å°çº¢ä¹¦ | âœ… æœæ‘˜è¦ã€æ‰¾é“¾æŽ¥ | âŒ ç«™å†…æœã€è¯»æ­£æ–‡ã€çœ‹è¯„è®º |
+| LinkedIn | âœ… æ‰¾èŒä½ã€è¯»å…¬å¼€è¯¦æƒ… | âŒ ç«™å†…æœ |
+| BOSSç›´è˜ | âœ… æœæ ‡é¢˜ã€æ‰¾é“¾æŽ¥ | âŒ ç«™å†…æœã€è¯»è¯¦æƒ… |
+| é›ªçƒ | âœ… æ‰¾è‚¡ç¥¨ã€æŸ¥è¡Œæƒ… | âŒ çœ‹çƒ­å¸–ã€çœ‹çƒ­è‚¡ |
+| å°å®‡å®™ | ðŸ”‘ è½¬å½•éœ€ Key | â€” |
+
+è¿˜æ²¡é€é¡¹è”ç½‘æµ‹è¯•ã€‚
+æ‘˜è¦ã€æ ‡é¢˜å’Œé“¾æŽ¥å…ˆä»Žæœç´¢å¼•æ“Žæ‰¾ï¼›è¯„è®ºä»¥å·²è¯»å†…å®¹ä¸ºå‡†ï¼Œå­—å¹•éœ€è§†é¢‘è‡ªå¸¦ã€‚
+
+**æƒ³æŸ¥ä»€ä¹ˆï¼Œç›´æŽ¥è¯´ã€‚** ä¼šå…ˆå°è¯•å¤ç”¨å·²æœ‰ç™»å½•ï¼›ç¡®å®žéœ€è¦ä½ ç™»å½•æ—¶ï¼Œå†æ‰“å¼€çª—å£ã€‚
+
+=== uninstall/commands locations ===
+agent-reach => C:\Users\foryo\.local\bin\agent-reach.exe
+uipro => C:\Users\foryo\AppData\Roaming\npm\uipro.ps1
+impeccable => NOT_FOUND
+openclaw => NOT_FOUND
+mempalace => C:\Users\foryo\.local\bin\mempalace.exe
+mempalace-mcp => C:\Users\foryo\.local\bin\mempalace-mcp.exe
+=== project skill dirs ===
+.agents/skills: content-strategy, copywriting, cro
+.claude/skills: impeccable
+.claude/agents: finance-financial-analyst.md, hr-onboarding.md, impeccable-asset-producer.md, impeccable-documenter.md, impeccable-finish-reviewer.md, impeccable-manual-edit-applier.md, impeccable-motion-reviewer.md, marketing-content-creator.md, security-compliance-auditor.md
+three.js package:
+version=0.188.0 license=MIT

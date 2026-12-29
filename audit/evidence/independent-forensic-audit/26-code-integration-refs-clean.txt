@@ -1,0 +1,2 @@
+﻿E:\MyCompany\AI-Company\package.json:3: "n8n": "^2.50.20",
+E:\MyCompany\AI-Company\package.json:4: "three": "^0.188.0"

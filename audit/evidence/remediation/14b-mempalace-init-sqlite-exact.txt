@@ -1,0 +1,53 @@
+﻿timestamp=2026-12-29T15:23:21.3799456+02:00
+cmd=mempalace --palace "E:\MyCompany\AI-Company\integrations\ai-workforce\memory\palace" init "E:\MyCompany\AI-Company\integrations\ai-workforce\memory\source" --backend sqlite_exact --embedding-model embeddinggemma --lang en,ar --no-llm --yes --direct
+  Corpus origin: not AI-dialogue (confidence: 0.90)
+
+  Scanning for entities in: E:\MyCompany\AI-Company\integrations\ai-workforce\memory\source
+  Languages: en, ar
+
+==========================================================
+  MemPalace -- Entity Detection
+==========================================================
+
+  Scanned your files. Here's what we found:
+
+
+  PEOPLE:
+    (none detected)
+
+  PROJECTS:
+    (none detected)
+
+  UNCERTAIN (need your call):
+     1. Approved             [.....] appears 3x, no strong type signals
+
+  Auto-accepting 0 people, 0 projects, 0 topics.
+
+=======================================================
+  MemPalace Init -- Local setup
+=======================================================
+
+  WING: source
+  (3 files found, rooms detected from folder structure)
+
+    ROOM: decisions
+          Files from decisions/
+    ROOM: general
+          Files that don't fit other rooms
+
+-------------------------------------------------------
+
+  Config saved: E:\MyCompany\AI-Company\integrations\ai-workforce\memory\source\mempalace.yaml
+
+  Next step:
+    mempalace mine E:\MyCompany\AI-Company\integrations\ai-workforce\memory\source
+
+=======================================================
+
+  ~3 files (~<1 MB) would be mined into this palace.
+
+  Mine this directory now? [Y/n] 
+  Skipped. Run `mempalace mine 'E:\MyCompany\AI-Company\integrations\ai-workforce\memory\source'` when ready.
+
+exit_code=0
+

@@ -1,0 +1,37 @@
+﻿timestamp=2026-12-29T14:26:29.3128166+02:00
+=== read-only MempalaceConfig resolution probe (no init/setters) ===
+exit=0
+default config_dir_fn= C:\Users\foryo\.config\mempalace
+[default] config_dir=C:\Users\foryo\.config\mempalace
+[default] palace_path=C:\Users\foryo\.config\mempalace\palace
+[default] backend=chroma
+[default] recorded_backend=None
+[default] collection_name=mempalace_drawers
+[env_palace_path] config_dir=C:\Users\foryo\.config\mempalace
+[env_palace_path] palace_path=E:\MyCompany\AI-Company\probe-env-palace
+[env_palace_path] backend=chroma
+[env_palace_path] recorded_backend=None
+[env_palace_path] collection_name=mempalace_drawers
+[env_alias_after_primary] config_dir=C:\Users\foryo\.config\mempalace
+[env_alias_after_primary] palace_path=E:\MyCompany\AI-Company\probe-env-palace
+[env_alias_after_primary] backend=chroma
+[env_alias_after_primary] recorded_backend=None
+[env_alias_after_primary] collection_name=mempalace_drawers
+precedence_outputs:
+[env_short_alias_only] config_dir=C:\Users\foryo\.config\mempalace
+[env_short_alias_only] palace_path=E:\MyCompany\AI-Company\probe-short-alias
+[env_short_alias_only] backend=chroma
+[env_short_alias_only] recorded_backend=None
+[env_short_alias_only] collection_name=mempalace_drawers
+[env_backend_only] config_dir=C:\Users\foryo\.config\mempalace
+[env_backend_only] palace_path=C:\Users\foryo\.config\mempalace\palace
+[env_backend_only] backend=sqlite_exact
+[env_backend_only] recorded_backend=None
+[env_backend_only] collection_name=mempalace_drawers
+[explicit_cli_palace_override] config_dir=C:\Users\foryo\.config\mempalace
+[explicit_cli_palace_override] palace_path=E:\MyCompany\AI-Company\probe-cli-palace
+[explicit_cli_palace_override] backend=sqlite_exact
+[explicit_cli_palace_override] recorded_backend=None
+[explicit_cli_palace_override] collection_name=mempalace_drawers
+=== no files created by probe under repo ===
+probe paths are virtual strings only; no write methods invoked

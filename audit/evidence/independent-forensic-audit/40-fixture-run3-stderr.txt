@@ -1,0 +1,10 @@
+(node:387116) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Metrics error: SyntaxError: Bad escaped character in JSON at position 90 (line 1 column 91)
+    at parse (<anonymous>)
+    at Array.map (<anonymous>)
+    at handleApi (C:\Users\foryo\AppData\Local\Temp\opencode\ai-company-isolated-fixture\tools\server.js:297:103)
+    at Server.<anonymous> (C:\Users\foryo\AppData\Local\Temp\opencode\ai-company-isolated-fixture\tools\server.js:443:9)
+    at Server.emit (node:events:514:20)
+    at parserOnIncoming (node:internal/http/server:1459:12)
+    at HTTPParser.parserOnHeadersComplete (node:internal/http/common:125:17)

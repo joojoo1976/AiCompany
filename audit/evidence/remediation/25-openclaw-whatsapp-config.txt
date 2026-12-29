@@ -1,0 +1,57 @@
+﻿timestamp=2026-12-29T15:39:31.4628131+02:00
+--- patch file ---
+{
+  channels: {
+    whatsapp: {
+      enabled: true,
+      dmPolicy: "pairing",
+      groupPolicy: "allowlist"
+    }
+  }
+}
+### openclaw config patch --file C:\Users\foryo\AppData\Local\Temp\opencode\openclaw-whatsapp-patch.json5 --dry-run
+Dry run successful: 3 update(s) validated against ~\.openclaw\openclaw.json.
+
+exit=0
+
+### openclaw config patch --file C:\Users\foryo\AppData\Local\Temp\opencode\openclaw-whatsapp-patch.json5
+Applied 3 config update(s). Change will apply without restarting the gateway.
+
+exit=0
+
+### openclaw config validate
+Config valid: ~\.openclaw\openclaw.json
+
+exit=0
+
+### openclaw channels list
+Chat channels:
+- WhatsApp default: installed, enabled, not linked
+
+Model provider usage moved out of `channels list` ΓÇö see `openclaw status` or `openclaw models list`.
+Docs: https://docs.openclaw.ai/gateway/configuration
+
+exit=0
+
+### openclaw channels status
+Checking channel statusΓÇª
+node.exe : gateway channels.status requires credentials before opening a websocket
+At C:\Users\foryo\AppData\Roaming\npm\openclaw.ps1:24 char:5
++     & "node$exe"  "$basedir/node_modules/openclaw/openclaw.mjs" $args
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (gateway channel...ing a websocket:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Fix: configure gateway.auth token/password, pair this device, or pass --token/--password.
+Config: C:\Users\foryo\.openclaw\openclaw.json
+Gateway auth unavailable; showing config-only status.
+Config: C:\Users\foryo\.openclaw\openclaw.json
+Mode: local
+
+- WhatsApp default: enabled, configured, not linked
+
+Tip: https://docs.openclaw.ai/cli/status adds gateway health checks to status output (requires a reachable gateway).
+
+exit=0
+
+

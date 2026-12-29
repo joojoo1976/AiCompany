@@ -1,0 +1,7 @@
+[AUTO-ROUTER] Routed task: FIX-001 -> Executive
+[AUTO-ROUTER] Watching inbox: C:\Users\foryo\AppData\Local\Temp\opencode\ai-company-isolated-fixture\employees\task-dispatcher\inbox
+AI Company Command Center running at http://localhost:55006/
+Root: C:\Users\foryo\AppData\Local\Temp\opencode\ai-company-isolated-fixture
+Inbox: C:\Users\foryo\AppData\Local\Temp\opencode\ai-company-isolated-fixture\employees\task-dispatcher\inbox
+Outbox: C:\Users\foryo\AppData\Local\Temp\opencode\ai-company-isolated-fixture\employees\task-dispatcher\outbox
+[AUTO-ROUTER] Routed task: FIX-002 -> Executive

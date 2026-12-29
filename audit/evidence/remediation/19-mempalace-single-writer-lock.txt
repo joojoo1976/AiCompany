@@ -1,0 +1,21 @@
+﻿timestamp=2026-12-29T15:28:08.2116158+02:00
+cmd="C:\Users\foryo\AppData\Roaming\uv\tools\mempalace\Scripts\python.exe" scripts/mempalace-lock-test.py
+timestamp=2026-12-29T15:28:10+0200
+palace=E:\MyCompany\AI-Company\integrations\ai-workforce\memory\palace
+db_before_sha256=b5af706e45f6520ad169d7b1040d16ef123c7a93ad1cff7bda1c2581a049755a
+db_before_mtime_ns=1798550612787060700
+child_cmd=mempalace --palace E:\MyCompany\AI-Company\integrations\ai-workforce\memory\palace mine E:\MyCompany\AI-Company\integrations\ai-workforce\memory\source --backend sqlite_exact --agent lock-test --direct
+parent_lock_acquired=true
+child_exit_code=1
+child_elapsed_seconds=2.707
+--- child stdout ---
+
+--- child stderr (tail) ---
+mempalace: palace E:\MyCompany\AI-Company\integrations\ai-workforce\memory\palace is held by PID 925592 (scripts\mempalace-lock-test.py); wait for it to finish or stop the holder before retrying
+db_after_sha256=b5af706e45f6520ad169d7b1040d16ef123c7a93ad1cff7bda1c2581a049755a
+db_after_mtime_ns=1798550612787060700
+db_unchanged=True
+second_writer_refused=True
+
+exit_code=0
+

@@ -1,0 +1,57 @@
+﻿timestamp=2026-12-29T14:13:23.7710567+02:00
+=== n8n start --help full ===
+USAGE
+  $ n8n start
+
+FLAGS
+  -h, --help  Show CLI help
+  -o, --open  opens the UI automatically in browser
+
+DESCRIPTION
+  Starts n8n. Makes Web-UI available and starts active workflows
+
+EXAMPLES
+  $ n8n start
+  $ n8n start -o
+exit=0
+=== n8n --help (first 40) ===
+Available commands:
+  audit: 
+    Generate a security audit report for this n8n instance
+  engine: 
+    Starts the engine v2 data plane. Needs a control plane (`n8n start` with N8N_ENGINE_MODE=remote) to resolve credentials from, and Redis for its work queues, execution responses and lifecycle events.
+  execute-batch: 
+    Executes multiple workflows once
+  execute: 
+    Executes a given workflow
+  start: 
+    Starts n8n. Makes Web-UI available and starts active workflows
+  webhook: 
+    Starts n8n webhook process. Intercepts only production URLs.
+  worker: 
+    Starts a n8n worker
+  db:revert: 
+    Revert last database migration
+  engine:eligibility-report: 
+    Report how many workflows on this instance can run on engine v2, and why the others cannot. Read-only.
+  export:credentials: 
+    Export credentials
+  export:entities: 
+    Export database entities to JSON files
+  export:nodes: 
+    Export all node types to a JSON file
+  export:workflow: 
+    Export workflows
+  import:credentials: 
+    Import credentials
+  import:entities: 
+    Import database entities from JSON files
+  import:workflow: 
+    Import workflows
+  ldap:reset: 
+    Resets the database to the default ldap state.
+  license:clear: 
+    Clear local license certificate
+  license:info: 
+    Print license information
+  list:workflow: 

@@ -1,0 +1,30 @@
+﻿timestamp=2026-12-29T15:28:26.6869903+02:00
+--- before ---
+openclaw_cmd=
+npm_prefix=C:\Users\foryo\AppData\Roaming\npm
+--- install ---
+cmd=npm install -g openclaw@2026.12.23 --no-fund --no-audit
+node.exe : npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm warn deprec...ception instead:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+added 347 packages in 3m
+npm warn install-scripts 3 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts   protobufjs@7.6.6 (postinstall: node scripts/postinstall)
+npm warn install-scripts   openclaw@2026.12.23 (preinstall: node scripts/preinstall-package-manager-warning.mjs; 
+postinstall: node scripts/postinstall-bundled-plugins.mjs)
+npm warn install-scripts
+npm warn install-scripts Run `npm install -g --allow-scripts=esbuild,protobufjs,openclaw` to allow these scripts once, 
+or `npm config set allow-scripts=esbuild,protobufjs,openclaw --location=user` to allow them for all global installs.
+
+install_exit=0
+--- after ---
+openclaw_cmd=C:\Users\foryo\AppData\Roaming\npm\openclaw.ps1
+openclaw_version=OpenClaw 2026.12.23 (f21b3e0)
+version_exit=0
+

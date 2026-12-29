@@ -1,0 +1,41 @@
+﻿timestamp=2026-12-29T14:10:06.4640990+02:00
+=== physical employee profiles ===
+count=31
+=== departments ===
+count=12 names=AI-Operations, Content-Editorial, Executive, Finance, Global-Partnerships, Legal-Compliance, Marketing, People-Talent, Production, Publishing, Sales-Customer-Success, Technology
+=== API counts ===
+employees=31 departments=12 tasks=11 approvals=1 audit_events_returned=66
+=== API task list ===
+=== API approvals ===
+=== API metrics ===
+=== profile raw malformed YAML checks ===
+--- Data-Analytics-Engineer\profile.md ---
+---
+# Facts: Data & Analytics Engineer role profile, supersedes ad-hoc KPI tracking
+# Linked: audit/C6-PERFORMANCE-REPORTING-CONTRACT.md, public/index.html
+# User instruction: "Phase D â€” Operational Hardening & Scale (Data & Analytics Engineer role)"
+---
+
+name: Data & Analytics Engineer
+role: Data & Analytics Engineer
+department: Technology
+level: L4
+phase: Phase-D
+subagent: data-analytics-agent
+---
+
+--- DevOps-Release-Engineer\profile.md ---
+---
+# Facts: DevOps & Release Engineer role profile, supersedes ad-hoc release tasks
+# Linked: public/index.html
+# User instruction: "Phase D â€” Operational Hardening & Scale (DevOps & Release Engineer role)"
+---
+
+name: DevOps & Release Engineer
+role: DevOps & Release Engineer
+department: Technology
+level: L4
+phase: Phase-D
+subagent: devops-release-agent
+---
+

@@ -1,0 +1,10 @@
+wing: source
+rooms:
+- name: decisions
+  description: Files from decisions/
+  keywords:
+  - decisions
+  - decisions
+- name: general
+  description: Files that don't fit other rooms
+  keywords: []

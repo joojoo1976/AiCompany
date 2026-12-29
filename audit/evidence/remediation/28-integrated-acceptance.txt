@@ -1,0 +1,25 @@
+timestamp=2026-12-29T13:46:21.917Z
+fixture_port=55006
+n8n_base=http://127.0.0.1:5678
+fixture_root=C:\Users\foryo\AppData\Local\Temp\ai-company-integrated-MCuuMv
+fixture_departments=12 (AI-Operations.md,Content-Editorial.md,Executive.md,Finance.md,Global-Partnerships.md,Legal-Compliance.md,Marketing.md,People-Talent.md,Production.md,Publishing.md,Sales-Customer-Success.md,Technology.md)
+production_before legacy_sha256=f83421b7e8de53c69ea0356affa37e4c17f12c0182379b9eafe996fdc9574aaf task_files=11 tasks_created=7 audit_events=65
+fixture_health_http=200 status=ok pid=1006680 audit_valid=true dispatcher_running=true
+fixture_baseline tasks_created=0 task_files=0 chain_valid=true chain_events=1 legacy_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+n8n_workflow_create_http=200 id=srw74psDlTTkIX7K name=AI-Company | 12 Integrated Acceptance Intake (N8N-ACCEPT-1798551982116)
+n8n_workflow_activate_http=200 active=true activeVersionId=941fe9d0-7b68-4795-86ad-9fabac5ca017
+n8n_webhook_trigger_http=200 body={"success":true,"task_id":"N8N-ACCEPT-1798551982116","file":"N8N-ACCEPT-1798551982116.md","path":"inbox/N8N-ACCEPT-1798551982116.md"}
+fixture_task_after_dispatch id=N8N-ACCEPT-1798551982116 status=ANALYZING assigned_to=Task Dispatcher file=N8N-ACCEPT-1798551982116.md department=Technology
+fixture_metrics total_tasks_created=1 total_completed=0 audit_events_count=3
+fixture_dispatch_status counts={"total":1,"dispatched":1,"legacy_skipped":0,"rejected":0,"skipped":0} records=0
+fixture_audit created_events=1 dispatched_events=1 chain_valid=true eventCount=3 head=21b591dfb2bb40f5b51f2abf1aec7e34367b77799c1e8a28bb1baf721ccde0c5
+fixture_inbox_file=C:\Users\foryo\AppData\Local\Temp\ai-company-integrated-MCuuMv\employees\task-dispatcher\inbox\N8N-ACCEPT-1798551982116.md sha256=8707d9e82706c248394507ec750ecdaa79d7be870650ca0ebd9a8693f692eec7 has_analyzing=true
+fixture_cli_verify_exit=0 valid=true eventCount=3
+restart_health_http=200 pid=1069512 audit_valid=true dispatcher_running=true
+restart_task_status=ANALYZING dispatched_events=1 chain_valid=true eventCount=3 head_unchanged=true events_unchanged=true
+restart_dispatch_counts={"total":1,"dispatched":1,"legacy_skipped":0,"rejected":0,"skipped":0} metrics_created=1
+restart_cli_verify_exit=0 valid=true
+n8n_workflow_deactivate_http=200 active_after=false
+production_unchanged=true legacy_sha256=f83421b7e8de53c69ea0356affa37e4c17f12c0182379b9eafe996fdc9574aaf task_files=11 tasks_created=7 completed=2 audit_events=65
+checks={"fixture_baseline_ok":true,"dispatch_flow_ok":true,"fresh_process_persistence_ok":true,"workflow_cleanup_ok":true,"production_unchanged_ok":true}
+integrated_acceptance_result=PASS

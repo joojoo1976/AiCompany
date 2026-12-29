@@ -1,0 +1,10 @@
+timestamp=2026-12-29T13:07:08.911Z
+login_http=200
+set_cookie_count=1 cookie_names=n8n-auth
+isOwner=true
+mcp_settings_patch_http=200 body={"data":{"mcpAccessEnabled":true,"autoExposeNewWorkflows":false,"preferencesEnabled":false}}
+mcp_api_key_http=200 len=531
+mcp_api_key_keys=data
+mcp_api_key_data_keys=updatedAt,createdAt,id,userId,label,scopes,apiKey,audience,lastUsedAt
+mcp_api_key_saved=TRUE field=apiKey length=272
+settings_http=200 mcp_keys=endpointMcp="mcp" endpointMcpTest="mcp-test"

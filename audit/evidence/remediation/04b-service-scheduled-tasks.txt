@@ -1,0 +1,9 @@
+﻿timestamp=2026-12-29T15:06:06.9319277+02:00
+--- scheduled task definitions ---
+--- processes ---
+pid=740564 ppid=739688 name=node.exe created=12/29/2026 15:05:07 cmd="C:\Program Files\nodejs\node.exe" tools\server.js 
+pid=730724 ppid=740340 name=node.exe created=12/29/2026 15:05:07 cmd="C:\Program Files\nodejs\node.exe" node_modules\n8n\bin\n8n start 
+pid=739004 ppid=730724 name=node.exe created=12/29/2026 15:05:29 cmd=node --disallow-code-generation-from-strings --disable-proto=delete --no-experimental-webstorage E:\MyCompany\AI-Company\node_modules\@n8n\task-runner\dist\start.js
+--- health ---
+cc_health=200 {"status":"ok","service":"AI Company Command Center","port":55005,"timestamp":"2026-12-29T13:06:08.875Z"}
+n8n_health=200 {"status":"ok"}

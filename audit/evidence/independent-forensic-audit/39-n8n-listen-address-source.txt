@@ -1,0 +1,32 @@
+﻿timestamp=2026-12-29T14:10:06.4524602+02:00
+=== installed n8n N8N_LISTEN_ADDRESS refs ===
+E:\MyCompany\AI-Company\node_modules\@n8n\config\dist\index.js:272
+E:\MyCompany\AI-Company\node_modules\n8n\dist\abstract-server.js:176
+--- E:\MyCompany\AI-Company\node_modules\@n8n\config\dist\index.js ---
+__metadata("design:type", Number)
+], GlobalConfig.prototype, "port", void 0);
+__decorate([
+(0, decorators_1.Env)('N8N_LISTEN_ADDRESS'),
+__metadata("design:type", String)
+], GlobalConfig.prototype, "listen_address", void 0);
+__decorate([
+(0, decorators_1.Env)('N8N_PROTOCOL', protocolSchema),
+__metadata("design:type", String)
+], GlobalConfig.prototype, "protocol", void 0);
+__decorate([
+decorators_1.Nested,
+__metadata("design:type", endpoints_config_1.EndpointsConfig)
+--- E:\MyCompany\AI-Company\node_modules\n8n\dist\abstract-server.js ---
+this.logger.error(`n8n does not have permission to use port ${port}. Please run n8n with a different port.`);
+}
+else if (error.code === 'EAFNOSUPPORT') {
+this.logger.error(`n8n's address '${address}' is not available. Please run n8n with a different address, provide correct address in the environment variables N8N_LISTEN_ADDRESS and/or N8N_WORKER_SERVER_ADDRESS.`);
+}
+else {
+this.logger.error('n8n webserver failed, exiting', {
+message: error.message,
+code: error.code,
+});
+}
+process.exit(1);
+});

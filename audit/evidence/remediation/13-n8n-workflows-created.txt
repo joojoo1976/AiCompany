@@ -1,0 +1,26 @@
+timestamp=2026-12-29T13:16:01.445Z
+list_before_http=200 count=0
+create name="AI-Company | 01 Command Center Health Probe" http=200 id=3B1uEa7qOxBiCzyb
+create name="AI-Company | 02 Company Metrics Snapshot" http=200 id=5M2gQ9wkFncHPFye
+create name="AI-Company | 03 Employee Registry Snapshot" http=200 id=Y61y7Jp6MFtXcXaS
+create name="AI-Company | 04 Department Registry Snapshot" http=200 id=ZykjUF5O4YMvh9lv
+create name="AI-Company | 05 Task Registry Snapshot" http=200 id=SrCiNjEsFPzpRHen
+create name="AI-Company | 06 Approval Queue Check" http=200 id=wBawiso5dzF9ALxO
+create name="AI-Company | 07 Audit Chain Verify" http=200 id=j2x5rUM1QUE8QvWR
+create name="AI-Company | 08 Dispatcher Status Check" http=200 id=F6guwBCliFOMPBCg
+create name="AI-Company | 09 Knowledge Bank Query" http=200 id=wr4Kr5k0pqtNftxb
+create name="AI-Company | 10 Company Audit Feed" http=200 id=XEg3x52o4cxAbjkb
+create name="AI-Company | 11 Task Intake Draft" http=200 id=EVf2mVpAmDS7cEFL
+activate_probe http=200 body={"id":"3B1uEa7qOxBiCzyb","name":"AI-Company | 01 Command Center Health Probe","description":"Safe webhook probe: calls Command Center /api/health and returns the response.","active":true,"activeVersionId":"35810a14-34e0-4e53-b005-7204933b9371","createdAt":"2026-12-29T13:16:00.483Z","updatedAt":"2026-12-29T13:16:00.483Z","isArchived":false,"versionId":"35810a14-34e0-4e53-b005-7204933b9371","version
+list_after_http=200 count=11
+workflow id=3B1uEa7qOxBiCzyb active=true name=AI-Company | 01 Command Center Health Probe
+workflow id=5M2gQ9wkFncHPFye active=false name=AI-Company | 02 Company Metrics Snapshot
+workflow id=EVf2mVpAmDS7cEFL active=false name=AI-Company | 11 Task Intake Draft
+workflow id=F6guwBCliFOMPBCg active=false name=AI-Company | 08 Dispatcher Status Check
+workflow id=SrCiNjEsFPzpRHen active=false name=AI-Company | 05 Task Registry Snapshot
+workflow id=XEg3x52o4cxAbjkb active=false name=AI-Company | 10 Company Audit Feed
+workflow id=Y61y7Jp6MFtXcXaS active=false name=AI-Company | 03 Employee Registry Snapshot
+workflow id=ZykjUF5O4YMvh9lv active=false name=AI-Company | 04 Department Registry Snapshot
+workflow id=j2x5rUM1QUE8QvWR active=false name=AI-Company | 07 Audit Chain Verify
+workflow id=wBawiso5dzF9ALxO active=false name=AI-Company | 06 Approval Queue Check
+workflow id=wr4Kr5k0pqtNftxb active=false name=AI-Company | 09 Knowledge Bank Query

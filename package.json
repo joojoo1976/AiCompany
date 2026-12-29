@@ -1,0 +1,13 @@
+{
+  "name": "ai-company",
+  "private": true,
+  "scripts": {
+    "start": "node tools/server.js",
+    "test": "node --test tests/",
+    "audit:verify": "node tools/verify-audit-chain.js"
+  },
+  "dependencies": {
+    "n8n": "^2.50.20",
+    "three": "^0.188.0"
+  }
+}

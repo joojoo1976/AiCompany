@@ -1,0 +1,11 @@
+﻿n8n processes:
+pid=221404 ppid=172020 cmd="node"   "C:\Users\foryo\AppData\Local\npm-cache\_npx\e32f911d22db94fe\node_modules\.bin\\..\@google-cloud\cloud-run-mcp\mcp-server.js" 
+pid=740564 ppid=739688 cmd="C:\Program Files\nodejs\node.exe" tools\server.js 
+pid=730724 ppid=740340 cmd="C:\Program Files\nodejs\node.exe" node_modules\n8n\bin\n8n start 
+pid=739004 ppid=730724 cmd=node --disallow-code-generation-from-strings --disable-proto=delete --no-experimental-webstorage E:\MyCompany\AI-Company\node_modules\@n8n\task-runner\dist\start.js
+listeners:
+local=127.0.0.1:55005 pid=740564
+local=127.0.0.1:5679 pid=730724
+local=127.0.0.1:5678 pid=730724
+events_sha=F83421B7E8DE53C69EA0356AFFA37E4C17F12C0182379B9EAFE996FDC9574AAF
+events_lines=66

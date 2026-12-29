@@ -1,0 +1,19 @@
+HTTP/1.1 200 OK
+Cache-Control: no-cache, no-store, must-revalidate, proxy-revalidate
+Cross-Origin-Opener-Policy: same-origin-allow-popups
+Cross-Origin-Resource-Policy: same-origin
+Origin-Agent-Cluster: ?1
+Referrer-Policy: no-referrer
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-Permitted-Cross-Domain-Policies: none
+X-XSS-Protection: 0
+Content-Type: text/html; charset=utf-8
+Content-Length: 2734
+ETag: W/"aae-wvJl8CdlHfdExfRf0IQnkVeCJNQ"
+Content-Security-Policy-Report-Only: script-src 'nonce-CN0xdZbdbCyH9JJ-bI6_rw' 'strict-dynamic' 'unsafe-eval'; object-src 'none'; base-uri 'none'
+Vary: Accept-Encoding
+Date: Tue, 29 Dec 2026 11:54:18 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+

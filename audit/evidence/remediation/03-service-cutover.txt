@@ -1,0 +1,103 @@
+﻿timestamp_start=2026-12-29T15:04:57.3051775+02:00
+stopped pid=206964 name=node
+stopped pid=221256 name=powershell
+stopped pid=243548 name=node
+stopped pid=33340 name=node
+stopped pid=36984 name=powershell
+--- after stop ---
+gone pid=206964
+gone pid=221256
+gone pid=243548
+gone pid=33340
+gone pid=36984
+tasks_started_at=2026-12-29T15:05:02.7523686+02:00
+cc_health_ok_at=2026-12-29T15:05:07.9873931+02:00 body={"status":"ok","service":"AI Company Command Center","port":55005,"timestamp":"2026-12-29T13:05:07.946Z"}
+n8n_health_ok_at=2026-12-29T15:05:29.2905150+02:00 body={"status":"ok"}
+--- task info ---
+task=AI-Company-Command-Center state=Ready lastRun=2026-12-29T15:05:02.0000000+02:00 lastResult=0
+task=AI-Company-n8n state=Ready lastRun=2026-12-29T15:05:02.0000000+02:00 lastResult=0
+--- new listeners ---
+listen local=127.0.0.1:55005 pid=740564 created=2026-12-29T15:05:07.0000000+02:00
+listen local=127.0.0.1:5679 pid=730724 created=2026-12-29T15:05:29.0000000+02:00
+listen local=127.0.0.1:5678 pid=730724 created=2026-12-29T15:05:29.0000000+02:00
+--- new process tree ---
+pid=221404 ppid=172020 name=node.exe created=12/29/2026 13:28:52 cmd="node"   "C:\Users\foryo\AppData\Local\npm-cache\_npx\e32f911d22db94fe\node_modules\.bin\\..\@google-cloud\cloud-run-mcp\mcp-server.js" 
+pid=736656 ppid=586096 name=powershell.exe created=12/29/2026 15:04:56 cmd="C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.EXE" -NoLogo -NoProfile -NonInteractive -Command "$ev='audit\evidence\remediation\03-service-cutover.txt'
+$out=@(); $out+=\"timestamp_start=\"+(Get-Date).ToString('o')
+# stop old command center child and launcher shell
+foreach($p in 206964,221256,243548,33340,36984){
+  $proc=Get-Process -Id $p -ErrorAction SilentlyContinue
+  if($proc){ try { Stop-Process -Id $p -Force -ErrorAction Stop; $out+=\"stopped pid=$p name=$($proc.ProcessName)\" } catch { $out+=\"stop_failed pid=$p err=$($_.Exception.Message)\" } } else { $out+=\"not_running pid=$p\" }
+}
+Start-Sleep -Seconds 2
+$out+=\"--- after stop ---\"
+foreach($p in 206964,221256,243548,33340,36984){ if(Get-Process -Id $p -ErrorAction SilentlyContinue){ $out+=\"still_alive pid=$p\" } else { $out+=\"gone pid=$p\" } }
+Get-NetTCPConnection -LocalPort 55005,5678,5679 -State Listen -ErrorAction SilentlyContinue | ForEach-Object { $out+=\"listener_after_stop local=$($_.LocalAddress):$($_.LocalPort) pid=$($_.OwningProcess)\" }
+# start tasks
+Start-ScheduledTask -TaskPath '\AI-Company\' -TaskName 'AI-Company-Command-Center'
+Start-ScheduledTask -TaskPath '\AI-Company\' -TaskName 'AI-Company-n8n'
+$out+=\"tasks_started_at=\"+(Get-Date).ToString('o')
+$deadline=(Get-Date).AddSeconds(90)
+$ccOk=$false; $n8nOk=$false
+while((Get-Date) -lt $deadline -and -not ($ccOk -and $n8nOk)){
+  if(-not $ccOk){ try{ $r=Invoke-WebRequest 'http://127.0.0.1:55005/api/health' -UseBasicParsing -TimeoutSec 2; if($r.StatusCode -eq 200){$ccOk=$true; $out+=\"cc_health_ok_at=\"+(Get-Date).ToString('o')+\" body=$($r.Content)\"} }catch{} }
+  if(-not $n8nOk){ try{ $r=Invoke-WebRequest 'http://127.0.0.1:5678/healthz' -UseBasicParsing -TimeoutSec 2; if($r.StatusCode -eq 200){$n8nOk=$true; $out+=\"n8n_health_ok_at=\"+(Get-Date).ToString('o')+\" body=$($r.Content)\"} }catch{} }
+  if(-not ($ccOk -and $n8nOk)){ Start-Sleep -Milliseconds 1000 }
+}
+$out+=\"--- task info ---\"
+Get-ScheduledTask -TaskPath '\AI-Company\' | ForEach-Object { $i=$_ | Get-ScheduledTaskInfo; $out+=\"task=$($_.TaskName) state=$($_.State) lastRun=$($i.LastRunTime.ToString('o')) lastResult=$($i.LastTaskResult)\" }
+$out+=\"--- new listeners ---\"
+Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue | Where-Object { $_.LocalPort -in 55005,5678,5679 } | ForEach-Object { $out+=\"listen local=$($_.LocalAddress):$($_.LocalPort) pid=$($_.OwningProcess) created=$($_.CreationTime.ToString('o'))\" }
+$out+=\"--- new process tree ---\"
+Get-CimInstance Win32_Process | Where-Object { $_.Name -in 'node.exe','powershell.exe','svchost.exe' -and ($_.CommandLine -match 'server\.js|n8n|start-command-center|start-n8n' -or $_.ProcessId -in 206964,243548,33340) } | ForEach-Object { $out+=\"pid=$($_.ProcessId) ppid=$($_.ParentProcessId) name=$($_.Name) created=$($_.CreationDate) cmd=$($_.CommandLine)\" }
+# pid files and logs tail
+foreach($f in 'logs\command-center\command-center.pid','logs\n8n\n8n.pid'){ if(Test-Path $f){ $out+=\"$f=\"+(Get-Content $f -Raw).Trim() } else { $out+=\"$f=MISSING\" } }
+$out+=\"--- command center stdout tail ---\"
+if(Test-Path 'logs\command-center\stdout.log'){ $out+=(Get-Content 'logs\command-center\stdout.log' -Tail 10 | Out-String).TrimEnd() }
+$out+=\"--- command center stderr tail ---\"
+if(Test-Path 'logs\command-center\stderr.log'){ $out+=(Get-Content 'logs\command-center\stderr.log' -Tail 10 | Out-String).TrimEnd() }
+$out+=\"--- n8n stdout tail ---\"
+if(Test-Path 'logs\n8n\stdout.log'){ $out+=(Get-Content 'logs\n8n\stdout.log' -Tail 15 | Out-String).TrimEnd() }
+$out+=\"--- n8n stderr tail ---\"
+if(Test-Path 'logs\n8n\stderr.log'){ $out+=(Get-Content 'logs\n8n\stderr.log' -Tail 15 | Out-String).TrimEnd() }
+$out+=\"ccOk=$ccOk n8nOk=$n8nOk\"
+$out | Set-Content -Encoding UTF8 $ev
+$out"
+pid=740564 ppid=739688 name=node.exe created=12/29/2026 15:05:07 cmd="C:\Program Files\nodejs\node.exe" tools\server.js 
+pid=730724 ppid=740340 name=node.exe created=12/29/2026 15:05:07 cmd="C:\Program Files\nodejs\node.exe" node_modules\n8n\bin\n8n start 
+pid=739004 ppid=730724 name=node.exe created=12/29/2026 15:05:29 cmd=node --disallow-code-generation-from-strings --disable-proto=delete --no-experimental-webstorage E:\MyCompany\AI-Company\node_modules\@n8n\task-runner\dist\start.js
+logs\command-center\command-center.pid=740564
+logs\n8n\n8n.pid=730724
+--- command center stdout tail ---
+[AUTO-ROUTER] Routed task: PILOT-001 -> Executive
+[AUTO-ROUTER] Routed task: TASK-1798280772582 -> Executive
+[AUTO-ROUTER] Routed task: TASK-1798296660242 -> Executive
+[AUTO-ROUTER] Routed task: TASK-1798297510302 -> Technology
+[AUTO-ROUTER] Routed task: TASK-1798297947893 -> Technology
+[AUTO-ROUTER] Watching inbox: E:\MyCompany\AI-Company\employees\task-dispatcher\inbox
+AI Company Command Center running at http://localhost:55005/
+Root: E:\MyCompany\AI-Company
+Inbox: E:\MyCompany\AI-Company\employees\task-dispatcher\inbox
+Outbox: E:\MyCompany\AI-Company\employees\task-dispatcher\outbox
+--- command center stderr tail ---
+(node:740564) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+--- n8n stdout tail ---
+Last session crashed
+Initializing n8n process
+n8n ready on 127.0.0.1, port 5678
+n8n Task Broker ready on 127.0.0.1, port 5679
+Failed to start Python task runner in internal mode. because its virtual environment is missing from this system. Launching a Python runner in internal mode is intended only for debugging and is not recommended for production. Users are encouraged to deploy in external mode. See: https://docs.n8n.io/hosting/configuration/task-runners/#setting-up-external-mode
+
+There are deprecations related to your n8n setup. Please take the recommended actions to update your configuration:
+ - N8N_UNVERIFIED_PACKAGES_ENABLED -> The default for this variable will change to `false` in a future version. Set it to `true` explicitly to keep installing unverified community packages.
+ - N8N_RUNNERS_MODE -> Internal task runner mode is deprecated and will be removed in a future version. For isolation and scaling, run the task runner launcher as a separate process, set this variable to `external` and share `N8N_RUNNERS_AUTH_TOKEN` with the launcher. See https://docs.n8n.io/deploy/host-n8n/configure-n8n/set-up-task-runners
+ - N8N_RUNNERS_TASK_TIMEOUT -> The default for this variable will be reduced from 300 (5 minutes) to 60 (1 minute) in a future version. Set it explicitly to keep your current task timeout.
+ - N8N_COMPRESSION_NODE_MAX_DECOMPRESSED_SIZE_BYTES -> The default for this variable will be reduced from 2 GiB to 256 MiB in a future version. Set it explicitly to keep your current limit.
+ - N8N_COMPRESSION_NODE_MAX_ZIP_ENTRIES -> The default for this variable will be reduced from 5000 to 1000 in a future version. Set it explicitly to keep your current limit.
+ - The n8n npm package is deprecated since v3. This 2.x line only receives security fixes. Run n8n with our one-line Docker install instead. See https://docs.n8n.io/deploy/host-n8n
+
+[license SDK] Skipping renewal on init: license cert is not initialized
+--- n8n stderr tail ---
+
+ccOk=True n8nOk=True

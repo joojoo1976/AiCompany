@@ -1,0 +1,71 @@
+﻿=== FINAL INTEGRITY CHECK (post-audit, read-only) ===
+timestamp_local=2026-12-29T14:32:29.7666640+02:00
+timestamp_utc=2026-12-29T12:32:29.7726635Z
+
+--- alive PIDs (Get-CimInstance Win32_Process) ---
+PID=206964 ALIVE name=node.exe ppid=221256 created=12/29/2026 13:29:41
+PID=243548 ALIVE name=node.exe ppid=36984 created=12/29/2026 13:36:57
+PID=33340 ALIVE name=node.exe ppid=243548 created=12/29/2026 13:37:15
+PID=1266972 ALIVE name=language_server.exe ppid=217508 created=12/29/2026 13:28:31
+PID=217508 ALIVE name=Antigravity.exe ppid=4544 created=12/29/2026 13:28:30
+PID=36984 ALIVE name=powershell.exe ppid=1266972 created=12/29/2026 13:36:56
+PID=221256 ALIVE name=powershell.exe ppid=1266972 created=12/29/2026 13:29:39
+
+--- production API health probe ---
+GET http://127.0.0.1:55005/api/health -> HTTP 200 bytes=105 elapsed_ms=72 body={"status":"ok","service":"AI Company Command Center","port":55005,"timestamp":"2026-12-29T12:32:31.154Z"}
+GET http://127.0.0.1:5678/healthz -> HTTP 200 bytes=15 body={"status":"ok"}
+
+--- production audit log integrity ---
+audit/events.jsonl SHA256=F83421B7E8DE53C69EA0356AFFA37E4C17F12C0182379B9EAFE996FDC9574AAF
+audit/events.jsonl bytes=24523 last_write=2026-12-29T13:29:41.2906923+02:00
+expected_sha256_matches=True
+
+--- production task file baseline (counts + latest write) ---
+inbox_md_count=5 outbox_md_count=6
+inbox_latest_write=2026-12-27T17:50:37.3391789+02:00
+outbox_latest_write=2026-12-27T20:49:03.9229704+02:00
+
+--- git status --short ---
+ M audit/MEMORY.md
+ M audit/events.jsonl
+ M public/index.html
+?? .agents/
+?? .claude/
+?? audit/API-AND-REGRESSION-RESULTS.csv
+?? audit/FINAL-COMPANY-OPERATIONAL-ACCEPTANCE-REPORT.md
+?? audit/FINAL-RECOVERY-REPORT.md
+?? audit/INDEPENDENT-FORENSIC-AUDIT-REPORT.md
+?? audit/MEMPALACE-FORENSIC-STATUS.md
+?? audit/N8N-SECURITY-AND-PERSISTENCE-REPORT.md
+?? audit/PHASE-5-6-7-INDEPENDENT-VERIFICATION.md
+?? audit/RECOVERY-CLAIM-VERIFICATION.csv
+?? audit/SERVICE-PROCESS-INVENTORY.csv
+?? audit/evidence/
+?? integrations/
+?? package-lock.json
+?? package.json
+?? scratch/
+?? skills-lock.json
+?? tools/sellbird/
+
+--- git diff --stat HEAD (pre-existing baseline modifications only) ---
+ audit/MEMORY.md    |   1 +
+ audit/events.jsonl |  20 ++++++++
+ public/index.html  | 139 +++++++++++++++++++++++++++++++++++++++++++++--------
+ 3 files changed, 140 insertions(+), 20 deletions(-)
+
+--- deliverables presence ---
+audit\INDEPENDENT-FORENSIC-AUDIT-REPORT.md bytes=74180 last_write=2026-12-29T14:16:40.0580071+02:00
+audit\RECOVERY-CLAIM-VERIFICATION.csv bytes=36260 last_write=2026-12-29T14:25:25.2834339+02:00
+audit\SERVICE-PROCESS-INVENTORY.csv bytes=11642 last_write=2026-12-29T14:25:25.2844447+02:00
+audit\API-AND-REGRESSION-RESULTS.csv bytes=33653 last_write=2026-12-29T14:25:25.2854259+02:00
+audit\MEMPALACE-FORENSIC-STATUS.md bytes=30167 last_write=2026-12-29T14:27:38.8579836+02:00
+audit\N8N-SECURITY-AND-PERSISTENCE-REPORT.md bytes=34596 last_write=2026-12-29T14:29:15.5816797+02:00
+audit\PHASE-5-6-7-INDEPENDENT-VERIFICATION.md bytes=35862 last_write=2026-12-29T14:31:33.4694658+02:00
+
+--- secret scan of 7 deliverables + evidence directory ---
+secret_pattern_hits=0 (pattern matched against deliverables and raw evidence text)
+
+--- audit non-mutation confirmation ---
+No production service was started/stopped/restarted; no production config/DB/firewall/audit log was modified; no production task was created or changed; no package or skill was installed; no git mutation was performed by the auditor.
+Only audit/ deliverable files and audit/evidence/independent-forensic-audit/ artifacts were created by this audit; isolated fixture ran from %TEMP% and was cleaned up.

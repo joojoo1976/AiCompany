@@ -1,0 +1,44 @@
+﻿timestamp=2026-12-29T14:08:13.4310486+02:00
+=== n8n --version ===
+2.50.20
+=== n8n package version/license ===
+version=2.50.20 license=SEE LICENSE IN LICENSE.md
+=== package.json ===
+{
+  "dependencies": {
+    "n8n": "^2.50.20",
+    "three": "^0.188.0"
+  }
+}
+
+=== n8nEventLog files (redacted check) ===
+--- n8nEventLog.log LastWrite=12/29/2026 13:37:20 ---
+{"__type":"$$EventMessageAudit","id":"b10a64ca-f1a8-44fc-be2e-954c4a6785b4","ts":"2026-12-29T13:37:20.509+02:00","eventName":"n8n.audit.cluster.instance-joined","message":"n8n.audit.cluster.instance-joined","payload":{"instanceKey":"f327e4cf-a8f0-4d86-8f96-6451abdb34d6","hostId":"main-YqCtnNQqhSA4O6QQ","instanceType":"main","instanceRole":"leader","version":"2.50.20"}}
+{"__type":"$$EventMessageConfirm","confirm":"b10a64ca-f1a8-44fc-be2e-954c4a6785b4","ts":"2026-12-29T13:37:20.509+02:00","source":{"id":"0","name":"eventBus"}}
+
+--- n8nEventLog-1.log LastWrite=12/29/2026 13:35:40 ---
+{"__type":"$$EventMessageAudit","id":"d23827e3-3a62-49d1-96f9-ebcbb0dee4d7","ts":"2026-12-29T13:35:40.265+02:00","eventName":"n8n.audit.cluster.instance-joined","message":"n8n.audit.cluster.instance-joined","payload":{"instanceKey":"3fe0350c-c296-47a7-8323-131da3e05083","hostId":"main-inGf3LvnwI4fiaei","instanceType":"main","instanceRole":"leader","version":"2.50.20"}}
+{"__type":"$$EventMessageConfirm","confirm":"d23827e3-3a62-49d1-96f9-ebcbb0dee4d7","ts":"2026-12-29T13:35:40.265+02:00","source":{"id":"0","name":"eventBus"}}
+
+--- n8nEventLog-2.log LastWrite=12/29/2026 13:34:10 ---
+{"__type":"$$EventMessageAudit","id":"13ad832b-a996-4860-a45f-959a0a6f4bd6","ts":"2026-12-29T13:34:10.381+02:00","eventName":"n8n.audit.cluster.instance-joined","message":"n8n.audit.cluster.instance-joined","payload":{"instanceKey":"6609b071-0784-4ee5-bcd8-f1256a0d8be5","hostId":"main-ibTupy4NLbq3nHjR","instanceType":"main","instanceRole":"leader","version":"2.50.20"}}
+{"__type":"$$EventMessageConfirm","confirm":"13ad832b-a996-4860-a45f-959a0a6f4bd6","ts":"2026-12-29T13:34:10.382+02:00","source":{"id":"0","name":"eventBus"}}
+
+--- n8nEventLog-3.log LastWrite=12/28/2026 21:50:32 ---
+{"__type":"$$EventMessageAudit","id":"67ffd890-ddc4-44ba-bcab-1122e231467f","ts":"2026-12-28T21:50:32.290+02:00","eventName":"n8n.audit.cluster.instance-joined","message":"n8n.audit.cluster.instance-joined","payload":{"instanceKey":"9cf757c2-d5b9-4dea-8614-0e7e668a3c3e","hostId":"main-06dsJJFKVG5Lgol3","instanceType":"main","instanceRole":"leader","version":"2.50.20"}}
+{"__type":"$$EventMessageConfirm","confirm":"67ffd890-ddc4-44ba-bcab-1122e231467f","ts":"2026-12-28T21:50:32.291+02:00","source":{"id":"0","name":"eventBus"}}
+
+=== config redacted metadata ===
+config_has_encryptionKey_key=True
+config_length=56
+=== crash journal files ===
+--- crash.journal length=0 LastWrite=12/29/2026 13:37:14 ---
+--- crash.journal.workflows length=43 LastWrite=12/29/2026 13:37:20 ---
+1687567376 29
+{"streak":null,"inFlight":{}}
+=== n8n nodes package.json ===
+{
+  "name": "installed-nodes",
+  "private": true,
+  "dependencies": {}
+}

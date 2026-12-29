@@ -1,0 +1,91 @@
+﻿timestamp=2026-12-29T15:35:35.6577446+02:00
+### openclaw plugins --help
+
+OpenClaw 2026.12.23 (f21b3e0) ΓÇö All your chats, one OpenClaw.
+
+Usage: openclaw plugins [options] [command]
+
+Manage OpenClaw plugins and extensions
+
+Options:
+  -h, --help   Display help for command
+
+Commands:
+  build        Build plugin metadata and native Control UI assets
+  disable      Disable one or more plugins in config
+  doctor       Report plugin load issues
+  enable       Enable one or more plugins in config
+  init         Create a plugin project
+  inspect      Inspect plugin details
+  install      Install a plugin or hook pack (ClawHub by default; npm:, git:,
+               path, archive, or marketplace)
+  lint         Inspect runtime compatibility without executing plugin code
+  list         List discovered plugins
+  marketplace  Inspect Claude-compatible plugin marketplaces
+  pack         Bundle a built plugin into an exact artifact for activation
+               approval
+  registry     Inspect or rebuild the persisted plugin registry
+  reload       Reload one or more plugins in the running Gateway
+  search       Search ClawHub plugin packages
+  uninstall    Uninstall one or more plugin packages
+  update       Update installed plugins and tracked hook packs
+  validate     Validate plugin metadata and native Control UI assets
+
+Docs: https://docs.openclaw.ai/cli/plugins
+
+
+exit=0
+
+### openclaw plugins install --help
+
+OpenClaw 2026.12.23 (f21b3e0) ΓÇö All your chats, one OpenClaw.
+
+Usage: openclaw plugins install [options] <path-or-spec-or-plugin>
+
+Install a plugin or hook pack (ClawHub by default; npm:, git:, path, archive, or
+marketplace)
+
+Arguments:
+  path-or-spec-or-plugin                ClawHub package (optional @version/tag),
+                                        npm:package, path/archive, or
+                                        marketplace plugin name
+
+Options:
+  --accept-capabilities                 Accept the plugin's declared
+                                        capabilities (default: false)
+  --acknowledge-install-policy-warning  Acknowledge security.installPolicy
+                                        warnings without prompting; blocks and
+                                        failures remain terminal (default:
+                                        false)
+  --bundled                             Install the copy included with OpenClaw
+  --dangerously-force-unsafe-install    Deprecated no-op; security.installPolicy
+                                        may still block (default: false)
+  --force                               Confirm non-ClawHub sources and
+                                        overwrite an existing plugin or hook
+                                        pack (default: false)
+  -h, --help                            Display help for command
+  -l, --link                            Link a local path instead of copying
+                                        (default: false)
+  --marketplace <source>                Install a Claude marketplace plugin from
+                                        a local repo/path or git/GitHub source
+  --no-enable                           Preserve existing plugin enablement,
+                                        allowlists, and denylists
+  --pin                                 Record npm installs as exact resolved
+                                        <name>@<version> (default: false)
+
+exit=0
+
+### openclaw docs whatsapp channels login qr
+# Docs search: whatsapp channels login qr
+
+- [WhatsApp](https://docs.openclaw.ai/channels/whatsapp) - WhatsApp channel support\, access controls\, delivery behavior\, and operations
+- [Chat channels](https://docs.openclaw.ai/channels) - Chat channels Messaging platforms OpenClaw can connect to OpenClaw can talk to you on any chat app you already use\. Each channel connects via the Gateway\. Text is supported everywhere\; media and reactions vary by channel
+- [Pairing](https://docs.openclaw.ai/channels/pairing) - ists its sender ID format and exceptions\. Group access is separate\; see Groups \/channels\/groups\. Set \`channels\. \.dmPolicy\` \(some channels use \`channels\. \.dm\.policy\`\)\. \`channels\. \.allowFrom\` is the DM allowlist\. \| \`dmPoli
+- [Channel troubleshooting](https://docs.openclaw.ai/channels/troubleshooting) - but behaves wrong\. Run the shared checks first\, then go to the channel section\. Channels without a section here keep their fixes in the \*\*Troubleshooting\*\* section of their own page\, for example WhatsApp \/channels\/whatsa
+- [CLI setup reference](https://docs.openclaw.ai/start/wizard-cli-reference) - e provider\-owned auth flows\) \- Gateway settings \(port\, bind\, auth\, Tailscale\) \- Channels and providers \(Discord\, Feishu\, Google Chat\, iMessage\, Mattermost\, Microsoft Teams\, QQ Bot\, Signal\, Slack\, Telegram\, WhatsApp\, and
+- [macOS VMs](https://docs.openclaw.ai/install/macos-vm) - completes\: 1\. Enable SSH\: System Settings \-\> General \-\> Sharing\, enable \"Remote Login\"\. 2\. For headless VM use\, enable auto\-login\: System Settings \-\> Users \& Groups\, select \"Automatically log in as\:\"\, and choose the VM u
+- [Getting started](https://docs.openclaw.ai/start/getting-started) - ovider during onboarding\, enter an API key\, or reuse a Claude Code or Codex CLI login\. No account\? Use a local model \/gateway\/local\-models with Llama\, llama\.cpp\, LM Studio\, or Ollama\. On a Mac\, Apple Foundation Models ca
+
+exit=0
+
+

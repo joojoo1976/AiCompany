@@ -1,0 +1,6 @@
+timestamp=2026-12-29T13:07:53.888Z
+key_id=OI1Qb59yXMiNCp5j label=ai-company-automation
+patch_scopes_http=200 body={"data":{"success":true}}
+public_api /api/v1/workflows http=200 body={"data":[],"nextCursor":null}
+public_api /api/v1/credentials/schema http=403 body={"message":"Forbidden"}
+public_api /api/v1/tags http=200 body={"data":[],"nextCursor":null}

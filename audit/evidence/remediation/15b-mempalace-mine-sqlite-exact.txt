@@ -1,0 +1,41 @@
+﻿timestamp=2026-12-29T15:23:24.0699464+02:00
+cmd=mempalace --palace "E:\MyCompany\AI-Company\integrations\ai-workforce\memory\palace" mine "E:\MyCompany\AI-Company\integrations\ai-workforce\memory\source" --backend sqlite_exact --agent ai-company-acceptance --direct
+mempalace.exe : Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable 
+higher rate limits and faster downloads.
+At line:1 char:959
++ ... n"; $res2 = & mempalace --palace $palace mine $src --backend sqlite_e ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Warning: You ar...ster downloads.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+=======================================================
+  MemPalace Mine
+=======================================================
+  Wing:    source
+  Rooms:   decisions, general
+  Files:   3
+  Palace:  E:\MyCompany\AI-Company\integrations\ai-workforce\memory\palace
+  Device:  cpu
+-------------------------------------------------------
+
+  + [   1/3] company-handbook-ar.md                             +2
+  + [   2/3] company-handbook-en.md                             +2
+  + [   3/3] decision-log.md                                    +1
+
+=======================================================
+  Done.
+  Files processed: 3
+  Files skipped (already filed or other): 0
+  Drawers filed: 5
+
+  By room:
+    decisions            2 files
+    general              1 files
+
+  Next: mempalace search "what you're looking for"
+=======================================================
+
+
+exit_code=0
+

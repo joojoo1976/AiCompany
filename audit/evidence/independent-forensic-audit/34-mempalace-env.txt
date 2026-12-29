@@ -1,0 +1,6 @@
+﻿=== mempalace config/palace paths ===
+=== env vars matching MEMPALACE ===
+=== model caches ===
+=== disk free ===
+C: free_GB=24.33
+=== mempalace package version ===

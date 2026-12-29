@@ -1,0 +1,21 @@
+﻿timestamp=2026-12-29T14:21:12.4572308+02:00
+ABSENT C:\Users\foryo\.mempalace
+ABSENT C:\Users\foryo\.mempalace\config.json
+EXISTS_DIR C:\Users\foryo\.config\mempalace children=1
+EXISTS_FILE C:\Users\foryo\.config\mempalace\config.json bytes=2 lastwrite=2026-12-28T21:35:10.3762443+02:00 content={}
+ABSENT C:\Users\foryo\.config\mempalace\palace
+EXISTS_DIR E:\MyCompany\AI-Company\palace children=0
+ABSENT E:\MyCompany\AI-Company\integrations\ai-workforce\memory
+ABSENT E:\MyCompany\AI-Company\integrations\ai-workforce\memory\palace
+ABSENT E:\MyCompany\AI-Company\mempalace.yaml
+ABSENT E:\MyCompany\AI-Company\entities.json
+ABSENT E:\MyCompany\AI-Company\.mempalace
+=== SQLite/palace DB candidates under intended and user paths ===
+root=E:\MyCompany\AI-Company\integrations\ai-workforce matches=0
+root=E:\MyCompany\AI-Company\palace matches=0
+root=C:\Users\foryo\.config\mempalace matches=1
+  C:\Users\foryo\.config\mempalace\config.json bytes=2
+=== mempalace processes (name=mempalace* or python commandline=mempalace) ===
+mempalace_process_count=0
+=== environment variables MEMPALACE ===
+mempalace_env_count=0

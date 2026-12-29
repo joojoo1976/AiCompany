@@ -1,0 +1,352 @@
+{
+  "timestamp": "2026-12-29T13:46:21.917Z",
+  "steps": {
+    "fixture": {
+      "root": "C:\\Users\\foryo\\AppData\\Local\\Temp\\ai-company-integrated-MCuuMv",
+      "departments": 12
+    },
+    "production_before": {
+      "legacy_sha256": "f83421b7e8de53c69ea0356affa37e4c17f12c0182379b9eafe996fdc9574aaf",
+      "chain_sha256": "4e9d28c334bc7979e7be95c35ecec8570b79bb1a81d8f56ef67ea1ba905fa173",
+      "task_file_count": 11,
+      "metrics": {
+        "total_tasks_created": 7,
+        "total_completed": 2,
+        "total_vetoes": 0,
+        "audit_events_count": 65
+      }
+    },
+    "baseline": {
+      "health": {
+        "status": "ok",
+        "service": "AI Company Command Center",
+        "port": 55006,
+        "pid": 1006680,
+        "timestamp": "2026-12-29T13:46:22.319Z",
+        "audit_chain": {
+          "initialized": true,
+          "valid": true
+        },
+        "dispatcher": {
+          "running": true,
+          "error": null
+        }
+      },
+      "verify": {
+        "valid": true,
+        "initialized": true,
+        "algorithm": "sha256",
+        "version": 2,
+        "eventCount": 1,
+        "tail": {
+          "seq": 1,
+          "hash": "5085c1242ee3bbbf03b9f586fdda5d3137c4ee17b70f805e30c18bfe21461f2c",
+          "eventId": "chain_genesis_e3b0c44298fc1c14",
+          "eventType": "audit_chain_genesis",
+          "timestamp": "2026-12-29T13:46:22.226Z"
+        },
+        "genesis": {
+          "seq": 1,
+          "hash": "5085c1242ee3bbbf03b9f586fdda5d3137c4ee17b70f805e30c18bfe21461f2c",
+          "eventId": "chain_genesis_e3b0c44298fc1c14",
+          "timestamp": "2026-12-29T13:46:22.226Z"
+        },
+        "head": {
+          "version": 2,
+          "algorithm": "sha256",
+          "eventCount": 1,
+          "seq": 1,
+          "hash": "5085c1242ee3bbbf03b9f586fdda5d3137c4ee17b70f805e30c18bfe21461f2c",
+          "lastEventId": "chain_genesis_e3b0c44298fc1c14",
+          "timestamp": "2026-12-29T13:46:22.226Z",
+          "updatedAt": "2026-12-29T13:46:22.226Z"
+        },
+        "chainFile": {
+          "path": "C:\\Users\\foryo\\AppData\\Local\\Temp\\ai-company-integrated-MCuuMv\\audit\\events.chain.jsonl",
+          "bytes": 732,
+          "sha256": "7d8e02fc92733a8f10771d91e68a6a28d1e86f0e145c62da8358e628a43042bc"
+        },
+        "legacy": {
+          "path": "C:\\Users\\foryo\\AppData\\Local\\Temp\\ai-company-integrated-MCuuMv\\audit\\events.jsonl",
+          "exists": true,
+          "bytes": 0,
+          "lines": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "anchoredSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "matchesAnchor": true
+        },
+        "errors": []
+      },
+      "dispatch": {
+        "running": true,
+        "watcherError": null,
+        "stateFile": "C:\\Users\\foryo\\AppData\\Local\\Temp\\ai-company-integrated-MCuuMv\\employees\\task-dispatcher\\memory\\dispatch-state.json",
+        "stateExists": true,
+        "legacySkippedCount": 0,
+        "counts": {
+          "total": 0,
+          "dispatched": 0,
+          "legacy_skipped": 0,
+          "rejected": 0,
+          "skipped": 0
+        },
+        "recentRecords": [],
+        "error": null
+      },
+      "metrics": {
+        "generated_at": "2026-12-29T13:46:22.342Z",
+        "total_tasks_created": 0,
+        "total_completed": 0,
+        "total_vetoes": 0,
+        "audit_events_count": 1,
+        "department_workload": {
+          "AI-Operations": 0,
+          "Content-Editorial": 0,
+          "Executive": 0,
+          "Finance": 0,
+          "Global-Partnerships": 0,
+          "Legal-Compliance": 0,
+          "Marketing": 0,
+          "People-Talent": 0,
+          "Production": 0,
+          "Publishing": 0,
+          "Sales-Customer-Success": 0,
+          "Technology": 0
+        },
+        "department_workload_active": {
+          "AI-Operations": 0,
+          "Content-Editorial": 0,
+          "Executive": 0,
+          "Finance": 0,
+          "Global-Partnerships": 0,
+          "Legal-Compliance": 0,
+          "Marketing": 0,
+          "People-Talent": 0,
+          "Production": 0,
+          "Publishing": 0,
+          "Sales-Customer-Success": 0,
+          "Technology": 0
+        },
+        "employee_workload": {},
+        "tasks": 0,
+        "completed": 0,
+        "vetoes": 0,
+        "reconciliation": {
+          "tasks_created_events_unique": 0,
+          "task_files_unique": 0,
+          "current_task_files": 0,
+          "task_files_without_creation_event": [],
+          "creation_events_without_task_file": [],
+          "completed_task_ids": [],
+          "latest_status_by_task": {},
+          "invalid_task_files": [],
+          "orphan_outbox_files": [],
+          "duplicate_task_records": [],
+          "unmapped_departments": {},
+          "inbox_files": 0,
+          "outbox_files": 0,
+          "tasks_deduped_by_id": 0
+        },
+        "data_quality": {
+          "ok": true,
+          "warnings": [],
+          "legacy": {
+            "path": "events.jsonl",
+            "exists": true,
+            "lines_total": 0,
+            "valid_events": 0,
+            "malformed_lines": [],
+            "duplicate_event_ids": []
+          },
+          "chain": {
+            "path": "events.chain.jsonl",
+            "exists": true,
+            "initialized": true,
+            "valid": true,
+            "events": 1,
+            "malformed_lines": [],
+            "errors": []
+          },
+          "task_files": {
+            "inbox_files": 0,
+            "outbox_files": 0,
+            "task_records": 0,
+            "orphan_outbox_files": [],
+            "invalid_task_files": []
+          }
+        }
+      },
+      "task_count": 0
+    },
+    "trigger": {
+      "http": 200,
+      "body": {
+        "success": true,
+        "task_id": "N8N-ACCEPT-1798551982116",
+        "file": "N8N-ACCEPT-1798551982116.md",
+        "path": "inbox/N8N-ACCEPT-1798551982116.md"
+      }
+    },
+    "after_dispatch": {
+      "task": {
+        "task_id": "N8N-ACCEPT-1798551982116",
+        "status": "ANALYZING",
+        "assigned_to": "Task Dispatcher",
+        "department": "Technology",
+        "file": "N8N-ACCEPT-1798551982116.md"
+      },
+      "metrics": {
+        "total_tasks_created": 1,
+        "total_completed": 0,
+        "total_vetoes": 0,
+        "audit_events_count": 3,
+        "department_workload": {
+          "AI-Operations": 0,
+          "Content-Editorial": 0,
+          "Executive": 0,
+          "Finance": 0,
+          "Global-Partnerships": 0,
+          "Legal-Compliance": 0,
+          "Marketing": 0,
+          "People-Talent": 0,
+          "Production": 0,
+          "Publishing": 0,
+          "Sales-Customer-Success": 0,
+          "Technology": 1
+        },
+        "employee_workload": {
+          "Task Dispatcher": 1
+        }
+      },
+      "dispatch": {
+        "counts": {
+          "total": 1,
+          "dispatched": 1,
+          "legacy_skipped": 0,
+          "rejected": 0,
+          "skipped": 0
+        },
+        "running": true
+      },
+      "audit": {
+        "created_events": [
+          {
+            "event_type": "task_created",
+            "details_task_id": "N8N-ACCEPT-1798551982116"
+          }
+        ],
+        "dispatched_events": [
+          {
+            "event_type": "task_dispatched",
+            "details_task_id": "N8N-ACCEPT-1798551982116"
+          }
+        ],
+        "verify": {
+          "valid": true,
+          "eventCount": 3,
+          "tail": {
+            "seq": 3,
+            "hash": "21b591dfb2bb40f5b51f2abf1aec7e34367b77799c1e8a28bb1baf721ccde0c5",
+            "eventId": "evt_dispatch_ccf116dd-ba59-47f9-b596-4adeb03fdbbb",
+            "eventType": "task_dispatched",
+            "timestamp": "2026-12-29T13:46:23.281Z"
+          },
+          "legacy": {
+            "path": "C:\\Users\\foryo\\AppData\\Local\\Temp\\ai-company-integrated-MCuuMv\\audit\\events.jsonl",
+            "exists": true,
+            "bytes": 0,
+            "lines": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "anchoredSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "matchesAnchor": true
+          }
+        }
+      },
+      "inbox_sha256": "8707d9e82706c248394507ec750ecdaa79d7be870650ca0ebd9a8693f692eec7"
+    },
+    "cli_verify_before_restart": {
+      "exit": 0,
+      "valid": true,
+      "eventCount": 3,
+      "tail": {
+        "seq": 3,
+        "hash": "21b591dfb2bb40f5b51f2abf1aec7e34367b77799c1e8a28bb1baf721ccde0c5",
+        "eventId": "evt_dispatch_ccf116dd-ba59-47f9-b596-4adeb03fdbbb",
+        "eventType": "task_dispatched",
+        "timestamp": "2026-12-29T13:46:23.281Z"
+      },
+      "stderr": ""
+    },
+    "after_restart": {
+      "health": {
+        "status": 200,
+        "pid": 1069512,
+        "audit_chain": {
+          "initialized": true,
+          "valid": true
+        },
+        "dispatcher": {
+          "running": true,
+          "error": null
+        }
+      },
+      "task_status": "ANALYZING",
+      "dispatched_events": 1,
+      "verify": {
+        "valid": true,
+        "eventCount": 3,
+        "tail": {
+          "seq": 3,
+          "hash": "21b591dfb2bb40f5b51f2abf1aec7e34367b77799c1e8a28bb1baf721ccde0c5",
+          "eventId": "evt_dispatch_ccf116dd-ba59-47f9-b596-4adeb03fdbbb",
+          "eventType": "task_dispatched",
+          "timestamp": "2026-12-29T13:46:23.281Z"
+        }
+      },
+      "dispatch_counts": {
+        "total": 1,
+        "dispatched": 1,
+        "legacy_skipped": 0,
+        "rejected": 0,
+        "skipped": 0
+      },
+      "metrics_created": 1,
+      "cli_exit": 0,
+      "cli_valid": true
+    },
+    "production_after": {
+      "legacy_sha256": "f83421b7e8de53c69ea0356affa37e4c17f12c0182379b9eafe996fdc9574aaf",
+      "chain_sha256": "4e9d28c334bc7979e7be95c35ecec8570b79bb1a81d8f56ef67ea1ba905fa173",
+      "anchor_sha256": "6ca965931092fb90b8f1c54e274e9268410783e6b916402284dc35f022585278",
+      "head_sha256": "462dd5a1e45e532cce0186d7b2f0b7d1a96c1185f9619f28669fa88966058f65",
+      "dispatch_state_sha256": "64db71aabb9b3e87c8fbb9840de9c6d1dbdf9c0fc5f5c5cf88030e4419c4c7c3",
+      "task_file_count": 11,
+      "metrics": {
+        "total_tasks_created": 7,
+        "total_completed": 2,
+        "total_vetoes": 0,
+        "audit_events_count": 65
+      }
+    }
+  },
+  "checks": {
+    "fixture_baseline_ok": true,
+    "dispatch_flow_ok": true,
+    "fresh_process_persistence_ok": true,
+    "workflow_cleanup_ok": true,
+    "production_unchanged_ok": true
+  },
+  "fixture": "C:\\Users\\foryo\\AppData\\Local\\Temp\\ai-company-integrated-MCuuMv",
+  "workflow": {
+    "webhook_path": "ai-company-integration-acceptance-1798551982116",
+    "task_id": "N8N-ACCEPT-1798551982116",
+    "id": "srw74psDlTTkIX7K",
+    "created_http": 200,
+    "activate_http": 200,
+    "active_after_activate": true,
+    "active_version_id": "941fe9d0-7b68-4795-86ad-9fabac5ca017",
+    "deactivate_http": 200,
+    "active_after": false
+  },
+  "overall_pass": true
+}

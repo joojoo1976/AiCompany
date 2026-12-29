@@ -1,0 +1,34 @@
+﻿timestamp=2026-12-29T14:12:48.1997827+02:00
+=== n8n start --help (host/listen/port lines) ===
+  -h, --help  Show CLI help
+  -o, --open  opens the UI automatically in browser
+=== global config listen_address default ===
+__metadata("design:type", sentry_config_1.SentryConfig)
+], GlobalConfig.prototype, "sentry", void 0);
+__decorate([
+(0, decorators_1.Env)('N8N_PATH'),
+__metadata("design:type", String)
+], GlobalConfig.prototype, "path", void 0);
+__decorate([
+(0, decorators_1.Env)('N8N_HOST'),
+__metadata("design:type", String)
+], GlobalConfig.prototype, "host", void 0);
+__decorate([
+(0, decorators_1.Env)('N8N_PORT'),
+__metadata("design:type", Number)
+], GlobalConfig.prototype, "port", void 0);
+__decorate([
+(0, decorators_1.Env)('N8N_LISTEN_ADDRESS'),
+__metadata("design:type", String)
+], GlobalConfig.prototype, "listen_address", void 0);
+__decorate([
+(0, decorators_1.Env)('N8N_PROTOCOL', protocolSchema),
+__metadata("design:type", String)
+=== exact port 5678 socket now ===
+
+LocalAddress LocalPort OwningProcess CreationTime         
+------------ --------- ------------- ------------         
+::                5678        243548 2026-12-29 1:37:15 PM
+
+
+
