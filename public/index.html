@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="claude:viewport-fit-sides" content="cover">
   <title>MrXSteroid AI Office Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta name="claude:search" content="Interactive local office dashboard for MrXSteroid AI Company displaying 25 AI employees across 10 departments with permission levels, filtering, and pending approvals.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -543,29 +544,34 @@
     function applyI18n() {
       const t = i18n[currentLang];
       const isAr = currentLang === 'ar';
+      // Guarded setters: a missing optional element must never abort init
+      // (root cause of the empty dashboard: unguarded getElementById threw
+      // before populateEmployees()/loadStats() could run).
+      const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      const setHtml = (id, v) => { const el = document.getElementById(id); if (el) el.innerHTML = v; };
 
       // HTML attributes
       document.documentElement.lang = isAr ? 'ar' : 'en';
       document.documentElement.dir = isAr ? 'rtl' : 'ltr';
 
       // Header
-      document.getElementById('i18n-title').textContent = t.title;
-      document.getElementById('i18n-subtitle').textContent = t.subtitle;
-      document.getElementById('i18n-security-badge').textContent = t.securityBadge;
-      document.getElementById('theme-toggle').innerHTML = t.themeBtn;
-      document.getElementById('lang-toggle').innerHTML = t.langBtn;
+      setText('i18n-title', t.title);
+      setText('i18n-subtitle', t.subtitle);
+      setText('i18n-security-badge', t.securityBadge);
+      setHtml('theme-toggle', t.themeBtn);
+      setHtml('lang-toggle', t.langBtn);
 
       // KPI cards
-      document.getElementById('i18n-departments').textContent = t.departments;
-      document.getElementById('i18n-ai-employees').textContent = t.aiEmployees;
-      document.getElementById('i18n-pending-approval').textContent = t.pendingApproval;
-      document.getElementById('i18n-system-health').textContent = t.systemHealth;
+      setText('i18n-departments', t.departments);
+      setText('i18n-ai-employees', t.aiEmployees);
+      setText('i18n-pending-approval', t.pendingApproval);
+      setText('i18n-system-health', t.systemHealth);
       const healthCard = document.querySelector('.stat-value[style*="var(--accent)"]');
       if (healthCard) healthCard.textContent = t.statusOptimal;
 
       // Filter labels
-      document.getElementById('i18n-filter-dept').textContent = t.filterDept;
-      document.getElementById('i18n-filter-level').textContent = t.filterLevel;
+      setText('i18n-filter-dept', t.filterDept);
+      setText('i18n-filter-level', t.filterLevel);
 
       // Filter options
       const optMap = {
@@ -595,31 +601,32 @@
       });
 
       // Tabs
-      document.getElementById('tab-btn-tasks').innerHTML = t.tabTasks;
-      document.getElementById('tab-btn-workforce').innerHTML = t.tabWorkforce;
-      document.getElementById('tab-btn-marketing-science').innerHTML = t.tabMarketing;
-      document.getElementById('tab-btn-approvals').innerHTML = t.tabApprovals;
-      document.getElementById('tab-btn-security').innerHTML = t.tabSecurity;
+      setHtml('tab-btn-tasks', t.tabTasks);
+      setHtml('tab-btn-workforce', t.tabWorkforce);
+      setHtml('tab-btn-marketing-science', t.tabMarketing);
+      setHtml('tab-btn-approvals', t.tabApprovals);
+      setHtml('tab-btn-security', t.tabSecurity);
 
       // Marketing Science cards
-      document.getElementById('fw-bh-title').innerHTML = t.fwBhTitle + ' <span class="status-pill status-ok">' + t.fwBhStatus + '</span>';
-      document.getElementById('fw-bh-desc').textContent = t.fwBhDesc;
-      document.getElementById('fw-bh-preflight').textContent = t.fwBhPreflight;
-      document.getElementById('fw-ds-title').innerHTML = t.fwDsTitle + ' <span class="status-pill status-ok">' + t.fwDsStatus + '</span>';
-      document.getElementById('fw-ds-desc').textContent = t.fwDsDesc;
-      document.getElementById('fw-ds-experiment').textContent = t.fwDsExperiment;
-      document.getElementById('fw-exp-title').innerHTML = t.fwExpTitle + ' <span class="status-pill status-pending">' + t.fwExpStatus + '</span>';
-      document.getElementById('fw-exp-desc').textContent = t.fwExpDesc;
-      document.getElementById('fw-exp-safety').textContent = t.fwExpSafety;
+      setHtml('fw-bh-title', t.fwBhTitle + ' <span class="status-pill status-ok">' + t.fwBhStatus + '</span>');
+      setText('fw-bh-desc', t.fwBhDesc);
+      setText('fw-bh-preflight', t.fwBhPreflight);
+      setHtml('fw-ds-title', t.fwDsTitle + ' <span class="status-pill status-ok">' + t.fwDsStatus + '</span>');
+      setText('fw-ds-desc', t.fwDsDesc);
+      setText('fw-ds-experiment', t.fwDsExperiment);
+      setHtml('fw-exp-title', t.fwExpTitle + ' <span class="status-pill status-pending">' + t.fwExpStatus + '</span>');
+      setText('fw-exp-desc', t.fwExpDesc);
+      setText('fw-exp-safety', t.fwExpSafety);
 
-      // Legacy static approval placeholders were removed; live approvals are loaded from /api/approvals.
+      // Legacy static approval placeholders (task1-*/task2-*) were removed;
+      // live approvals are loaded from /api/approvals. No element access here.
 
       // Security
-      document.getElementById('sec-title').textContent = t.secTitle;
-      document.getElementById('sec-desc').textContent = t.secDesc;
+      setText('sec-title', t.secTitle);
+      setText('sec-desc', t.secDesc);
 
       // Footer
-      document.getElementById('i18n-footer').textContent = t.footer;
+      setText('i18n-footer', t.footer);
 
       // Re-render employee cards
       populateEmployees();
@@ -667,13 +674,18 @@
 
     async function openProfile(name) {
       const emp = employees.find(e => e.name === name);
+      if (!emp) return;
       const isAr = currentLang === 'ar';
       const t = i18n[currentLang];
       const content = document.getElementById('drawer-content');
-      const kpis = isAr ? (emp.kpisAr || []) : (emp.kpis || []);
+      const kpis = isAr ? (emp.kpisAr || emp.kpis || []) : (emp.kpis || []);
+      // API model uses `department` (not `dept`); Arabic fields are optional.
+      const dept = emp.department || emp.dept || '';
+      const displayName = isAr ? (emp.nameAr || emp.name || '') : (emp.name || '');
+      const displayDept = isAr ? (emp.deptAr || dept) : dept;
 
       let tasksHtml = '<p style="font-size:12px;color:var(--fg-dim);">Loading tasks...</p>';
-      content.innerHTML = `<h2>${isAr ? emp.nameAr : emp.name}</h2><p>${isAr ? emp.deptAr : emp.dept} • ${emp.level}</p><hr><h3 style="font-size:12px;color:var(--fg-dim);">${t.drawerSubagent}</h3><code>${emp.subagent}</code><h3 style="margin-top:20px;font-size:12px;color:var(--fg-dim);">${t.drawerKpis}</h3><ul>${kpis.map(k => `<li>• ${k}</li>`).join('')}</ul><h3 style="margin-top:20px;font-size:12px;color:var(--fg-dim);">${t.drawerPhase}</h3><span>${emp.phase}</span><h3 style="margin-top:20px;font-size:12px;color:var(--fg-dim);">Assigned Tasks</h3><div id="drawer-tasks">${tasksHtml}</div>`;
+      content.innerHTML = `<h2>${esc(displayName)}</h2><p>${esc(displayDept)} • ${esc(emp.level || '')}</p><hr><h3 style="font-size:12px;color:var(--fg-dim);">${t.drawerSubagent}</h3><code>${esc(emp.subagent || '')}</code><h3 style="margin-top:20px;font-size:12px;color:var(--fg-dim);">${t.drawerKpis}</h3><ul>${kpis.map(k => `<li>• ${esc(k)}</li>`).join('') || '<li>—</li>'}</ul><h3 style="margin-top:20px;font-size:12px;color:var(--fg-dim);">${t.drawerPhase}</h3><span>${esc(emp.phase || '')}</span><h3 style="margin-top:20px;font-size:12px;color:var(--fg-dim);">Assigned Tasks</h3><div id="drawer-tasks">${tasksHtml}</div>`;
 
       document.getElementById('drawer-overlay').style.display = 'flex';
       setTimeout(() => document.getElementById('drawer').classList.add('open'), 10);
@@ -768,7 +780,12 @@ async function loadStats() {
       document.querySelectorAll('.tab-content').forEach(t => { t.hidden = true; t.style.display = 'none'; });
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.getElementById('tab-' + tabId).hidden = false;
-      event.target.classList.add('active');
+      document.getElementById('tab-' + tabId).style.display = '';
+      // Do not rely on the implicit global `event` (undefined when called
+      // programmatically); resolve the button by its deterministic id.
+      const btnId = tabId === 'employees' ? 'tab-btn-workforce' : 'tab-btn-' + tabId;
+      const btn = document.getElementById(btnId) || (window.event && window.event.target);
+      if (btn) btn.classList.add('active');
       if (tabId === 'tasks') { populateAssignees(); loadTasks(); }
       if (tabId === 'knowledge') { loadKnowledge(); }
       if (tabId === 'approvals') { loadApprovals(); }
@@ -955,8 +972,8 @@ async function loadStats() {
       document.documentElement.getAttribute('data-theme') === 'light' ? document.documentElement.removeAttribute('data-theme') : document.documentElement.setAttribute('data-theme', 'light');
     }
 
-    // Initialize
-    applyI18n();
+    // Initialize: i18n failure must never block data loading.
+    try { applyI18n(); } catch (e) { console.error('applyI18n failed, continuing init:', e); }
     loadStats();
     populateEmployees();
     loadTasks();
