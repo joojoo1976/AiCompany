@@ -531,13 +531,6 @@
       }
     };
 
-    // ---- Employee Data fetched dynamically from /api/employees ----
-      { name: "Task Dispatcher", nameAr: "مدير توزيع المهام", role: "Routing Lead", roleAr: "قائد التوجيه", dept: "Executive", deptAr: "التنفيذية", level: "L2", phase: "0-6m", subagent: "voltagent-meta:workflow-orchestrator", kpis: ["Routing Accuracy 100%", "Gate Compliance 100%"], kpisAr: ["دقة التوجيه 100%", "الامتثال للبوابات 100%"] },
-      { name: "CEO", nameAr: "الرئيس التنفيذي", role: "Strategic Leadership", roleAr: "القيادة الاستراتيجية", dept: "Executive", deptAr: "التنفيذية", level: "L1", phase: "active-phase-1", subagent: "voltagent-meta:workflow-orchestrator", kpis: ["Workflow Rate > 95%", "Final Approval 100%"], kpisAr: ["معدل سير العمل > 95%", "الموافقة النهائية 100%"] },
-      { name: "COO", nameAr: "المدير التشغيلي", role: "Operational Oversight", roleAr: "الإشراف التشغيلي", dept: "Executive", deptAr: "التنفيذية", level: "L2", phase: "active-phase-1", subagent: "voltagent-meta:workflow-orchestrator", kpis: ["Bottleneck Resolution < 24h", "Routing Accuracy > 99%"], kpisAr: ["حل العقبات < 24h", "دقة التوجيه > 99%"] },
-      { name: "Production & Distribution", nameAr: "الإنتاج والتوزيع", role: "Asset Delivery", roleAr: "تسليم الأصول", dept: "Production", deptAr: "الإنتاج", level: "L4", phase: "6-18m", subagent: "voltagent-core-dev:backend-developer", kpis: ["Delivery Success 100%", "Pipeline Uptime 99.9%"], kpisAr: ["نجاح التسليم 100%", "وقت تشغيل الأنبوب 99.9%"] }
-    ];
-
     // ---- Helper: Escape HTML ----
     function esc(s) {
       if (!s) return '';
@@ -619,13 +612,7 @@
       document.getElementById('fw-exp-desc').textContent = t.fwExpDesc;
       document.getElementById('fw-exp-safety').textContent = t.fwExpSafety;
 
-      // Approvals
-      document.getElementById('task1-title').textContent = t.task1Title;
-      document.getElementById('task1-desc').textContent = t.task1Desc;
-      document.getElementById('task1-btn').textContent = t.task1Btn;
-      document.getElementById('task2-title').textContent = t.task2Title;
-      document.getElementById('task2-desc').textContent = t.task2Desc;
-      document.getElementById('task2-btn').textContent = t.task2Btn;
+      // Legacy static approval placeholders were removed; live approvals are loaded from /api/approvals.
 
       // Security
       document.getElementById('sec-title').textContent = t.secTitle;
@@ -653,12 +640,18 @@
         employees = data.employees;
         const isAr = currentLang === 'ar';
         const container = document.getElementById('employee-container');
-        container.innerHTML = employees.map(emp => `
-          <div class="emp-card" data-dept="${emp.dept}" data-level="${emp.level}" onclick="openProfile('${emp.name}')">
-            <div class="emp-header"><div class="emp-name">${isAr ? emp.nameAr : emp.name}</div><div class="emp-level">${emp.level}</div></div>
-            <div class="emp-role">${isAr ? emp.roleAr : emp.role}</div><div class="emp-dept">${isAr ? emp.deptAr : emp.dept}</div>
+        container.innerHTML = employees.map(emp => {
+          const dept = emp.department || emp.dept || '';
+          const displayName = isAr ? (emp.nameAr || emp.name || '') : (emp.name || '');
+          const displayRole = isAr ? (emp.roleAr || emp.role || '') : (emp.role || '');
+          const displayDept = isAr ? (emp.deptAr || dept) : dept;
+          return `
+          <div class="emp-card" data-dept="${esc(dept)}" data-level="${esc(emp.level || '')}" data-employee="${esc(emp.name || '')}" onclick="openProfile(this.dataset.employee)">
+            <div class="emp-header"><div class="emp-name">${esc(displayName)}</div><div class="emp-level">${esc(emp.level || '')}</div></div>
+            <div class="emp-role">${esc(displayRole)}</div><div class="emp-dept">${esc(displayDept)}</div>
           </div>
-        `).join('');
+        `;
+        }).join('');
       } catch(e) { console.error("Error fetching employees:", e); }
     }
 
@@ -772,7 +765,7 @@ async function loadStats() {
     }
 
     function switchTab(tabId) {
-      document.querySelectorAll('.tab-content').forEach(t => t.hidden = true);
+      document.querySelectorAll('.tab-content').forEach(t => { t.hidden = true; t.style.display = 'none'; });
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.getElementById('tab-' + tabId).hidden = false;
       event.target.classList.add('active');
@@ -942,6 +935,14 @@ async function loadStats() {
         if (r.ok) {
           loadApprovals();
           loadStats();
+    populateEmployees();
+    loadTasks();
+    loadApprovals();
+    loadKnowledge();
+    populateEmployees();
+    loadTasks();
+    loadApprovals();
+    loadKnowledge();
         } else {
           alert('Error: ' + (data.error || r.status));
         }
@@ -957,6 +958,10 @@ async function loadStats() {
     // Initialize
     applyI18n();
     loadStats();
+    populateEmployees();
+    loadTasks();
+    loadApprovals();
+    loadKnowledge();
   </script>
 </body>
 </html>

@@ -1,0 +1,6 @@
+490:         setTimeout(check, debounceMs + 10);
+491:       });
+492:     }
+493:   };
+494: 
+496: module.exports = { createDispatcher };
