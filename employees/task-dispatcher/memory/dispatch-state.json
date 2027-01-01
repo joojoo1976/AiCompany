@@ -1,7 +1,7 @@
 {
   "version": 1,
   "createdAt": "2026-12-29T13:14:31.316Z",
-  "updatedAt": "2026-12-29T19:05:19.450Z",
+  "updatedAt": "2026-12-31T12:32:05.646Z",
   "initializedFromPreexistingInbox": true,
   "legacySkippedCount": 5,
   "records": {
@@ -101,6 +101,32 @@
       "firstSeenAt": "2026-12-29T19:05:19.450Z",
       "updatedAt": "2026-12-29T19:05:19.450Z",
       "assignedTo": "Marketing Media Buyer"
+    },
+    "TASK-1798649011407": {
+      "status": "dispatched",
+      "taskId": "TASK-1798649011407",
+      "fileName": "TASK-1798649011407.md",
+      "fingerprint": "3d0f30f5f4f85064066bd316c34b91782a9b285e69ad57d94b2a58982ec2462d",
+      "department": "Technology",
+      "assignedTo": "Task Dispatcher",
+      "previousStatus": "DRAFT",
+      "newStatus": "ANALYZING",
+      "dispatcher": "Task Dispatcher",
+      "auditEventId": "evt_dispatch_341e02ec-d07a-4aad-a39f-70e0963ca240",
+      "auditSeq": 10,
+      "auditHash": "dc17e300626fc3d05c2d90de799506f5d7187d89076f49e1d8ddfb4c8920e330",
+      "firstSeenAt": "2026-12-30T16:43:32.236Z",
+      "updatedAt": "2026-12-30T16:43:32.236Z"
+    },
+    "TASK-1798720168290": {
+      "status": "skipped",
+      "taskId": "TASK-1798720168290",
+      "fileName": "TASK-1798720168290.md",
+      "fingerprint": "4443f8130e8b96f7bb9058109393fd15f5f636286daa1d561ab4b578b01b1f63",
+      "reason": "status_not_dispatchable",
+      "firstSeenAt": "2026-12-31T12:29:28.792Z",
+      "updatedAt": "2026-12-31T12:32:05.646Z",
+      "observedStatus": "PENDING_APPROVAL"
     }
   }
 }
